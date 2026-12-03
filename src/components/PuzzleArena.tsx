@@ -1,0 +1,425 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { Player, PuzzleState } from '../types';
+import { renderNorthPoleArchitectureToCanvas } from '../data/northPoleArt';
+import confetti from 'canvas-confetti';
+import {
+  Puzzle,
+  Eye,
+  Snowflake,
+  RotateCcw,
+  Sparkles,
+  CheckCircle2,
+  ArrowRight,
+  Wand2,
+} from 'lucide-react';
+
+interface PuzzleArenaProps {
+  puzzle: PuzzleState;
+  players: Player[];
+  currentPlayerId: string;
+  isAdmin: boolean;
+  onGrabTile: (tileId: number) => void;
+  onMoveTile: (tileId: number, x: number, y: number) => void;
+  onDropTile: (tileId: number, x: number, y: number) => void;
+  onResetPuzzle: (variant: 'architecture' | 'warroom') => void;
+  onTriggerBlizzard: () => void;
+  onAutoSnapOne: () => void;
+  onGoToSanta: () => void;
+}
+
+// Board virtual dimensions: 1000 x 650
+// Target 6x6 frame sits at x: 170..830 (width 660, each col = 110), y: 70..514 (height 444, each row = 74)
+export const BOARD_W = 1000;
+export const BOARD_H = 650;
+export const GRID_X = 170;
+export const GRID_Y = 70;
+export const TILE_W = 110;
+export const TILE_H = 74;
+
+export const PuzzleArena: React.FC<PuzzleArenaProps> = ({
+  puzzle,
+  players,
+  currentPlayerId,
+  isAdmin,
+  onGrabTile,
+  onMoveTile,
+  onDropTile,
+  onResetPuzzle,
+  onTriggerBlizzard,
+  onAutoSnapOne,
+  onGoToSanta,
+}) => {
+  const boardRef = useRef<HTMLDivElement | null>(null);
+  const [tileImages, setTileImages] = useState<string[]>([]);
+  const [fullPreviewUrl, setFullPreviewUrl] = useState<string>('');
+  const [showBlueprintGhost, setShowBlueprintGhost] = useState(true);
+  const [peekingFull, setPeekingFull] = useState(false);
+  const [draggingTileId, setDraggingTileId] = useState<number | null>(null);
+  const [dragOffset, setDragOffset] = useState<{ dx: number; dy: number }>({ dx: 0, dy: 0 });
+  const [localDragPos, setLocalDragPos] = useState<{ x: number; y: number } | null>(null);
+  const lastEmitRef = useRef<number>(0);
+
+  const lockedCount = puzzle.tiles.filter((t) => t.locked).length;
+  const totalTiles = puzzle.tiles.length || 36;
+  const progressPct = Math.round((lockedCount / totalTiles) * 100);
+  const isBlizzard = Date.now() < puzzle.blizzardUntil;
+
+  // Slice the high-res procedural canvas into 36 (6x6) crisp tile images
+  useEffect(() => {
+    const offscreen = document.createElement('canvas');
+    renderNorthPoleArchitectureToCanvas(offscreen, puzzle.variant);
+    setFullPreviewUrl(offscreen.toDataURL('image/png'));
+
+    const cols = puzzle.gridCols || 6;
+    const rows = puzzle.gridRows || 6;
+    const srcTileW = offscreen.width / cols;
+    const srcTileH = offscreen.height / rows;
+
+    const slices: string[] = [];
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const tc = document.createElement('canvas');
+        tc.width = srcTileW;
+        tc.height = srcTileH;
+        const tctx = tc.getContext('2d')!;
+        tctx.drawImage(
+          offscreen,
+          c * srcTileW,
+          r * srcTileH,
+          srcTileW,
+          srcTileH,
+          0,
+          0,
+          srcTileW,
+          srcTileH
+        );
+        slices.push(tc.toDataURL('image/png'));
+      }
+    }
+    setTileImages(slices);
+  }, [puzzle.variant, puzzle.gridCols, puzzle.gridRows]);
+
+  // Fire confetti when all 36 tiles are locked
+  useEffect(() => {
+    if (lockedCount === totalTiles && totalTiles > 0) {
+      confetti({
+        particleCount: 110,
+        spread: 80,
+        origin: { y: 0.6 },
+      });
+    }
+  }, [lockedCount, totalTiles]);
+
+  const clientToBoardCoords = (clientX: number, clientY: number) => {
+    const rect = boardRef.current?.getBoundingClientRect();
+    if (!rect) return { x: 0, y: 0 };
+    const scaleX = BOARD_W / rect.width;
+    const scaleY = BOARD_H / rect.height;
+    return {
+      x: (clientX - rect.left) * scaleX,
+      y: (clientY - rect.top) * scaleY,
+    };
+  };
+
+  const handlePointerDownTile = (e: React.PointerEvent, tileId: number) => {
+    e.stopPropagation();
+    const tile = puzzle.tiles.find((t) => t.id === tileId);
+    if (!tile || tile.locked) return;
+    if (tile.heldByPlayerId && tile.heldByPlayerId !== currentPlayerId) return;
+
+    (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+    const pt = clientToBoardCoords(e.clientX, e.clientY);
+    setDraggingTileId(tileId);
+    setDragOffset({ dx: pt.x - tile.x, dy: pt.y - tile.y });
+    setLocalDragPos({ x: tile.x, y: tile.y });
+    onGrabTile(tileId);
+  };
+
+  const handlePointerMoveBoard = (e: React.PointerEvent) => {
+    if (draggingTileId === null) return;
+    const pt = clientToBoardCoords(e.clientX, e.clientY);
+    const nx = Math.max(8, Math.min(BOARD_W - TILE_W - 8, pt.x - dragOffset.dx));
+    const ny = Math.max(8, Math.min(BOARD_H - TILE_H - 8, pt.y - dragOffset.dy));
+    setLocalDragPos({ x: nx, y: ny });
+
+    const now = Date.now();
+    if (now - lastEmitRef.current > 40) {
+      lastEmitRef.current = now;
+      onMoveTile(draggingTileId, Math.round(nx), Math.round(ny));
+    }
+  };
+
+  const handlePointerUpBoard = () => {
+    if (draggingTileId === null || !localDragPos) return;
+    const tid = draggingTileId;
+    const finalPos = localDragPos;
+    setDraggingTileId(null);
+    setLocalDragPos(null);
+    onDropTile(tid, Math.round(finalPos.x), Math.round(finalPos.y));
+  };
+
+  return (
+    <div className="max-w-7xl mx-auto px-4 py-5 space-y-4">
+      {/* Top Control & SLA Progress Bar */}
+      <div className="bg-[#0b1628] border border-emerald-500/30 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4 shadow-xl">
+        <div className="flex items-center gap-3">
+          <div className="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-300">
+            <Puzzle className="w-5 h-5" />
+          </div>
+          <div>
+            <div className="flex items-center gap-2">
+              <h2 className="text-lg font-extrabold text-white">
+                Cluster Stitch-Up: Reconstruct the North Pole Blueprint
+              </h2>
+              <span className="text-xs font-mono px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                {lockedCount} / {totalTiles} Tiles Snapped ({progressPct}%)
+              </span>
+            </div>
+            <p className="text-xs text-slate-400">
+              Drag any scrambled tile into its matching 6×6 blueprint slot (+150 pts per tile). All 9 players can drag pieces simultaneously!
+            </p>
+          </div>
+        </div>
+
+        {/* Action Buttons */}
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            onMouseDown={() => setPeekingFull(true)}
+            onMouseUp={() => setPeekingFull(false)}
+            onMouseLeave={() => setPeekingFull(false)}
+            onClick={() => setShowBlueprintGhost(!showBlueprintGhost)}
+            className={`px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 border transition ${
+              showBlueprintGhost
+                ? 'bg-cyan-500/20 border-cyan-400 text-cyan-200'
+                : 'bg-slate-800 border-slate-700 text-slate-300'
+            }`}
+          >
+            <Eye className="w-3.5 h-3.5" />
+            {showBlueprintGhost ? 'Blueprint Guide: ON' : 'Blueprint Guide: OFF'}
+          </button>
+
+          {isAdmin && (
+            <>
+              <button
+                onClick={onAutoSnapOne}
+                disabled={lockedCount >= totalTiles}
+                className="px-3 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-200 text-xs font-bold flex items-center gap-1.5 disabled:opacity-40 transition"
+              >
+                <Wand2 className="w-3.5 h-3.5" /> Auto-Snap 1 Tile
+              </button>
+
+              <button
+                onClick={onTriggerBlizzard}
+                className="px-3 py-2 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-sky-200 text-xs font-bold flex items-center gap-1.5 transition"
+              >
+                <Snowflake className="w-3.5 h-3.5" /> Grinch Blizzard
+              </button>
+
+              <button
+                onClick={() =>
+                  onResetPuzzle(puzzle.variant === 'architecture' ? 'warroom' : 'architecture')
+                }
+                className="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold flex items-center gap-1.5 transition"
+              >
+                <RotateCcw className="w-3.5 h-3.5" /> Switch Diagram & Scramble
+              </button>
+
+              <button
+                onClick={onGoToSanta}
+                className="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-extrabold text-xs flex items-center gap-1.5 shadow"
+              >
+                Next: Draw & Animate Santa (Host) <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            </>
+          )}
+        </div>
+      </div>
+
+      {/* Main Interactive 9-Player Puzzle Board */}
+      <div className="grid grid-cols-1 lg:grid-cols-4 gap-4">
+        <div className="lg:col-span-3">
+          <div
+            ref={boardRef}
+            onPointerMove={handlePointerMoveBoard}
+            onPointerUp={handlePointerUpBoard}
+            style={{ aspectRatio: `${BOARD_W} / ${BOARD_H}` }}
+            className="relative w-full bg-[#050c18] border-2 border-cyan-500/30 rounded-2xl overflow-hidden shadow-2xl select-none touch-none"
+          >
+            {/* Central 6x6 Target Blueprint Frame */}
+            <div
+              style={{
+                left: `${(GRID_X / BOARD_W) * 100}%`,
+                top: `${(GRID_Y / BOARD_H) * 100}%`,
+                width: `${((TILE_W * 6) / BOARD_W) * 100}%`,
+                height: `${((TILE_H * 6) / BOARD_H) * 100}%`,
+              }}
+              className="absolute border-2 border-dashed border-cyan-400/50 rounded-xl overflow-hidden bg-slate-950/80"
+            >
+              {/* Faint ghost underlay so 9 players have visual landmarks while collaborating */}
+              {showBlueprintGhost && fullPreviewUrl && (
+                <img
+                  src={fullPreviewUrl}
+                  alt="Blueprint Guide"
+                  className={`w-full h-full object-cover pointer-events-none transition-opacity duration-300 ${
+                    peekingFull ? 'opacity-85' : 'opacity-22'
+                  }`}
+                />
+              )}
+
+              {/* 6x6 Cell Grid Overlay */}
+              <div className="absolute inset-0 grid grid-cols-6 grid-rows-6 pointer-events-none">
+                {Array.from({ length: 36 }, (_, idx) => {
+                  const r = Math.floor(idx / 6) + 1;
+                  const c = (idx % 6) + 1;
+                  return (
+                    <div
+                      key={idx}
+                      className="border border-slate-800/60 flex items-center justify-center text-[10px] font-mono text-slate-600/70"
+                    >
+                      {r}-{c}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Render All 36 Puzzle Tiles */}
+            {puzzle.tiles.map((tile) => {
+              const isDraggingByMe = draggingTileId === tile.id && localDragPos !== null;
+              const x = isDraggingByMe ? localDragPos!.x : tile.x;
+              const y = isDraggingByMe ? localDragPos!.y : tile.y;
+              const imgSrc = tileImages[tile.id];
+
+              return (
+                <div
+                  key={tile.id}
+                  onPointerDown={(e) => handlePointerDownTile(e, tile.id)}
+                  style={{
+                    left: `${(x / BOARD_W) * 100}%`,
+                    top: `${(y / BOARD_H) * 100}%`,
+                    width: `${(TILE_W / BOARD_W) * 100}%`,
+                    height: `${(TILE_H / BOARD_H) * 100}%`,
+                    zIndex: isDraggingByMe
+                      ? 40
+                      : tile.heldByPlayerId
+                      ? 30
+                      : tile.locked
+                      ? 10
+                      : 20,
+                    borderColor: tile.heldByColor || (tile.locked ? '#10b981' : '#38bdf8'),
+                  }}
+                  className={`absolute rounded-md overflow-visible transition-shadow ${
+                    tile.locked
+                      ? 'border border-emerald-500/40 pointer-events-none'
+                      : 'cursor-grab active:cursor-grabbing border-2 shadow-lg hover:scale-[1.03]'
+                  }`}
+                >
+                  {imgSrc && (
+                    <img
+                      src={imgSrc}
+                      alt={`Tile ${tile.id}`}
+                      draggable={false}
+                      className="w-full h-full object-cover rounded-[4px] pointer-events-none"
+                    />
+                  )}
+
+                  {/* Coordinate badge on unlocked tiles */}
+                  {!tile.locked && (
+                    <span className="absolute bottom-0.5 right-0.5 px-1 py-0.2 rounded bg-slate-950/85 text-[9px] font-mono text-cyan-300 pointer-events-none">
+                      {tile.row + 1}-{tile.col + 1}
+                    </span>
+                  )}
+
+                  {/* Live Player Name Tag when held by a player */}
+                  {tile.heldByName && !tile.locked && (
+                    <div
+                      style={{ backgroundColor: tile.heldByColor || '#0284c7' }}
+                      className="absolute -top-5 left-0 px-1.5 py-0.5 rounded text-[10px] font-bold text-slate-950 whitespace-nowrap shadow pointer-events-none"
+                    >
+                      ✋ {tile.heldByName}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+
+            {/* Grinch Blizzard Overlay */}
+            {isBlizzard && (
+              <div className="absolute inset-0 pointer-events-none bg-sky-900/35 backdrop-blur-[2px] flex items-center justify-center z-50 animate-pulse">
+                <div className="px-6 py-3 rounded-2xl bg-slate-950/90 border border-sky-400 text-sky-200 font-extrabold text-lg flex items-center gap-2 shadow-2xl">
+                  ❄️ GRINCH CHAOS MONKEY BLIZZARD IN PROGRESS! ❄️
+                </div>
+              </div>
+            )}
+
+            {/* 100% Complete Celebration Banner */}
+            {lockedCount === totalTiles && (
+              <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-50 bg-emerald-950/95 border-2 border-emerald-400 px-6 py-3 rounded-2xl shadow-2xl flex items-center gap-4">
+                <CheckCircle2 className="w-7 h-7 text-emerald-400 shrink-0" />
+                <div>
+                  <div className="font-extrabold text-white text-base">
+                    🎉 North Pole Hybrid Control Plane Restored (100% SLA)!
+                  </div>
+                  <div className="text-xs text-emerald-300">
+                    All 36 architecture tiles stitched back together by the team!
+                  </div>
+                </div>
+                {isAdmin && (
+                  <button
+                    onClick={onGoToSanta}
+                    className="px-4 py-2 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-extrabold text-xs shrink-0"
+                  >
+                    Deploy Santas (Host) →
+                  </button>
+                )}
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* Right Sidebar: Tile Placement Contributors */}
+        <div className="bg-[#0b1628] border border-slate-800 rounded-2xl p-4 flex flex-col justify-between space-y-4">
+          <div>
+            <h3 className="text-sm font-bold text-white flex items-center gap-2 mb-3">
+              <Sparkles className="w-4 h-4 text-emerald-400" />
+              Cluster Reconstruction Leaderboard
+            </h3>
+
+            <div className="space-y-2">
+              {[...players]
+                .sort((a, b) => b.puzzlePiecesPlaced - a.puzzlePiecesPlaced || b.score - a.score)
+                .map((p) => (
+                  <div
+                    key={p.id}
+                    className="p-2.5 rounded-xl bg-[#070e1a] border border-slate-800 flex items-center justify-between"
+                  >
+                    <div className="flex items-center gap-2 min-w-0">
+                      <span className="text-lg">{p.emoji}</span>
+                      <div className="min-w-0">
+                        <div className="text-xs font-bold text-white truncate">{p.name}</div>
+                        <div className="text-[10px] font-mono text-emerald-400">
+                          🧩 {p.puzzlePiecesPlaced} tiles snapped
+                        </div>
+                      </div>
+                    </div>
+                    <span className="font-mono text-xs font-extrabold text-amber-300">
+                      {p.score} pts
+                    </span>
+                  </div>
+                ))}
+            </div>
+          </div>
+
+          <div className="p-3 rounded-xl bg-[#070e1a] border border-slate-800 text-[11px] text-slate-400 font-mono space-y-1">
+            <div className="text-cyan-300 font-bold">💡 Pro Tip:</div>
+            <div>
+              Each tile shows its <code className="text-amber-300">Row-Col</code> coordinate (e.g.,{' '}
+              <code className="text-amber-300">2-4</code>) in the corner! Drop it near cell{' '}
+              <code className="text-amber-300">2-4</code> to snap it into place.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
