@@ -35,121 +35,124 @@ export const LobbyStage: React.FC<LobbyStageProps> = ({
   return (
     <div className="max-w-7xl mx-auto px-4 py-6 space-y-6">
       {/* Hero Banner */}
-      <div className="bg-gradient-to-r from-[#0b192e] via-[#0f2544] to-[#0a2335] border border-cyan-500/30 rounded-2xl p-6 shadow-xl flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
-        <div className="space-y-2 max-w-2xl">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-mono">
-            <Sparkles className="w-3.5 h-3.5" />
-            Resource Group: rg-northpole-prod • Target Capacity: 9 Arc Engineers
+      <div className="bg-gradient-to-r from-[#260b14]/95 via-[#0f2544]/95 to-[#08241d]/95 border-2 border-red-500/40 rounded-2xl overflow-hidden shadow-[0_12px_40px_rgba(220,38,38,0.16)] relative">
+        <div className="h-1.5 w-full candy-cane-bar" />
+        <div className="p-6 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+          <div className="space-y-2 max-w-2xl">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/20 border border-amber-400/40 text-amber-200 text-xs font-mono">
+              <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+              🎄 Resource Group: rg-northpole-prod • Target Capacity: 9 Christmas Workshop Elves 🦌
+            </div>
+            <h2 className="text-2xl sm:text-3xl font-extrabold bg-gradient-to-r from-red-200 via-amber-100 to-emerald-200 bg-clip-text text-transparent">
+              Welcome to Santa’s Hybrid Control Plane! 🎅🎄🎁
+            </h2>
+            <p className="text-slate-200 text-sm leading-relaxed">
+              Move your mouse around—every connected teammate can see your festive live cursor!{' '}
+              {isAdmin ? (
+                <>
+                  Once all 9 Arc agents show <code className="text-emerald-400 font-mono">Status: Connected</code>, kick off Mission 1 or toggle the 9-Player Simulator to test solo.
+                </>
+              ) : (
+                <>
+                  Grab some hot cocoa ☕ while all 9 Azure Arc engineers connect their machines to the North Pole workshop fleet!
+                </>
+              )}
+            </p>
           </div>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-white">
-            Welcome to the North Pole Hybrid Control Plane! 🎅⚡
-          </h2>
-          <p className="text-slate-300 text-sm leading-relaxed">
-            Move your mouse around—every connected teammate can see your live cursor!{' '}
-            {isAdmin ? (
-              <>
-                Once all 9 Arc agents show <code className="text-emerald-400 font-mono">Status: Connected</code>, kick off Mission 1 or toggle the 9-Player Simulator to test solo.
-              </>
-            ) : (
-              <>
-                Wait here while all 9 Azure Arc engineers connect their machines to the North Pole fleet.
-              </>
-            )}
-          </p>
+
+          {isAdmin && (
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
+              <button
+                onClick={onToggleBots}
+                className={`px-4 py-3 rounded-xl font-bold text-xs sm:text-sm flex items-center gap-2 border transition ${
+                  botsEnabled
+                    ? 'bg-amber-500/20 border-amber-400 text-amber-200'
+                    : 'bg-[#070e1a] border-emerald-400/50 text-emerald-200 hover:bg-emerald-500/10'
+                }`}
+              >
+                <Bot className="w-4 h-4" />
+                {botsEnabled ? 'Remove Simulated Elves' : '🦌 Simulate Full 9-Player Team'}
+              </button>
+
+              <button
+                onClick={() => onStartStage('quiz')}
+                className="px-5 py-3 rounded-xl bg-gradient-to-r from-red-600 via-amber-500 to-emerald-600 hover:from-red-500 hover:to-emerald-500 text-white font-extrabold text-sm flex items-center gap-2 shadow-lg shadow-red-500/25 border border-amber-300/40 transition"
+              >
+                <Play className="w-4 h-4 fill-current" />
+                🎄 Start Game 1: Heartbeat Quiz
+              </button>
+            </div>
+          )}
         </div>
-
-        {isAdmin && (
-          <div className="flex flex-wrap items-center gap-3 shrink-0">
-            <button
-              onClick={onToggleBots}
-              className={`px-4 py-3 rounded-xl font-bold text-xs sm:text-sm flex items-center gap-2 border transition ${
-                botsEnabled
-                  ? 'bg-amber-500/20 border-amber-400 text-amber-200'
-                  : 'bg-[#070e1a] border-cyan-400/50 text-cyan-200 hover:bg-cyan-500/10'
-              }`}
-            >
-              <Bot className="w-4 h-4" />
-              {botsEnabled ? 'Remove Simulated Bots' : 'Simulate Full 9-Player Team'}
-            </button>
-
-            <button
-              onClick={() => onStartStage('quiz')}
-              className="px-5 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-extrabold text-sm flex items-center gap-2 shadow-lg shadow-cyan-500/20 transition"
-            >
-              <Play className="w-4 h-4 fill-current" />
-              Start Game 1: Heartbeat Quiz
-            </button>
-          </div>
-        )}
       </div>
 
       {/* 45-Minute Agenda Cards (Launch buttons shown ONLY to Host Admin) */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className="bg-[#0b1628]/90 border border-slate-800 rounded-2xl p-5 flex flex-col justify-between">
+        <div className="bg-gradient-to-b from-[#1e0c18]/90 to-[#0b1628]/95 border border-red-500/35 rounded-2xl p-5 flex flex-col justify-between snow-cap-top shadow-lg">
           <div>
-            <div className="flex items-center justify-between text-xs font-mono text-cyan-400 mb-2">
-              <span>MISSION 01 • 10 MINS</span>
-              <span>12 QUESTIONS</span>
+            <div className="flex items-center justify-between text-xs font-mono text-red-300 mb-2">
+              <span>🎅 MISSION 01 • 10 MINS</span>
+              <span className="px-2 py-0.5 rounded-full bg-red-500/20 text-amber-200">18 QUESTIONS</span>
             </div>
             <h3 className="text-lg font-bold text-white flex items-center gap-2">
-              ⚡ Heartbeat Check Trivia
+              🔔 Jingle Bell Heartbeat Trivia
             </h3>
-            <p className="text-xs text-slate-400 mt-1.5 leading-relaxed">
-              Fast-finger quiz on `azcmagent`, HIMDS, Arc Gateway, Custom Locations & holiday curveballs. Speed bonus rewards the fastest responder!
+            <p className="text-xs text-slate-300 mt-1.5 leading-relaxed">
+              Fast-finger holiday quiz on `azcmagent`, HIMDS, Arc Gateway, Custom Locations & Christmas curveballs. Speed bonus rewards the fastest elf!
             </p>
           </div>
           {isAdmin && (
             <button
               onClick={() => onStartStage('quiz')}
-              className="mt-4 w-full py-2.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/30 text-cyan-200 text-xs font-bold flex items-center justify-center gap-1.5 transition"
+              className="mt-4 w-full py-2.5 rounded-xl bg-red-500/20 hover:bg-red-500/30 border border-red-400/40 text-amber-100 text-xs font-bold flex items-center justify-center gap-1.5 transition"
             >
-              <Play className="w-3.5 h-3.5" /> Launch Trivia Arena (Host)
+              <Play className="w-3.5 h-3.5" /> 🎄 Launch Trivia Arena (Host)
             </button>
           )}
         </div>
 
-        <div className="bg-[#0b1628]/90 border border-slate-800 rounded-2xl p-5 flex flex-col justify-between">
+        <div className="bg-gradient-to-b from-[#09221c]/90 to-[#0b1628]/95 border border-emerald-500/35 rounded-2xl p-5 flex flex-col justify-between snow-cap-top shadow-lg">
           <div>
-            <div className="flex items-center justify-between text-xs font-mono text-emerald-400 mb-2">
-              <span>MISSION 02 • 10 MINS</span>
-              <span>36 TILES (4/PLAYER)</span>
+            <div className="flex items-center justify-between text-xs font-mono text-emerald-300 mb-2">
+              <span>🦌 MISSION 02 • 10 MINS</span>
+              <span className="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200">36 TILES (4/PLAYER)</span>
             </div>
             <h3 className="text-lg font-bold text-white flex items-center gap-2">
-              🧩 Cluster Stitch-Up Puzzle
+              🧩 Workshop Blueprint Stitch-Up
             </h3>
-            <p className="text-xs text-slate-400 mt-1.5 leading-relaxed">
-              The North Pole Hybrid Architecture blueprint shattered into a 6×6 grid! Drag & snap tiles together simultaneously with live cursors.
+            <p className="text-xs text-slate-300 mt-1.5 leading-relaxed">
+              The North Pole Hybrid Architecture blueprint shattered in a blizzard into a 6×6 grid! Drag & snap tiles together simultaneously with live cursors.
             </p>
           </div>
           {isAdmin && (
             <button
               onClick={() => onStartStage('puzzle')}
-              className="mt-4 w-full py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-200 text-xs font-bold flex items-center justify-center gap-1.5 transition"
+              className="mt-4 w-full py-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-100 text-xs font-bold flex items-center justify-center gap-1.5 transition"
             >
-              <Puzzle className="w-3.5 h-3.5" /> Launch Collaborative Puzzle (Host)
+              <Puzzle className="w-3.5 h-3.5" /> 🎄 Launch Collaborative Puzzle (Host)
             </button>
           )}
         </div>
 
-        <div className="bg-[#0b1628]/90 border border-slate-800 rounded-2xl p-5 flex flex-col justify-between">
+        <div className="bg-gradient-to-b from-[#241909]/90 to-[#0b1628]/95 border border-amber-500/35 rounded-2xl p-5 flex flex-col justify-between snow-cap-top shadow-lg">
           <div>
-            <div className="flex items-center justify-between text-xs font-mono text-amber-400 mb-2">
-              <span>MISSION 03 • 15 MINS</span>
-              <span>LIVE PUPPET RIG</span>
+            <div className="flex items-center justify-between text-xs font-mono text-amber-300 mb-2">
+              <span>🎁 MISSION 03 • 15 MINS</span>
+              <span className="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-200">LIVE PUPPET RIG</span>
             </div>
             <h3 className="text-lg font-bold text-white flex items-center gap-2">
               🎨 Draw & Animate Your Santa
             </h3>
-            <p className="text-xs text-slate-400 mt-1.5 leading-relaxed">
-              Draw your best Santa in the 3-zone studio, watch our puppet engine animate all 9 Santas in a live North Pole Parade, and vote for awards!
+            <p className="text-xs text-slate-300 mt-1.5 leading-relaxed">
+              Draw your best Santa in the 3-zone studio, watch our puppet engine animate all 9 Santas in a live North Pole Parade, and vote for Christmas awards!
             </p>
           </div>
           {isAdmin && (
             <button
               onClick={() => onStartStage('santa')}
-              className="mt-4 w-full py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-amber-200 text-xs font-bold flex items-center justify-center gap-1.5 transition"
+              className="mt-4 w-full py-2.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-100 text-xs font-bold flex items-center justify-center gap-1.5 transition"
             >
-              <Palette className="w-3.5 h-3.5" /> Launch Santa Studio & Parade (Host)
+              <Palette className="w-3.5 h-3.5" /> 🎄 Launch Santa Studio & Parade (Host)
             </button>
           )}
         </div>

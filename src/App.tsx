@@ -15,6 +15,7 @@ import { QuizArena } from './components/QuizArena';
 import { PuzzleArena } from './components/PuzzleArena';
 import { SantaStudio } from './components/SantaStudio';
 import { FinalePodium } from './components/FinalePodium';
+import { FestiveBackdrop } from './components/FestiveBackdrop';
 import { generateBotSantaDataUrl } from './data/northPoleArt';
 
 export default function App() {
@@ -133,11 +134,14 @@ export default function App() {
 
   if (!joined || !currentPlayer) {
     return (
-      <AccessGate
-        acceptedVersions={room.accessVersions}
-        onlineCount={playersList.length}
-        onJoin={handleJoin}
-      />
+      <>
+        <FestiveBackdrop />
+        <AccessGate
+          acceptedVersions={room.accessVersions}
+          onlineCount={playersList.length}
+          onJoin={handleJoin}
+        />
+      </>
     );
   }
 
@@ -146,6 +150,7 @@ export default function App() {
       onPointerMove={handlePointerMoveGlobal}
       className="min-h-screen flex flex-col relative overflow-x-hidden"
     >
+      <FestiveBackdrop />
       {/* Top Presence & Navigation Bar */}
       <PresenceBar
         players={playersList}
@@ -179,7 +184,7 @@ export default function App() {
       />
 
       {/* Main Stage Content */}
-      <main className="flex-1 pb-12">
+      <main className="flex-1 pb-16 relative z-10">
         {room.stage === 'lobby' && (
           <LobbyStage
             players={playersList}

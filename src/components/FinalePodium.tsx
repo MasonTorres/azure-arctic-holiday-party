@@ -32,15 +32,15 @@ export const FinalePodium: React.FC<FinalePodiumProps> = ({
     <div className="max-w-7xl mx-auto px-4 py-8 space-y-8">
       {/* Hero Banner */}
       <div className="text-center space-y-2">
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-400/15 border border-amber-400/40 text-amber-300 text-xs font-mono font-bold">
-          <Sparkles className="w-4 h-4" />
-          NORTH POLE CONTROL PLANE: 100% HEALTHY • ALL MISSIONS COMPLETE
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-red-500/20 border border-amber-400/50 text-amber-200 text-xs font-mono font-bold shadow">
+          <Sparkles className="w-4 h-4 text-amber-400" />
+          🎄 MERRY CHRISTMAS • NORTH POLE CONTROL PLANE: 100% HEALTHY 🎅
         </div>
-        <h1 className="text-3xl sm:text-5xl font-extrabold bg-gradient-to-r from-amber-300 via-white to-cyan-300 bg-clip-text text-transparent">
-          🏆 Azure Arc Holiday Champions Podium
+        <h1 className="text-3xl sm:text-5xl font-extrabold bg-gradient-to-r from-red-300 via-amber-200 to-emerald-300 bg-clip-text text-transparent drop-shadow">
+          🏆 Azure Arc Christmas Champions Podium 🦌
         </h1>
-        <p className="text-slate-400 text-sm max-w-xl mx-auto">
-          Thank you to the entire Azure Arc Platform Team for keeping Santa’s hybrid fleet connected!
+        <p className="text-slate-300 text-sm max-w-xl mx-auto">
+          Merry Christmas & Happy Holidays to the entire Azure Arc Platform Team for keeping Santa’s hybrid sleigh fleet connected! 🎁❄️
         </p>
       </div>
 

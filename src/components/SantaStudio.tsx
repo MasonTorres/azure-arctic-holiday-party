@@ -260,17 +260,19 @@ export const SantaStudio: React.FC<SantaStudioProps> = ({
   return (
     <div className="max-w-7xl mx-auto px-4 py-5 space-y-5">
       {/* Sub-navigation Header */}
-      <div className="bg-[#0b1628] border border-amber-500/30 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4 shadow-xl">
+      <div className="bg-gradient-to-r from-[#240b15]/95 via-[#0b1628]/95 to-[#09221c]/95 border-2 border-amber-500/40 rounded-2xl overflow-hidden shadow-xl">
+        <div className="h-1.5 w-full candy-cane-bar" />
+        <div className="p-4 flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-amber-300">
-            <Palette className="w-5 h-5" />
+          <div className="w-10 h-10 rounded-xl bg-red-500/20 border border-amber-400/40 flex items-center justify-center text-amber-300 text-xl">
+            🎅
           </div>
           <div>
             <h2 className="text-lg font-extrabold text-white">
-              Custom Location: Draw & Animate Your Santa
+              🎄 Santa’s Workshop Studio: Draw & Animate Your Santa
             </h2>
-            <p className="text-xs text-slate-400">
-              Draw your Santa inside the 3 puppet zones—our engine slices Head, Torso & Boots to animate all {santaList.length}/{players.length} Santas in the North Pole Parade!
+            <p className="text-xs text-slate-300">
+              Draw your Santa inside the 3 puppet zones—our engine slices Head, Torso & Boots to animate all {santaList.length}/{players.length} Santas in the Christmas Parade!
             </p>
           </div>
         </div>
@@ -307,12 +309,13 @@ export const SantaStudio: React.FC<SantaStudioProps> = ({
 
             <button
               onClick={onGoToFinale}
-              className="px-4 py-2 rounded-xl bg-gradient-to-r from-purple-500 to-pink-500 text-white font-extrabold text-xs flex items-center gap-1.5 shadow"
+              className="px-4 py-2 rounded-xl bg-gradient-to-r from-red-600 via-amber-500 to-emerald-600 text-white font-extrabold text-xs flex items-center gap-1.5 shadow"
             >
-              Final Podium (Host) <ArrowRight className="w-3.5 h-3.5" />
+              🏆 Final Podium (Host) <ArrowRight className="w-3.5 h-3.5" />
             </button>
           </div>
         )}
+        </div>
       </div>
 
       {localTab === 'draw' ? (

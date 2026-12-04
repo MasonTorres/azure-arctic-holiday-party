@@ -19,8 +19,8 @@ const GRID_Y = 70;
 const TILE_W = 110;
 const TILE_H = 74;
 
-// Correct option indices for the 12 default trivia questions
-const QUIZ_CORRECT_INDICES = [0, 1, 1, 0, 2, 1, 0, 0, 0, 0, 0, 3];
+// Correct option indices for the 18 default trivia questions
+const QUIZ_CORRECT_INDICES = [0, 1, 1, 0, 2, 1, 0, 0, 0, 0, 0, 3, 1, 2, 0, 1, 2, 2];
 
 const BOT_PROFILES = [
   { id: 'bot_1', name: 'Sarah (HCRP)', avatarId: 'rudolph', emoji: '🦌', roleTitle: 'Principal HCRP Architect', color: '#ef4444' },
@@ -284,15 +284,18 @@ io.on('connection', (socket) => {
       pointsAwarded,
     };
 
-    if (isCorrect) {
-      player.quizScore += pointsAwarded;
-    }
     broadcastState();
   });
 
   socket.on('quiz:reveal', (payload) => {
     if (!isAuthorizedAdmin(payload?.playerId)) return;
+    if (roomState.quiz.revealed) return;
     roomState.quiz.revealed = true;
+    for (const ans of Object.values(roomState.quiz.answers)) {
+      if (ans.isCorrect && roomState.players[ans.playerId]) {
+        roomState.players[ans.playerId].quizScore += ans.pointsAwarded;
+      }
+    }
     broadcastState();
   });
 
@@ -509,9 +512,6 @@ setInterval(() => {
           isCorrect: pickCorrect,
           pointsAwarded,
         };
-        if (pickCorrect) {
-          bot.quizScore += pointsAwarded;
-        }
       }
     }
   }

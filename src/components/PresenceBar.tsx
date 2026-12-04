@@ -10,9 +10,10 @@ import {
   Trophy,
   RotateCcw,
   Sliders,
-  Lock,
   KeyRound,
+  Sparkles,
 } from 'lucide-react';
+import { FairyLightsGarland } from './FestiveBackdrop';
 
 interface PresenceBarProps {
   players: Player[];
@@ -29,12 +30,12 @@ interface PresenceBarProps {
 }
 
 const REACTIONS = [
-  { emoji: '⚡', label: 'Heartbeat OK' },
-  { emoji: '❄️', label: 'Blizzard!' },
+  { emoji: '🎅', label: 'Ho Ho Ho!' },
+  { emoji: '🎄', label: 'Merry Christmas' },
   { emoji: '🦌', label: 'Sleigh Scale-Out' },
-  { emoji: '🔥', label: 'Sev-1 Outage!' },
-  { emoji: '🚀', label: 'Ship to Prod' },
-  { emoji: '🎄', label: 'Happy Holidays' },
+  { emoji: '🎁', label: 'Ship Gift Pod' },
+  { emoji: '❄️', label: 'Blizzard!' },
+  { emoji: '🔥', label: 'Sev-1 Chimney!' },
 ];
 
 export const PresenceBar: React.FC<PresenceBarProps> = ({
@@ -73,31 +74,35 @@ export const PresenceBar: React.FC<PresenceBarProps> = ({
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-[#070e1a]/95 border-b border-cyan-500/25 backdrop-blur-md">
+    <header className="sticky top-0 z-40 bg-[#07101f]/95 border-b border-red-500/30 backdrop-blur-md shadow-[0_4px_30px_rgba(220,38,38,0.12)]">
+      {/* Candy Cane Festive Top Ribbon */}
+      <div className="h-1.5 w-full candy-cane-bar" />
+
       {/* Top Row: Brand + Stage Navigation (Admin Only) + Host Controls (Admin Only) */}
       <div className="max-w-7xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center text-lg shadow-md shadow-cyan-500/20">
+          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-red-600 via-amber-500 to-emerald-600 flex items-center justify-center text-xl shadow-md shadow-red-500/30 border border-amber-300/40">
             🎄
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <span className="font-extrabold text-sm sm:text-base tracking-tight text-white">
-                Azure Arc-tic Control Plane
+              <span className="font-extrabold text-sm sm:text-base tracking-tight bg-gradient-to-r from-red-200 via-amber-200 to-emerald-200 bg-clip-text text-transparent">
+                🎅 Azure Arc-tic Christmas Control Plane
               </span>
-              <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
-                azcmagent v1.70
+              <span className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-red-500/20 text-amber-200 border border-amber-400/40">
+                🎁 azcmagent v1.70
               </span>
             </div>
-            <div className="text-[11px] text-slate-400">
-              Teams Live Activity • {players.length}/9 Connected Machines
+            <div className="text-[11px] text-emerald-300/90 flex items-center gap-1.5">
+              <Sparkles className="w-3 h-3 text-amber-400" />
+              <span>North Pole Holiday Party • {players.length}/9 Workshop Elves Connected</span>
             </div>
           </div>
         </div>
 
         {/* Center Area: Stage Switcher Pills ONLY for Host Admin; Simple Current Activity Badge for Regular Players */}
         {isAdmin ? (
-          <nav className="flex items-center gap-1.5 bg-[#050b14] p-1 rounded-xl border border-amber-500/40 overflow-x-auto">
+          <nav className="flex items-center gap-1.5 bg-[#050b14] p-1 rounded-xl border border-amber-400/50 overflow-x-auto shadow-inner">
             {stages.map((s) => {
               const active = stage === s.id;
               return (
@@ -106,13 +111,13 @@ export const PresenceBar: React.FC<PresenceBarProps> = ({
                   onClick={() => onChangeStage(s.id)}
                   className={`px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition whitespace-nowrap ${
                     active
-                      ? 'bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 shadow'
+                      ? 'bg-gradient-to-r from-red-600 via-amber-500 to-emerald-600 text-white shadow-md shadow-red-500/20'
                       : 'text-slate-300 hover:bg-slate-800/70'
                   }`}
                 >
                   {s.icon}
                   <span>{s.label}</span>
-                  <span className={`text-[10px] font-mono ${active ? 'text-slate-900' : 'text-slate-500'}`}>
+                  <span className={`text-[10px] font-mono ${active ? 'text-amber-100' : 'text-slate-500'}`}>
                     ({s.time})
                   </span>
                 </button>
@@ -120,9 +125,11 @@ export const PresenceBar: React.FC<PresenceBarProps> = ({
             })}
           </nav>
         ) : (
-          <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-[#050b14] border border-slate-800 text-xs font-bold text-cyan-300">
+          <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-red-950/60 via-[#071324] to-emerald-950/60 border border-amber-400/40 text-xs font-bold text-amber-200 shadow-sm">
+            <span>🎄</span>
             {currentStageInfo.icon}
-            <span>Current Activity: {currentStageInfo.label.replace(/^\d+\.\s*/, '')}</span>
+            <span>Festive Mission: {currentStageInfo.label.replace(/^\d+\.\s*/, '')}</span>
+            <span>🦌</span>
           </div>
         )}
 
@@ -273,6 +280,9 @@ export const PresenceBar: React.FC<PresenceBarProps> = ({
           </div>
         </div>
       )}
+
+      {/* Glowing Christmas Fairy Lights Garland hanging below the header */}
+      <FairyLightsGarland count={30} className="-mb-2 bg-[#050b14]/50 pb-1" />
     </header>
   );
 };

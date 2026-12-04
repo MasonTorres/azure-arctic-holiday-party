@@ -60,15 +60,17 @@ export const QuizArena: React.FC<QuizArenaProps> = ({
     <div className="max-w-6xl mx-auto px-4 py-6 grid grid-cols-1 lg:grid-cols-3 gap-6">
       {/* Left 2 Columns: Active Question & Options */}
       <div className="lg:col-span-2 space-y-5">
-        <div className="bg-[#0b1628] border border-cyan-500/30 rounded-2xl p-6 shadow-xl space-y-5">
+        <div className="bg-[#0b1628]/95 border-2 border-red-500/35 rounded-2xl overflow-hidden shadow-xl">
+          <div className="h-1.5 w-full candy-cane-bar" />
+          <div className="p-6 space-y-5">
           {/* Top Status Bar */}
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <span className="px-3 py-1 rounded-full bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 font-mono text-xs font-bold">
-                Question {quiz.currentQuestionIndex + 1} / {DEFAULT_TRIVIA_QUESTIONS.length}
+              <span className="px-3 py-1 rounded-full bg-red-500/20 border border-red-400/40 text-amber-200 font-mono text-xs font-bold">
+                🎄 Question {quiz.currentQuestionIndex + 1} / {DEFAULT_TRIVIA_QUESTIONS.length}
               </span>
-              <span className="px-3 py-1 rounded-full bg-slate-800 text-amber-300 font-mono text-xs">
-                {question.category}
+              <span className="px-3 py-1 rounded-full bg-emerald-950/80 border border-emerald-500/30 text-emerald-300 font-mono text-xs">
+                🎁 {question.category}
               </span>
             </div>
 
@@ -245,11 +247,12 @@ export const QuizArena: React.FC<QuizArenaProps> = ({
               </div>
             )}
           </div>
+          </div>
         </div>
       </div>
 
       {/* Right Column: Live 9-Player Response Status & Leaderboard */}
-      <div className="bg-[#0b1628] border border-slate-800 rounded-2xl p-5 flex flex-col justify-between space-y-4">
+      <div className="bg-[#0b1628]/95 border border-emerald-500/30 rounded-2xl p-5 flex flex-col justify-between space-y-4 snow-cap-top shadow-xl">
         <div>
           <h3 className="text-sm font-bold text-white flex items-center gap-2 mb-3">
             <Award className="w-4 h-4 text-amber-400" />

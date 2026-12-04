@@ -208,6 +208,98 @@ export const DEFAULT_TRIVIA_QUESTIONS: TriviaQuestion[] = [
       '🦌❄️ `azcmagent show`, `check`, `config`, and `logs` are 100% real—still waiting on PM approval to ship `azcmagent defrost-reindeer` in v1.71!',
     points: 1200,
   },
+  {
+    id: 'q13',
+    category: '🎶 Classic Christmas Carols',
+    question: 'In "The Twelve Days of Christmas", what is given on the seventh day?',
+    options: [
+      'Seven geese a-laying',
+      'Seven swans a-swimming',
+      'Seven lords a-leaping',
+      'Seven pipers piping',
+    ],
+    correctIndex: 1,
+    explanation:
+      '🦢 On the seventh day of Christmas, my true love gave to me: seven swans a-swimming (six geese a-laying is day 6, and ten lords a-leaping is day 10)!',
+    points: 1000,
+  },
+  {
+    id: 'q14',
+    category: '✨ Trim the Tree History',
+    question: 'What Christmas decoration was originally made using strands of real silver?',
+    options: [
+      'Candy canes',
+      'Glass baubles',
+      'Tinsel',
+      'Popcorn garlands',
+    ],
+    correctIndex: 2,
+    explanation:
+      '✨ Invented in Nuremberg, Germany around 1610, tinsel was originally made by hammering and shredding real silver into thin sparkling strips to reflect candlelight on Christmas trees!',
+    points: 1000,
+  },
+  {
+    id: 'q15',
+    category: '🥛 Festive Holiday Sips',
+    question:
+      'Which Christmas beverage is traditionally made with eggs, milk or cream, sugar, and often alcohol?',
+    options: [
+      'Eggnog',
+      'Mulled wine (Glühwein)',
+      'Hot buttered rum',
+      'Wassail',
+    ],
+    correctIndex: 0,
+    explanation:
+      '🥛 Eggnog (evolving from the medieval British "posset") combines eggs, milk/cream, sugar, nutmeg, and optionally rum, bourbon, or brandy!',
+    points: 1000,
+  },
+  {
+    id: 'q16',
+    category: '📖 Victorian Christmas Classics',
+    question: 'In Charles Dickens’s "A Christmas Carol", what is Scrooge’s first name?',
+    options: [
+      'Ezekiel',
+      'Ebenezer',
+      'Cornelius',
+      'Barnaby',
+    ],
+    correctIndex: 1,
+    explanation:
+      '🎩 "Bah! Humbug!" Ebenezer Scrooge is the iconic protagonist of Charles Dickens’s 1843 novella A Christmas Carol.',
+    points: 1000,
+  },
+  {
+    id: 'q17',
+    category: '👻 Ghosts of Christmas Eve',
+    question:
+      'What are the names of the three ghosts who visit Scrooge after Jacob Marley?',
+    options: [
+      'The Ghosts of Christmas Morning, Christmas Eve, and New Year’s Day',
+      'The Ghosts of Holiday Cheer, Winter Frost, and Midnight Bells',
+      'The Ghosts of Christmas Past, Christmas Present, and Christmas Yet to Come',
+      'The Ghosts of Yesterday, Today, and Tomorrow’s Ledger',
+    ],
+    correctIndex: 2,
+    explanation:
+      '👻 After his old partner Jacob Marley warns him, Scrooge is visited by the Ghost of Christmas Past, the Ghost of Christmas Present, and the Ghost of Christmas Yet to Come!',
+    points: 1000,
+  },
+  {
+    id: 'q18',
+    category: '🎤 90s Holiday Megahits',
+    question: 'Which singer released "All I Want for Christmas Is You" in 1994?',
+    options: [
+      'Whitney Houston',
+      'Celine Dion',
+      'Mariah Carey',
+      'Christina Aguilera',
+    ],
+    correctIndex: 2,
+    explanation:
+      '🎤 Mariah Carey released "All I Want for Christmas Is You" on her 1994 album Merry Christmas—and she defrosts every November 1st!',
+    points: 1000,
+  },
 ];
 
 export interface AvatarRole {

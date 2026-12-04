@@ -161,7 +161,9 @@ export const PuzzleArena: React.FC<PuzzleArenaProps> = ({
   return (
     <div className="max-w-7xl mx-auto px-4 py-5 space-y-4">
       {/* Top Control & SLA Progress Bar */}
-      <div className="bg-[#0b1628] border border-emerald-500/30 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4 shadow-xl">
+      <div className="bg-gradient-to-r from-[#09221c]/95 via-[#0b1628]/95 to-[#240b15]/95 border-2 border-emerald-500/40 rounded-2xl overflow-hidden shadow-xl">
+        <div className="h-1.5 w-full candy-cane-bar" />
+        <div className="p-4 flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-300">
             <Puzzle className="w-5 h-5" />
@@ -169,14 +171,14 @@ export const PuzzleArena: React.FC<PuzzleArenaProps> = ({
           <div>
             <div className="flex items-center gap-2">
               <h2 className="text-lg font-extrabold text-white">
-                Cluster Stitch-Up: Reconstruct the North Pole Blueprint
+                🎄 Cluster Stitch-Up: Reconstruct Santa’s North Pole Blueprint
               </h2>
               <span className="text-xs font-mono px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
-                {lockedCount} / {totalTiles} Tiles Snapped ({progressPct}%)
+                🎁 {lockedCount} / {totalTiles} Tiles Snapped ({progressPct}%)
               </span>
             </div>
-            <p className="text-xs text-slate-400">
-              Drag any scrambled tile into its matching 6×6 blueprint slot (+150 pts per tile). All 9 players can drag pieces simultaneously!
+            <p className="text-xs text-slate-300">
+              Drag any scrambled tile into its matching 6×6 blueprint slot (+150 pts per tile). All 9 elves can drag pieces simultaneously!
             </p>
           </div>
         </div>
@@ -226,12 +228,13 @@ export const PuzzleArena: React.FC<PuzzleArenaProps> = ({
 
               <button
                 onClick={onGoToSanta}
-                className="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-extrabold text-xs flex items-center gap-1.5 shadow"
+                className="px-4 py-2 rounded-xl bg-gradient-to-r from-red-600 via-amber-500 to-emerald-600 hover:from-red-500 hover:to-emerald-500 text-white font-extrabold text-xs flex items-center gap-1.5 shadow"
               >
-                Next: Draw & Animate Santa (Host) <ArrowRight className="w-3.5 h-3.5" />
+                🎅 Next: Draw & Animate Santa (Host) <ArrowRight className="w-3.5 h-3.5" />
               </button>
             </>
           )}
+        </div>
         </div>
       </div>
 
