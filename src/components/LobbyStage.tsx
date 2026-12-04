@@ -135,33 +135,10 @@ export const LobbyStage: React.FC<LobbyStageProps> = ({
           )}
         </div>
 
-        <div className="bg-gradient-to-b from-amber-50/90 to-white border-2 border-amber-300/80 rounded-2xl p-5 flex flex-col justify-between snow-cap-top shadow-md">
-          <div>
-            <div className="flex items-center justify-between text-xs font-mono font-bold text-amber-800 mb-2">
-              <span>🎁 MISSION 03 • 10 MINS</span>
-              <span className="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300">LIVE PUPPET RIG</span>
-            </div>
-            <h3 className="text-lg font-extrabold text-slate-900 flex items-center gap-2">
-              🎨 Draw & Animate Your Santa
-            </h3>
-            <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">
-              Draw your best Santa in the 3-zone studio, watch our puppet engine animate all 9 Santas in a live North Pole Parade, and vote for Christmas awards!
-            </p>
-          </div>
-          {isAdmin && (
-            <button
-              onClick={() => onStartStage('santa')}
-              className="mt-4 w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold flex items-center justify-center gap-1.5 transition shadow-sm"
-            >
-              <Palette className="w-3.5 h-3.5" /> 🎄 Launch Santa Studio (Host)
-            </button>
-          )}
-        </div>
-
         <div className="bg-gradient-to-b from-sky-50/90 to-white border-2 border-sky-300/80 rounded-2xl p-5 flex flex-col justify-between snow-cap-top shadow-md">
           <div>
             <div className="flex items-center justify-between text-xs font-mono font-bold text-sky-800 mb-2">
-              <span>🏎️ MISSION 04 • 10 MINS</span>
+              <span>🏎️ MISSION 03 • 10 MINS</span>
               <span className="px-2 py-0.5 rounded-full bg-sky-100 text-sky-900 border border-sky-300">3-LAP CIRCUIT</span>
             </div>
             <h3 className="text-lg font-extrabold text-slate-900 flex items-center gap-2">
@@ -177,6 +154,29 @@ export const LobbyStage: React.FC<LobbyStageProps> = ({
               className="mt-4 w-full py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-extrabold flex items-center justify-center gap-1.5 transition shadow-sm"
             >
               <Flag className="w-3.5 h-3.5" /> 🏁 Launch Village Race (Host)
+            </button>
+          )}
+        </div>
+
+        <div className="bg-gradient-to-b from-amber-50/90 to-white border-2 border-amber-300/80 rounded-2xl p-5 flex flex-col justify-between snow-cap-top shadow-md">
+          <div>
+            <div className="flex items-center justify-between text-xs font-mono font-bold text-amber-800 mb-2">
+              <span>🎁 MISSION 04 • 10 MINS</span>
+              <span className="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300">LIVE PUPPET RIG</span>
+            </div>
+            <h3 className="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+              🎨 Draw & Animate Your Santa
+            </h3>
+            <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">
+              Draw your best Santa in the 3-zone studio, watch our puppet engine animate all 9 Santas in a live North Pole Parade, and vote for Christmas awards!
+            </p>
+          </div>
+          {isAdmin && (
+            <button
+              onClick={() => onStartStage('santa')}
+              className="mt-4 w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold flex items-center justify-center gap-1.5 transition shadow-sm"
+            >
+              <Palette className="w-3.5 h-3.5" /> 🎄 Launch Santa Studio (Host)
             </button>
           )}
         </div>

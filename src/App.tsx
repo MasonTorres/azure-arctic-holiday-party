@@ -283,6 +283,33 @@ export default function App() {
             onGoToSanta={() =>
               socketRef.current?.emit('host:setStage', {
                 playerId: myPlayerId,
+                stage: 'race',
+              })
+            }
+          />
+        )}
+
+        {room.stage === 'race' && (
+          <VillageRaceArena
+            race={room.race}
+            players={playersList}
+            currentPlayer={currentPlayer}
+            isAdmin={isAdmin}
+            onUpdateMyCar={(carUpdate) =>
+              socketRef.current?.emit('race:updateCar', {
+                playerId: myPlayerId,
+                ...carUpdate,
+              })
+            }
+            onStartRaceCountdown={() =>
+              socketRef.current?.emit('race:startCountdown', { playerId: myPlayerId })
+            }
+            onResetRace={() =>
+              socketRef.current?.emit('race:reset', { playerId: myPlayerId })
+            }
+            onGoToFinale={() =>
+              socketRef.current?.emit('host:setStage', {
+                playerId: myPlayerId,
                 stage: 'santa',
               })
             }
@@ -318,33 +345,6 @@ export default function App() {
                 targetPlayerId,
                 category,
               })
-            }
-            onGoToFinale={() =>
-              socketRef.current?.emit('host:setStage', {
-                playerId: myPlayerId,
-                stage: 'race',
-              })
-            }
-          />
-        )}
-
-        {room.stage === 'race' && (
-          <VillageRaceArena
-            race={room.race}
-            players={playersList}
-            currentPlayer={currentPlayer}
-            isAdmin={isAdmin}
-            onUpdateMyCar={(carUpdate) =>
-              socketRef.current?.emit('race:updateCar', {
-                playerId: myPlayerId,
-                ...carUpdate,
-              })
-            }
-            onStartRaceCountdown={() =>
-              socketRef.current?.emit('race:startCountdown', { playerId: myPlayerId })
-            }
-            onResetRace={() =>
-              socketRef.current?.emit('race:reset', { playerId: myPlayerId })
             }
             onGoToFinale={() =>
               socketRef.current?.emit('host:setStage', {

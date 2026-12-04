@@ -99,12 +99,12 @@ export const FinalePodium: React.FC<FinalePodiumProps> = ({
                   <div className="font-extrabold text-emerald-700">{p.puzzlePiecesPlaced * 150}</div>
                 </div>
                 <div>
-                  <div className="text-slate-400 font-semibold">SANTA</div>
-                  <div className="font-extrabold text-amber-700">{p.santaVotesReceived * 250}</div>
-                </div>
-                <div>
                   <div className="text-slate-400 font-semibold">RACE</div>
                   <div className="font-extrabold text-rose-700">{p.raceScore || 0}</div>
+                </div>
+                <div>
+                  <div className="text-slate-400 font-semibold">SANTA</div>
+                  <div className="font-extrabold text-amber-700">{p.santaVotesReceived * 250}</div>
                 </div>
               </div>
             </div>
@@ -138,8 +138,8 @@ export const FinalePodium: React.FC<FinalePodiumProps> = ({
                 <th className="py-2.5 px-3">ROLE</th>
                 <th className="py-2.5 px-3">QUIZ PTS</th>
                 <th className="py-2.5 px-3">PUZZLE TILES</th>
-                <th className="py-2.5 px-3">SANTA VOTES</th>
                 <th className="py-2.5 px-3">RACE PTS</th>
+                <th className="py-2.5 px-3">SANTA VOTES</th>
                 <th className="py-2.5 px-3 text-right">TOTAL SCORE</th>
               </tr>
             </thead>
@@ -156,11 +156,11 @@ export const FinalePodium: React.FC<FinalePodiumProps> = ({
                   <td className="py-3 px-3 font-mono font-bold text-emerald-700">
                     {p.puzzlePiecesPlaced} tiles ({p.puzzlePiecesPlaced * 150} pts)
                   </td>
-                  <td className="py-3 px-3 font-mono font-bold text-amber-700">
-                    {p.santaVotesReceived} votes ({p.santaVotesReceived * 250} pts)
-                  </td>
                   <td className="py-3 px-3 font-mono font-bold text-rose-700">
                     {p.raceScore || 0} pts
+                  </td>
+                  <td className="py-3 px-3 font-mono font-bold text-amber-700">
+                    {p.santaVotesReceived} votes ({p.santaVotesReceived * 250} pts)
                   </td>
                   <td className="py-3 px-3 font-mono font-extrabold text-red-700 text-right text-base">
                     {p.score}

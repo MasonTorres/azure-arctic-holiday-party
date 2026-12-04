@@ -283,7 +283,7 @@ export const PuzzleArena: React.FC<PuzzleArenaProps> = ({
                   onClick={onGoToSanta}
                   className="px-4 py-2 rounded-xl bg-gradient-to-r from-red-600 via-amber-500 to-emerald-600 hover:from-red-500 hover:to-emerald-500 text-white font-extrabold text-xs flex items-center gap-1.5 shadow"
                 >
-                  🎅 Next: Draw & Animate Santa (Host) <ArrowRight className="w-3.5 h-3.5" />
+                  🏎️ Next: Village Grand Prix (Host) <ArrowRight className="w-3.5 h-3.5" />
                 </button>
               )}
             </>

@@ -464,7 +464,7 @@ export const VillageRaceArena: React.FC<VillageRaceArenaProps> = ({
                   onClick={onGoToFinale}
                   className="px-4 py-2 rounded-xl bg-gradient-to-r from-red-600 via-amber-500 to-emerald-600 text-white font-extrabold text-xs flex items-center gap-1.5 shadow"
                 >
-                  🏆 Final Podium (Host) <ArrowRight className="w-3.5 h-3.5" />
+                  🎅 Next: Draw & Animate Santa (Host) <ArrowRight className="w-3.5 h-3.5" />
                 </button>
               </>
             )}

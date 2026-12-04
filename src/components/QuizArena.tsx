@@ -45,7 +45,7 @@ export const QuizArena: React.FC<QuizArenaProps> = ({
 
   useEffect(() => {
     const updateTimer = () => {
-      const sec = Math.min(20, Math.max(0, (Date.now() - quiz.questionStartedAt) / 1000));
+      const sec = Math.min(45, Math.max(0, (Date.now() - quiz.questionStartedAt) / 1000));
       setElapsedSec(sec);
     };
     updateTimer();
@@ -53,8 +53,8 @@ export const QuizArena: React.FC<QuizArenaProps> = ({
     return () => clearInterval(id);
   }, [quiz.questionStartedAt, quiz.currentQuestionIndex]);
 
-  const timeRemaining = Math.max(0, Math.ceil(20 - elapsedSec));
-  const progressPct = Math.max(0, Math.min(100, ((20 - elapsedSec) / 20) * 100));
+  const timeRemaining = Math.max(0, Math.ceil(45 - elapsedSec));
+  const progressPct = Math.max(0, Math.min(100, ((45 - elapsedSec) / 45) * 100));
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-6 grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -94,9 +94,9 @@ export const QuizArena: React.FC<QuizArenaProps> = ({
             <div className="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden border border-slate-200">
               <div
                 className={`h-full transition-all duration-150 ${
-                  timeRemaining > 8
+                  timeRemaining > 15
                     ? 'bg-gradient-to-r from-emerald-500 to-sky-500'
-                    : timeRemaining > 4
+                    : timeRemaining > 7
                     ? 'bg-amber-400'
                     : 'bg-rose-500'
                 }`}
@@ -122,7 +122,9 @@ export const QuizArena: React.FC<QuizArenaProps> = ({
             {question.options.map((opt, idx) => {
               const letters = ['A', 'B', 'C', 'D'];
               const isSelected = myAnswer?.optionIndex === idx;
-              const isCorrect = idx === question.correctIndex;
+              const isCorrect = question.correctIndices
+                ? question.correctIndices.includes(idx)
+                : idx === question.correctIndex;
 
               // Count how many players picked this option (shown on reveal)
               const pickers = Object.values(quiz.answers).filter((a) => a.optionIndex === idx);
@@ -146,9 +148,9 @@ export const QuizArena: React.FC<QuizArenaProps> = ({
               return (
                 <button
                   key={idx}
-                  disabled={Boolean(myAnswer) || quiz.revealed}
+                  disabled={quiz.revealed || timeRemaining <= 0}
                   onClick={() => onSubmitAnswer(idx)}
-                  className={`p-4 rounded-xl border-2 text-left transition flex flex-col justify-between gap-3 shadow-sm ${cardClass}`}
+                  className={`p-4 rounded-xl border-2 text-left transition flex flex-col justify-between gap-3 shadow-sm cursor-pointer disabled:cursor-not-allowed ${cardClass}`}
                 >
                   <div className="flex items-start gap-3">
                     <span

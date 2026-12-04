@@ -26,8 +26,33 @@ function getGridDimensions(variant) {
   return { rows: 6, cols: 6, tileW: GRID_W / 6, tileH: GRID_H / 6 };
 }
 
-// Correct option indices for the 18 default trivia questions
-const QUIZ_CORRECT_INDICES = [0, 1, 1, 0, 2, 1, 0, 0, 0, 0, 0, 3, 1, 2, 0, 1, 2, 2];
+// Correct option index (or array of valid indices) for the 19 default trivia questions
+const QUIZ_CORRECT_INDICES = [
+  0,
+  [0, 1, 2, 3],
+  1,
+  2,
+  1,
+  0,
+  2,
+  1,
+  2,
+  1,
+  0,
+  0,
+  2,
+  0,
+  0,
+  3,
+  1,
+  0,
+  0,
+];
+
+function isQuizOptionCorrect(questionIndex, optionIndex) {
+  const entry = QUIZ_CORRECT_INDICES[questionIndex] ?? 0;
+  return Array.isArray(entry) ? entry.includes(optionIndex) : optionIndex === entry;
+}
 
 const BOT_PROFILES = [
   { id: 'bot_1', name: 'Sarah (HCRP)', avatarId: 'rudolph', emoji: '🦌', roleTitle: 'Principal HCRP Architect', color: '#ef4444' },
@@ -366,14 +391,13 @@ io.on('connection', (socket) => {
   // QUIZ EVENTS
   socket.on('quiz:answer', ({ playerId, optionIndex }) => {
     if (roomState.quiz.revealed) return;
-    if (roomState.quiz.answers[playerId]) return;
     const player = roomState.players[playerId];
     if (!player) return;
 
     const timeMs = Math.max(200, Date.now() - roomState.quiz.questionStartedAt);
-    const correctIndex = QUIZ_CORRECT_INDICES[roomState.quiz.currentQuestionIndex] ?? 0;
-    const isCorrect = optionIndex === correctIndex;
-    const speedBonus = isCorrect ? Math.max(0, Math.round(((20000 - Math.min(20000, timeMs)) / 20000) * 500)) : 0;
+    if (timeMs > 45500) return; // Round timer expired
+    const isCorrect = isQuizOptionCorrect(roomState.quiz.currentQuestionIndex, optionIndex);
+    const speedBonus = isCorrect ? Math.max(0, Math.round(((45000 - Math.min(45000, timeMs)) / 45000) * 500)) : 0;
     const pointsAwarded = isCorrect ? 1000 + speedBonus : 0;
 
     if (!roomState.quiz.firstResponderName) {
@@ -785,14 +809,20 @@ setInterval(() => {
       const unansweredBots = bots.filter((b) => !roomState.quiz.answers[b.id]);
       if (unansweredBots.length > 0 && Math.random() < 0.55) {
         const bot = unansweredBots[Math.floor(Math.random() * unansweredBots.length)];
-        const correctIdx = QUIZ_CORRECT_INDICES[roomState.quiz.currentQuestionIndex] ?? 0;
-        const pickCorrect = Math.random() < 0.75;
-        const optionIndex = pickCorrect ? correctIdx : (correctIdx + 1 + Math.floor(Math.random() * 3)) % 4;
+        const entry = QUIZ_CORRECT_INDICES[roomState.quiz.currentQuestionIndex] ?? 0;
+        let optionIndex;
+        if (Array.isArray(entry)) {
+          optionIndex = entry[Math.floor(Math.random() * entry.length)];
+        } else {
+          const pickCorrect = Math.random() < 0.75;
+          optionIndex = pickCorrect ? entry : (entry + 1 + Math.floor(Math.random() * 3)) % 4;
+        }
+        const isCorrect = isQuizOptionCorrect(roomState.quiz.currentQuestionIndex, optionIndex);
         const timeMs = Date.now() - roomState.quiz.questionStartedAt;
-        const speedBonus = pickCorrect
-          ? Math.max(0, Math.round(((20000 - Math.min(20000, timeMs)) / 20000) * 500))
+        const speedBonus = isCorrect
+          ? Math.max(0, Math.round(((45000 - Math.min(45000, timeMs)) / 45000) * 500))
           : 0;
-        const pointsAwarded = pickCorrect ? 1000 + speedBonus : 0;
+        const pointsAwarded = isCorrect ? 1000 + speedBonus : 0;
 
         if (!roomState.quiz.firstResponderName) {
           roomState.quiz.firstResponderName = bot.name;
@@ -803,7 +833,7 @@ setInterval(() => {
           playerName: bot.name,
           optionIndex,
           timeMs,
-          isCorrect: pickCorrect,
+          isCorrect,
           pointsAwarded,
         };
       }
