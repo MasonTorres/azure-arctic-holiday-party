@@ -16,14 +16,15 @@ const STAGE_POSITIONS: Record<
   TeamMemberCaricature['id'],
   { x: number; y: number; scale: number }
 > = {
-  satya: { x: 185, y: 176, scale: 0.5 },
-  steven: { x: 365, y: 176, scale: 0.5 },
-  jalen: { x: 545, y: 176, scale: 0.5 },
-  yunis: { x: 745, y: 176, scale: 0.5 },
-  aline: { x: 125, y: 444, scale: 0.62 },
-  meagan: { x: 300, y: 444, scale: 0.62 },
-  mason: { x: 485, y: 444, scale: 0.64 },
-  poormina: { x: 685, y: 444, scale: 0.62 },
+  satya: { x: 135, y: 176, scale: 0.48 },
+  steven: { x: 292, y: 176, scale: 0.48 },
+  ebony: { x: 450, y: 176, scale: 0.49 },
+  jalen: { x: 608, y: 176, scale: 0.48 },
+  yunis: { x: 765, y: 176, scale: 0.48 },
+  aline: { x: 135, y: 444, scale: 0.62 },
+  meagan: { x: 335, y: 444, scale: 0.62 },
+  mason: { x: 545, y: 444, scale: 0.64 },
+  poormina: { x: 745, y: 444, scale: 0.62 },
 };
 
 export const TeamCaricatureShow: React.FC<TeamCaricatureShowProps> = ({ mode, onClose }) => {
@@ -265,7 +266,7 @@ export const TeamCaricatureShow: React.FC<TeamCaricatureShowProps> = ({ mode, on
               <h3 className="text-lg font-extrabold text-white flex items-center gap-2">
                 🎄 Azure Arc-tic Team Caricature Studio
                 <span className="text-xs px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 font-mono">
-                  All 8 Team Caricatures Live!
+                  All 9 Team Caricatures Live!
                 </span>
               </h3>
               <p className="text-xs text-slate-300">

@@ -3,7 +3,7 @@
 // that spring to life and dance around the screen when the puzzle is solved.
 
 export interface TeamMemberCaricature {
-  id: 'mason' | 'aline' | 'jalen' | 'meagan' | 'poormina' | 'satya' | 'steven' | 'yunis';
+  id: 'mason' | 'aline' | 'jalen' | 'meagan' | 'poormina' | 'satya' | 'steven' | 'yunis' | 'ebony';
   name: string;
   title: string;
   badge: string;
@@ -131,6 +131,21 @@ export const TEAM_CARICATURES: TeamMemberCaricature[] = [
       'Right hand holding a wireless microphone with silver mesh head at hip',
       'Short curly black hair, full dark beard & mustache with cool composed expression',
       'Black pants & black/white panda-style low-top sneakers',
+    ],
+    isReady: true,
+  },
+  {
+    id: 'ebony',
+    name: 'Ebony',
+    title: 'Cloud Strategy & Governance Lead',
+    badge: '💎 BLAZER BOSS',
+    quote: '“Governance is green and the North Pole fleet is dressed for success!”',
+    accentColor: '#d946ef',
+    details: [
+      'Tailored dusty-mauve / lavender-taupe notched-lapel blazer over sleek black top',
+      'Sleek side-parted chin-length black bob framing face & pearl stud earring',
+      'Warm brown complexion, arched brows & composed confident closed-lip smile',
+      'Dark tailored trousers & festive holiday poise',
     ],
     isReady: true,
   },
@@ -2799,7 +2814,313 @@ export function drawYunisCaricature(
 }
 
 /**
- * Universal dispatcher to draw any of the 8 team members by ID!
+ * 9. EBONY:
+ * - Tailored dusty-mauve / heather-lavender notched-lapel blazer over sleek black scoop/v-neck top
+ * - Sleek side-parted chin-length straight black bob hair curving inward at jawline
+ * - Warm medium-deep brown skin tone, expressive arched eyebrows, warm dark eyes & composed confident closed-lip smile
+ * - Subtle pearl/silver stud earring peeking on right side
+ */
+export function drawEbonyCaricature(
+  ctx: CanvasRenderingContext2D,
+  cx: number,
+  cy: number,
+  s: number = 1,
+  pose: CaricaturePose = { t: 0, isDancing: false, danceMove: 'groove' }
+) {
+  const { t, isDancing } = pose;
+  const phase = 6.2;
+  const bounceY = isDancing ? -Math.abs(Math.sin(t * 4.6 + phase)) * 17 * s : 0;
+  const hipSwayX = isDancing ? Math.sin(t * 2.3 + phase) * 14 * s : 0;
+  const torsoTilt = isDancing ? Math.sin(t * 2.3 + phase) * 0.09 : 0.02;
+  const headTilt = isDancing ? Math.sin(t * 2.3 + phase + 0.4) * 0.14 : -0.03;
+  const headBobY = isDancing ? Math.abs(Math.sin(t * 4.6 + phase)) * 4 * s : 0;
+  const leftLegLift = isDancing ? Math.max(0, Math.sin(t * 4.6 + phase)) * 15 * s : 0;
+  const rightLegLift = isDancing ? Math.max(0, -Math.sin(t * 4.6 + phase)) * 15 * s : 0;
+
+  ctx.save();
+  ctx.translate(cx + hipSwayX, cy + bounceY);
+  ctx.scale(s, s);
+
+  // Stage shadow
+  ctx.fillStyle = 'rgba(15, 23, 42, 0.45)';
+  ctx.beginPath();
+  ctx.ellipse(0, 198 - bounceY / s, 64, 14, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Dark tailored trousers & ankle boots
+  [
+    { x: -22, lift: leftLegLift, kick: isDancing ? Math.sin(t * 4.6 + phase) * 0.2 : 0 },
+    { x: 22, lift: rightLegLift, kick: isDancing ? -Math.sin(t * 4.6 + phase) * 0.2 : 0 },
+  ].forEach((leg, i) => {
+    ctx.save();
+    ctx.translate(leg.x, 98 - leg.lift / s);
+    ctx.rotate(leg.kick);
+    drawRoundedLimb(ctx, 0, 0, i === 0 ? 2 : -2, 72, 21, '#0f172a', '#020617', 2.5);
+    ctx.fillStyle = '#1e1b2e';
+    ctx.strokeStyle = '#64748b';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.ellipse(i === 0 ? -3 : 3, 80, 18, 9, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+  });
+
+  ctx.save();
+  ctx.rotate(torsoTilt);
+
+  // Back layer of sleek chin-length black bob hair
+  ctx.fillStyle = '#09090f';
+  ctx.strokeStyle = '#020617';
+  ctx.lineWidth = 2.2;
+  ctx.beginPath();
+  ctx.roundRect(-50, -142, 100, 96, 38);
+  ctx.fill();
+  ctx.stroke();
+
+  // Blazer sleeves (animated wave when dancing, poised when still)
+  [-52, 52].forEach((ax, idx) => {
+    ctx.save();
+    ctx.translate(ax, -20);
+    const wave = isDancing
+      ? (idx === 0 ? -0.42 : 0.42) + Math.sin(t * 5 + idx) * 0.32
+      : idx === 0
+      ? 0.08
+      : -0.08;
+    ctx.rotate(wave);
+    drawRoundedLimb(
+      ctx,
+      0,
+      0,
+      idx === 0 ? -12 : 12,
+      74,
+      22,
+      '#9e8994',
+      '#6b5862',
+      2.5
+    );
+    ctx.fillStyle = '#9c6244';
+    ctx.strokeStyle = '#693c24';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(idx === 0 ? -13 : 13, 84, 9.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+  });
+
+  // Tailored Dusty-Mauve / Heather-Lavender Blazer Torso (matching her photo!)
+  const blazerGrad = ctx.createLinearGradient(-55, -35, 55, 105);
+  blazerGrad.addColorStop(0, '#b39ea9');
+  blazerGrad.addColorStop(0.55, '#9d8792');
+  blazerGrad.addColorStop(1, '#846f7a');
+  ctx.fillStyle = blazerGrad;
+  ctx.strokeStyle = '#5c4b54';
+  ctx.lineWidth = 2.8;
+  ctx.beginPath();
+  ctx.moveTo(-52, -32);
+  ctx.quadraticCurveTo(0, -44, 52, -32);
+  ctx.quadraticCurveTo(60, 32, 48, 102);
+  ctx.quadraticCurveTo(0, 110, -48, 102);
+  ctx.quadraticCurveTo(-60, 32, -52, -32);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  // Inner sleek black top triangle visible between blazer lapels
+  ctx.fillStyle = '#09090f';
+  ctx.beginPath();
+  ctx.moveTo(-18, -28);
+  ctx.lineTo(18, -28);
+  ctx.lineTo(8, 104);
+  ctx.lineTo(-8, 104);
+  ctx.closePath();
+  ctx.fill();
+
+  // Neck & upper chest skin opening above black top
+  ctx.fillStyle = '#9c6244';
+  ctx.strokeStyle = '#693c24';
+  ctx.lineWidth = 2.2;
+  ctx.beginPath();
+  ctx.moveTo(-16, -62);
+  ctx.lineTo(16, -62);
+  ctx.lineTo(18, -14);
+  ctx.quadraticCurveTo(0, -6, -18, -14);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  // Notched Blazer Lapels (distinct tailored collar notches from photo!)
+  ctx.fillStyle = '#bca7b2';
+  ctx.strokeStyle = '#5c4b54';
+  ctx.lineWidth = 2.2;
+  // Left lapel
+  ctx.beginPath();
+  ctx.moveTo(-17, -38);
+  ctx.lineTo(-34, -24);
+  ctx.lineTo(-25, -15);
+  ctx.lineTo(-32, -8);
+  ctx.lineTo(-10, 44);
+  ctx.lineTo(-16, -34);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+  // Right lapel
+  ctx.beginPath();
+  ctx.moveTo(17, -38);
+  ctx.lineTo(34, -24);
+  ctx.lineTo(25, -15);
+  ctx.lineTo(32, -8);
+  ctx.lineTo(10, 44);
+  ctx.lineTo(16, -34);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  // Light-blue conference lanyard with summit badge
+  drawConferenceLanyard(ctx, '#e879f9', 'SUMMIT', 'EBONY', 34);
+
+  // HEAD: Warm brown complexion, side-parted chin-length black bob, composed warm closed-lip smile
+  ctx.save();
+  ctx.translate(0, -116 + headBobY / s);
+  ctx.rotate(headTilt);
+
+  // Face shape (soft oval with warm cheeks & chin)
+  const faceGrad = ctx.createRadialGradient(-6, -18, 8, 0, 4, 64);
+  faceGrad.addColorStop(0, '#b57857');
+  faceGrad.addColorStop(0.55, '#9c6244');
+  faceGrad.addColorStop(1, '#7c492f');
+  ctx.fillStyle = faceGrad;
+  ctx.strokeStyle = '#633822';
+  ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  ctx.moveTo(-43, -18);
+  ctx.bezierCurveTo(-44, -60, 44, -60, 43, -18);
+  ctx.bezierCurveTo(45, 20, 35, 48, 14, 57);
+  ctx.quadraticCurveTo(0, 62, -14, 57);
+  ctx.bezierCurveTo(-35, 48, -45, 20, -43, -18);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  // Subtle pearl/silver stud earring peeking on viewer's right side (just like in her photo!)
+  ctx.fillStyle = '#f8fafc';
+  ctx.strokeStyle = '#94a3b8';
+  ctx.lineWidth = 1.4;
+  ctx.beginPath();
+  ctx.arc(41, 16, 4.2, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+
+  // Warm cheek highlights
+  ctx.fillStyle = 'rgba(244, 114, 182, 0.16)';
+  ctx.beginPath();
+  ctx.ellipse(-24, 12, 10, 6.5, 0, 0, Math.PI * 2);
+  ctx.ellipse(24, 12, 10, 6.5, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Expressive arched dark eyebrows
+  ctx.strokeStyle = '#18181b';
+  ctx.lineWidth = 3.4;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(-29, -14);
+  ctx.quadraticCurveTo(-19, -21, -8, -14);
+  ctx.moveTo(8, -14);
+  ctx.quadraticCurveTo(19, -21, 29, -14);
+  ctx.stroke();
+
+  // Warm dark-brown almond eyes
+  [-18, 18].forEach((ex) => {
+    ctx.fillStyle = '#ffffff';
+    ctx.strokeStyle = '#27272a';
+    ctx.lineWidth = 1.7;
+    ctx.beginPath();
+    ctx.ellipse(ex, -4, 8, 4.4, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = '#1c1008';
+    ctx.beginPath();
+    ctx.arc(ex, -4, 3.7, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath();
+    ctx.arc(ex - 1.3, -5.3, 1.4, 0, Math.PI * 2);
+    ctx.fill();
+  });
+
+  // Nose with soft rounded bridge & nostrils
+  ctx.strokeStyle = '#693c24';
+  ctx.lineWidth = 2.2;
+  ctx.beginPath();
+  ctx.moveTo(-2, -9);
+  ctx.lineTo(-4, 7);
+  ctx.quadraticCurveTo(0, 12, 7, 7);
+  ctx.stroke();
+
+  // Smile lines / dimple creases flanking mouth
+  ctx.strokeStyle = 'rgba(99, 56, 34, 0.55)';
+  ctx.lineWidth = 1.8;
+  ctx.beginPath();
+  ctx.moveTo(-22, 14);
+  ctx.quadraticCurveTo(-26, 22, -21, 29);
+  ctx.moveTo(22, 14);
+  ctx.quadraticCurveTo(26, 22, 21, 29);
+  ctx.stroke();
+
+  // Full warm rose-brown closed-lip smile (matching her photo!)
+  ctx.fillStyle = '#a35c5c';
+  ctx.strokeStyle = '#632c2c';
+  ctx.lineWidth = 1.8;
+  ctx.beginPath();
+  ctx.moveTo(-18, 24);
+  ctx.quadraticCurveTo(-7, 19, 0, 21);
+  ctx.quadraticCurveTo(7, 19, 18, 24);
+  ctx.quadraticCurveTo(0, 34, -18, 24);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+  // Center lip line
+  ctx.strokeStyle = '#522121';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(-18, 24);
+  ctx.quadraticCurveTo(0, 27, 18, 24);
+  ctx.stroke();
+
+  // Sleek Side-Parted Chin-Length Black Bob Hair (deep side sweep from viewer's right to left, curving inward around jaw!)
+  ctx.fillStyle = '#09090f';
+  ctx.strokeStyle = '#020617';
+  ctx.lineWidth = 2.2;
+  ctx.beginPath();
+  // Side part at x = 14 sweeping across forehead to left side curtain and down to jaw
+  ctx.moveTo(14, -38);
+  ctx.quadraticCurveTo(-16, -34, -35, -14);
+  ctx.quadraticCurveTo(-40, 14, -33, 46);
+  ctx.lineTo(-47, 42);
+  ctx.bezierCurveTo(-55, -10, -48, -66, 0, -66);
+  ctx.bezierCurveTo(48, -66, 54, -10, 46, 40);
+  ctx.lineTo(35, 44);
+  ctx.quadraticCurveTo(41, 14, 36, -14);
+  ctx.quadraticCurveTo(28, -32, 14, -38);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  // Glossy hair highlight arc
+  ctx.strokeStyle = 'rgba(148, 163, 184, 0.28)';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.arc(-6, -24, 34, Math.PI * 1.12, Math.PI * 1.55);
+  ctx.stroke();
+
+  ctx.restore(); // end head
+  ctx.restore(); // end torso
+  ctx.restore(); // end root
+}
+
+/**
+ * Universal dispatcher to draw any of the 9 team members by ID!
  */
 export function drawTeamMemberCaricature(
   ctx: CanvasRenderingContext2D,
@@ -2826,6 +3147,8 @@ export function drawTeamMemberCaricature(
       return drawStevenCaricature(ctx, cx, cy, s, pose);
     case 'yunis':
       return drawYunisCaricature(ctx, cx, cy, s, pose);
+    case 'ebony':
+      return drawEbonyCaricature(ctx, cx, cy, s, pose);
   }
 }
 export function renderTeamCaricatureStageToCanvas(
@@ -2981,7 +3304,7 @@ export function renderTeamCaricatureStageToCanvas(
   drawFestiveStageTree(ctx, w - 42, 360, 0.9, animTime);
 
   // ============================================================================
-  // BACK ROW ON UPPER STAGE RISER (4 Teammates: Satya, Steven, Jalen, Yunis)
+  // BACK ROW ON UPPER STAGE RISER (5 Teammates: Satya, Steven, Ebony, Jalen, Yunis)
   // Staggered X positions so back-row nameplates sit cleanly between front-row heads!
   // ============================================================================
   const backRow: Array<{
@@ -2993,10 +3316,11 @@ export function renderTeamCaricatureStageToCanvas(
     scale: number;
     color: string;
   }> = [
-    { id: 'satya', label: 'SATYA', role: 'Navy Shirt • Pocket Pose', x: 185, y: 176, scale: 0.50, color: '#60a5fa' },
-    { id: 'steven', label: 'STEVEN', role: 'DevOps Days Tee', x: 365, y: 176, scale: 0.50, color: '#eab308' },
-    { id: 'jalen', label: 'JALEN', role: 'MSFT Fleece • Backpack', x: 545, y: 176, scale: 0.50, color: '#38bdf8' },
-    { id: 'yunis', label: 'YUNIS', role: 'Plaid Flannel • Mic #2', x: 745, y: 176, scale: 0.50, color: '#f43f5e' },
+    { id: 'satya', label: 'SATYA', role: 'Navy Shirt • Pocket Pose', x: 135, y: 176, scale: 0.48, color: '#60a5fa' },
+    { id: 'steven', label: 'STEVEN', role: 'DevOps Days Tee', x: 292, y: 176, scale: 0.48, color: '#eab308' },
+    { id: 'ebony', label: 'EBONY', role: 'Mauve Blazer • Governance', x: 450, y: 176, scale: 0.49, color: '#d946ef' },
+    { id: 'jalen', label: 'JALEN', role: 'MSFT Fleece • Backpack', x: 608, y: 176, scale: 0.48, color: '#38bdf8' },
+    { id: 'yunis', label: 'YUNIS', role: 'Plaid Flannel • Mic #2', x: 765, y: 176, scale: 0.48, color: '#f43f5e' },
   ];
 
   if (!hideCharacters) {
@@ -3035,10 +3359,10 @@ export function renderTeamCaricatureStageToCanvas(
     scale: number;
     color: string;
   }> = [
-    { id: 'aline', label: 'ALINE', role: 'Aloha Shirt • Blue Watch', x: 125, y: 444, scale: 0.62, color: '#10b981' },
-    { id: 'meagan', label: 'MEAGAN', role: 'Oatmeal Knit • Summit', x: 300, y: 444, scale: 0.62, color: '#ec4899' },
-    { id: 'mason', label: '🎤 MASON (MC)', role: 'Camel Sweater • Ring & Mic', x: 485, y: 444, scale: 0.64, color: '#f59e0b' },
-    { id: 'poormina', label: 'POORMINA', role: 'Black Jacket • Lilac Phone', x: 685, y: 444, scale: 0.62, color: '#a855f7' },
+    { id: 'aline', label: 'ALINE', role: 'Aloha Shirt • Blue Watch', x: 135, y: 444, scale: 0.62, color: '#10b981' },
+    { id: 'meagan', label: 'MEAGAN', role: 'Oatmeal Knit • Summit', x: 335, y: 444, scale: 0.62, color: '#ec4899' },
+    { id: 'mason', label: '🎤 MASON (MC)', role: 'Camel Sweater • Ring & Mic', x: 545, y: 444, scale: 0.64, color: '#f59e0b' },
+    { id: 'poormina', label: 'POORMINA', role: 'Black Jacket • Lilac Phone', x: 745, y: 444, scale: 0.62, color: '#a855f7' },
   ];
 
   if (!hideCharacters) {
@@ -3066,7 +3390,7 @@ export function renderTeamCaricatureStageToCanvas(
   }
 
   if (hideCharacters) {
-    // Festive center-stage celebration sign while the 8 characters are out roaming the screen
+    // Festive center-stage celebration sign while the 9 characters are out roaming the screen
     ctx.save();
     const pulse = Math.sin(animTime * 4) * 4;
     ctx.beginPath();
@@ -3080,7 +3404,7 @@ export function renderTeamCaricatureStageToCanvas(
     ctx.fillStyle = '#fde047';
     ctx.font = 'bold 16px "Segoe UI", sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText('🎉 PUZZLE COMPLETE! ALL 8 TEAMMATES JUMPED OFF THE CANVAS! 🎉', w / 2, 368 + pulse);
+    ctx.fillText('🎉 PUZZLE COMPLETE! ALL 9 TEAMMATES JUMPED OFF THE CANVAS! 🎉', w / 2, 368 + pulse);
     ctx.fillStyle = '#38bdf8';
     ctx.font = 'bold 11.5px monospace';
     ctx.fillText('Watch the crew dance & parade across your screen below! 🕺💃✨', w / 2, 386 + pulse);
@@ -3100,7 +3424,7 @@ export function renderTeamCaricatureStageToCanvas(
     ctx.fillStyle = '#0f172a';
     ctx.font = 'bold 10px "Segoe UI", sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText('🎶 "ALL 8 OF US DANCING ON AZCMAGENT v1.70!" 🎶', 450, bubbleY + 14.5);
+    ctx.fillText('🎶 "ALL 9 OF US DANCING ON AZCMAGENT v1.70!" 🎶', 450, bubbleY + 14.5);
     ctx.restore();
   }
 }

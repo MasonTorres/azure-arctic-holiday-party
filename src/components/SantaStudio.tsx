@@ -114,26 +114,33 @@ export const SantaStudio: React.FC<SantaStudioProps> = ({
 
   const santaList = Object.values(santas).sort((a, b) => a.submittedAt - b.submittedAt);
 
-  // Initialize starter Santa on first mount so preview works right away
+  // Initialize or restore Santa onto the drawing canvas whenever entering 'draw' tab
   useEffect(() => {
+    if (localTab !== 'draw') return;
     const canvas = canvasRef.current;
     if (!canvas) return;
+
     const existing = santas[currentPlayer.id];
-    if (existing) {
+    const sourceUrl = previewUrl || existing?.imageDataUrl;
+
+    if (sourceUrl) {
       const img = new Image();
       img.onload = () => {
         const ctx = canvas.getContext('2d');
         if (!ctx) return;
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         ctx.drawImage(img, 0, 0);
-        setPreviewUrl(existing.imageDataUrl);
+        if (!previewUrl) {
+          setPreviewUrl(sourceUrl);
+          setHistory((prev) => (prev.length === 0 ? [sourceUrl] : prev));
+        }
       };
-      img.src = existing.imageDataUrl;
+      img.src = sourceUrl;
     } else {
       handleAutoSketchStarter();
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [localTab]);
 
   const saveSnapshot = () => {
     const canvas = canvasRef.current;
@@ -416,7 +423,7 @@ export const SantaStudio: React.FC<SantaStudioProps> = ({
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 py-5 space-y-5">
+    <div className="max-w-[1560px] mx-auto px-4 py-4 space-y-4">
       {/* Sub-navigation Header */}
       <div className="bg-gradient-to-r from-[#240b15]/95 via-[#0b1628]/95 to-[#09221c]/95 border-2 border-amber-500/40 rounded-2xl overflow-hidden shadow-xl">
         <div className="h-1.5 w-full candy-cane-bar" />
@@ -427,10 +434,10 @@ export const SantaStudio: React.FC<SantaStudioProps> = ({
             </div>
             <div>
               <h2 className="text-lg font-extrabold text-white">
-                🎄 Santa’s Workshop Studio: 5-Part Articulated Rig & Live Parade
+                🎄 Santa’s Workshop Studio: Draw & Animate Your Santa
               </h2>
               <p className="text-xs text-slate-300">
-                Draw your Santa or stamp a teammate’s caricature head—our 5-part rig animates Head, Left Arm, Torso, Right Arm & Boots at 60 FPS!
+                Draw your Santa inside the 3 puppet zones—our engine slices Head, Torso & Boots to animate all {santaList.length}/{players.length} Santas in the Christmas Parade!
               </p>
             </div>
           </div>
@@ -477,9 +484,9 @@ export const SantaStudio: React.FC<SantaStudioProps> = ({
       </div>
 
       {localTab === 'draw' ? (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          {/* Left 4 Columns: Tool Modes, Colors, Teammate Head Stamps & Rig Controls */}
-          <div className="lg:col-span-4 bg-[#0b1628] border border-slate-800 rounded-2xl p-5 space-y-4">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          {/* Left 3 Columns: Tool Modes, Colors, Teammate Head Stamps & Rig Controls */}
+          <div className="lg:col-span-3 bg-[#0b1628] border border-slate-800 rounded-2xl p-4 space-y-4">
             {/* Tool Switcher: Brush, Paint Bucket, Eraser */}
             <div>
               <div className="text-xs font-mono uppercase text-cyan-300 font-bold mb-2">
@@ -583,16 +590,17 @@ export const SantaStudio: React.FC<SantaStudioProps> = ({
               <p className="text-[11px] text-slate-400 mb-2">
                 One-click stamps any teammate’s caricature head + Santa hat into the Head zone!
               </p>
-              <div className="grid grid-cols-4 gap-1.5">
+              <div className="grid grid-cols-2 gap-1.5">
                 {TEAM_CARICATURES.map((tm) => (
                   <button
                     key={tm.id}
                     type="button"
                     onClick={() => handleStampTeammateHead(tm.id)}
-                    className="px-2 py-1.5 rounded-lg bg-[#070e1a] hover:bg-emerald-500/20 border border-slate-800 hover:border-emerald-400/60 text-[11px] font-bold text-slate-200 hover:text-emerald-200 transition truncate"
+                    className="px-2.5 py-1.5 rounded-lg bg-[#070e1a] hover:bg-emerald-500/20 border border-slate-800 hover:border-emerald-400/60 text-xs font-bold text-slate-200 hover:text-emerald-200 transition flex items-center justify-center gap-1.5"
                     title={`Stamp ${tm.name}'s head into Zone 1`}
                   >
-                    🎅 {tm.name}
+                    <span>🎅</span>
+                    <span>{tm.name}</span>
                   </button>
                 ))}
               </div>
@@ -656,85 +664,34 @@ export const SantaStudio: React.FC<SantaStudioProps> = ({
 
               <button
                 onClick={() => setShowRigGuide(!showRigGuide)}
-                className="py-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 text-[11px] font-mono flex items-center justify-center gap-1"
+                className="col-span-2 py-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 text-xs font-mono flex items-center justify-center gap-1.5"
               >
                 <Eye className="w-3.5 h-3.5" />
-                {showRigGuide ? 'Hide Rig Zones' : 'Show Rig Zones'}
-              </button>
-
-              <button
-                onClick={() => setShowGhostSilhouette(!showGhostSilhouette)}
-                className="py-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 text-[11px] font-mono flex items-center justify-center gap-1"
-              >
-                <Sparkles className="w-3.5 h-3.5 text-amber-300" />
-                {showGhostSilhouette ? 'Hide Ghost Guide' : 'Show Ghost Guide'}
+                {showRigGuide ? 'Hide 3-Zone Puppet Rig Lines' : 'Show 3-Zone Puppet Rig Lines'}
               </button>
             </div>
           </div>
 
-          {/* Center 4 Columns: Interactive 360x440 Drawing Canvas with 5-Part Puppet Rig & Ghost Mannequin */}
-          <div className="lg:col-span-4 flex flex-col items-center">
+          {/* Center 6 Columns: Large Interactive Drawing Canvas with 3-Zone Puppet Guides */}
+          <div className="lg:col-span-6 flex flex-col items-center">
             <div className="relative bg-[#071120] border-2 border-cyan-500/40 rounded-2xl overflow-hidden shadow-2xl">
-              {/* Faint Santa Mannequin Ghost Silhouette (Non-exported visual guide) */}
-              {showGhostSilhouette && (
-                <svg
-                  viewBox="0 0 360 440"
-                  className="absolute inset-0 w-full h-full pointer-events-none z-0 opacity-20"
-                >
-                  {/* Head & Hat Guide */}
-                  <circle cx="180" cy="82" r="44" fill="none" stroke="#38bdf8" strokeWidth="2" strokeDasharray="4 4" />
-                  {/* Left Arm Guide (x: 0..100) */}
-                  <rect x="20" y="152" width="68" height="115" rx="28" fill="none" stroke="#f59e0b" strokeWidth="2" strokeDasharray="4 4" />
-                  {/* Center Torso Guide (x: 80..280) */}
-                  <ellipse cx="180" cy="235" rx="76" ry="78" fill="none" stroke="#f59e0b" strokeWidth="2" strokeDasharray="4 4" />
-                  {/* Right Arm Guide (x: 260..340) */}
-                  <rect x="272" y="152" width="68" height="115" rx="28" fill="none" stroke="#f59e0b" strokeWidth="2" strokeDasharray="4 4" />
-                  {/* Left Boot Guide */}
-                  <rect x="112" y="320" width="54" height="96" rx="18" fill="none" stroke="#10b981" strokeWidth="2" strokeDasharray="4 4" />
-                  {/* Right Boot Guide */}
-                  <rect x="194" y="320" width="54" height="96" rx="18" fill="none" stroke="#10b981" strokeWidth="2" strokeDasharray="4 4" />
-                </svg>
-              )}
-
-              {/* 5-Zone Articulation Overlay Guides */}
+              {/* 3-Zone Articulation Overlay Guides */}
               {showRigGuide && (
                 <div className="absolute inset-0 pointer-events-none z-10 flex flex-col justify-between">
-                  <div className="h-[33%] border-b border-dashed border-cyan-400/40 px-3 py-1.5 flex justify-between items-start">
-                    <span className="text-[10px] font-mono text-cyan-300/90 bg-slate-950/80 px-1.5 py-0.5 rounded">
-                      ZONE 1: HEAD & HAT (Bobs & Tilts)
+                  <div className="h-[33%] border-b border-dashed border-cyan-400/40 px-4 py-2 flex justify-between items-start">
+                    <span className="text-xs font-mono text-cyan-300/90 bg-slate-950/80 px-2 py-0.5 rounded">
+                      ZONE 1: HEAD & SANTA HAT (Bobs & Tilts)
                     </span>
                   </div>
-                  <div className="h-[38%] border-b border-dashed border-amber-400/40 relative flex">
-                    {/* Left Arm Sub-Zone (0..28%) */}
-                    <div className="w-[28%] h-full border-r border-dashed border-amber-400/35 p-1 flex items-end justify-center">
-                      <span className="text-[9px] font-mono text-amber-200/90 bg-slate-950/80 px-1 py-0.5 rounded text-center">
-                        LEFT ARM (Waves!)
-                      </span>
-                    </div>
-                    {/* Center Torso Sub-Zone (28..72%) */}
-                    <div className="w-[44%] h-full p-1.5 flex items-start justify-center">
-                      <span className="text-[9px] font-mono text-amber-300/90 bg-slate-950/80 px-1.5 py-0.5 rounded text-center">
-                        TORSO & COAT
-                      </span>
-                    </div>
-                    {/* Right Arm Sub-Zone (72..100%) */}
-                    <div className="w-[28%] h-full border-l border-dashed border-amber-400/35 p-1 flex items-end justify-center">
-                      <span className="text-[9px] font-mono text-amber-200/90 bg-slate-950/80 px-1 py-0.5 rounded text-center">
-                        RIGHT ARM (Waves!)
-                      </span>
-                    </div>
+                  <div className="h-[38%] border-b border-dashed border-amber-400/40 px-4 py-2 flex justify-between items-start">
+                    <span className="text-xs font-mono text-amber-300/90 bg-slate-950/80 px-2 py-0.5 rounded">
+                      ZONE 2: BEARD, BELLY & ARMS (Sways & Breathes)
+                    </span>
                   </div>
-                  <div className="h-[29%] relative flex">
-                    <div className="w-1/2 h-full border-r border-dashed border-emerald-400/35 p-1.5 flex items-end justify-center">
-                      <span className="text-[9px] font-mono text-emerald-300/90 bg-slate-950/80 px-1.5 py-0.5 rounded">
-                        LEFT BOOT (Steps)
-                      </span>
-                    </div>
-                    <div className="w-1/2 h-full p-1.5 flex items-end justify-center">
-                      <span className="text-[9px] font-mono text-emerald-300/90 bg-slate-950/80 px-1.5 py-0.5 rounded">
-                        RIGHT BOOT (Steps)
-                      </span>
-                    </div>
+                  <div className="h-[29%] px-4 py-2 flex justify-between items-end">
+                    <span className="text-xs font-mono text-emerald-300/90 bg-slate-950/80 px-2 py-0.5 rounded">
+                      ZONE 3: LEGS & BOOTS (Left/Right Stepping!)
+                    </span>
                   </div>
                 </div>
               )}
@@ -746,16 +703,13 @@ export const SantaStudio: React.FC<SantaStudioProps> = ({
                 onPointerDown={handlePointerDown}
                 onPointerMove={handlePointerMove}
                 onPointerUp={handlePointerUp}
-                className="relative z-10 w-[340px] sm:w-[360px] h-[415px] sm:h-[440px] cursor-crosshair touch-none"
+                className="relative z-10 w-[380px] sm:w-[480px] xl:w-[540px] h-[464px] sm:h-[586px] xl:h-[660px] cursor-crosshair touch-none"
               />
-            </div>
-            <div className="mt-2 text-[11px] font-mono text-slate-400 text-center">
-              💡 Tip: Draw Santa’s arms outstretched into the Left & Right Arm boxes so they wave!
             </div>
           </div>
 
-          {/* Right 4 Columns: Live Animated Puppet Preview & Deployment Form */}
-          <div className="lg:col-span-4 bg-[#0b1628] border border-slate-800 rounded-2xl p-5 flex flex-col justify-between space-y-4">
+          {/* Right 3 Columns: Live Animated Puppet Preview & Deployment Form */}
+          <div className="lg:col-span-3 bg-[#0b1628] border border-slate-800 rounded-2xl p-4 flex flex-col justify-between space-y-4">
             <div className="space-y-3">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-mono uppercase text-emerald-400 font-bold flex items-center gap-1.5">
