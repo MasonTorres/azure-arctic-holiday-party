@@ -50,7 +50,7 @@ export interface PuzzleTile {
   placedByName: string | null;
 }
 
-export type PuzzleVariant = 'team' | 'architecture' | 'warroom';
+export type PuzzleVariant = 'architecture' | 'team' | 'warroom';
 
 export interface PuzzleState {
   gridRows: number;

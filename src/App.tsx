@@ -264,6 +264,9 @@ export default function App() {
             onAutoSnapOne={() =>
               socketRef.current?.emit('puzzle:autoSnapOne', { playerId: myPlayerId })
             }
+            onAutoComplete={() =>
+              socketRef.current?.emit('puzzle:autoComplete', { playerId: myPlayerId })
+            }
             onGoToSanta={() =>
               socketRef.current?.emit('host:setStage', {
                 playerId: myPlayerId,

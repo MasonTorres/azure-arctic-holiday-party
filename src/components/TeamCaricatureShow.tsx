@@ -12,6 +12,20 @@ interface TeamCaricatureShowProps {
   onClose?: () => void;
 }
 
+const STAGE_POSITIONS: Record<
+  TeamMemberCaricature['id'],
+  { x: number; y: number; scale: number }
+> = {
+  satya: { x: 185, y: 176, scale: 0.5 },
+  steven: { x: 365, y: 176, scale: 0.5 },
+  jalen: { x: 545, y: 176, scale: 0.5 },
+  yunis: { x: 745, y: 176, scale: 0.5 },
+  aline: { x: 125, y: 444, scale: 0.62 },
+  meagan: { x: 300, y: 444, scale: 0.62 },
+  mason: { x: 485, y: 444, scale: 0.64 },
+  poormina: { x: 685, y: 444, scale: 0.62 },
+};
+
 export const TeamCaricatureShow: React.FC<TeamCaricatureShowProps> = ({ mode, onClose }) => {
   const stageCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const closeupCanvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -23,7 +37,9 @@ export const TeamCaricatureShow: React.FC<TeamCaricatureShowProps> = ({ mode, on
   const selectedMember =
     TEAM_CARICATURES.find((m) => m.id === selectedMemberId) || TEAM_CARICATURES[0];
 
-  // Render the main 900x600 stage canvas (either still portrait or dancing stage with all 8 team members)
+  // Render the main 900x600 stage canvas:
+  // When isDancing is false, all 8 characters stand on the stage portrait.
+  // When isDancing is true, they jump OUT of the stage canvas into the full-screen roam canvas (so there is only 1 of each person!)
   useEffect(() => {
     const canvas = stageCanvasRef.current;
     if (!canvas) return;
@@ -33,7 +49,7 @@ export const TeamCaricatureShow: React.FC<TeamCaricatureShowProps> = ({ mode, on
 
     const loop = (now: number) => {
       const t = isDancing ? (now - start) * 0.001 : 0;
-      renderTeamCaricatureStageToCanvas(canvas, t, isDancing);
+      renderTeamCaricatureStageToCanvas(canvas, t, isDancing, isDancing);
       if (isDancing) {
         animId = requestAnimationFrame(loop);
       }
@@ -132,12 +148,36 @@ export const TeamCaricatureShow: React.FC<TeamCaricatureShowProps> = ({ mode, on
       });
       ctx.restore();
 
-      // All 8 Team Members dancing around the screen perimeter / bottom parade!
+      // All 8 Team Members jump out of their exact stage positions and dance around the screen!
+      const stageRect = stageCanvasRef.current?.getBoundingClientRect();
+      const jumpDuration = 0.85; // 0.85s parabolic leap out of the canvas
+      const rawJump = Math.min(1, t / jumpDuration);
+      // Smooth ease-out cubic
+      const jumpEase = 1 - Math.pow(1 - rawJump, 3);
+      // Parabolic upward leap arc peaking mid-jump
+      const jumpArcY = Math.sin(rawJump * Math.PI) * -145;
+
       TEAM_CARICATURES.forEach((member, idx) => {
         const total = TEAM_CARICATURES.length;
-        const baseSlotX = ((idx + 0.5) / total) * (w - 160) + 80;
-        const roamX = baseSlotX + Math.sin(t * 1.1 + idx * 0.9) * 45;
-        const roamY = h - 135 + Math.cos(t * 2.2 + idx * 1.1) * 18;
+        const baseSlotX = ((idx + 0.5) / total) * (w - 140) + 70;
+        const targetX = baseSlotX + Math.sin(t * 1.1 + idx * 0.9) * 28;
+        const targetY = h - 135 + Math.cos(t * 2.2 + idx * 1.1) * 16;
+        const targetScale = 0.5;
+
+        const stagePos = STAGE_POSITIONS[member.id];
+        let startX = targetX;
+        let startY = h * 0.45;
+        let startScale = targetScale;
+
+        if (stageRect && stageRect.width > 0) {
+          startX = stageRect.left + (stagePos.x / 900) * stageRect.width;
+          startY = stageRect.top + (stagePos.y / 600) * stageRect.height;
+          startScale = stagePos.scale * (stageRect.width / 900);
+        }
+
+        const roamX = startX + (targetX - startX) * jumpEase;
+        const roamY = startY + (targetY - startY) * jumpEase + jumpArcY;
+        const currentScale = startScale + (targetScale - startScale) * jumpEase;
 
         // Glowing disco floor ring under each dancing teammate
         ctx.save();
@@ -151,7 +191,7 @@ export const TeamCaricatureShow: React.FC<TeamCaricatureShowProps> = ({ mode, on
         ctx.fill();
         ctx.restore();
 
-        drawTeamMemberCaricature(ctx, member.id, roamX, roamY, 0.48, {
+        drawTeamMemberCaricature(ctx, member.id, roamX, roamY, currentScale, {
           t: t * 1.25 + idx * 0.6,
           isDancing: true,
           danceMove,

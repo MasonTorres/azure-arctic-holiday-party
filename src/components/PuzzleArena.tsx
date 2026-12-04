@@ -16,17 +16,18 @@ interface PuzzleArenaProps {
   onResetPuzzle: (variant: PuzzleVariant) => void;
   onTriggerBlizzard: () => void;
   onAutoSnapOne: () => void;
+  onAutoComplete: () => void;
   onGoToSanta: () => void;
 }
 
 // Board virtual dimensions: 1000 x 650
-// Target 6x6 frame sits at x: 170..830 (width 660, each col = 110), y: 70..514 (height 444, each row = 74)
+// Target frame sits at x: 170..830 (width 660), y: 70..514 (height 444)
 export const BOARD_W = 1000;
 export const BOARD_H = 650;
 export const GRID_X = 170;
 export const GRID_Y = 70;
-export const TILE_W = 110;
-export const TILE_H = 74;
+export const GRID_W = 660;
+export const GRID_H = 444;
 
 export const PuzzleArena: React.FC<PuzzleArenaProps> = ({
   puzzle,
@@ -39,6 +40,7 @@ export const PuzzleArena: React.FC<PuzzleArenaProps> = ({
   onResetPuzzle,
   onTriggerBlizzard,
   onAutoSnapOne,
+  onAutoComplete,
   onGoToSanta,
 }) => {
   const boardRef = useRef<HTMLDivElement | null>(null);
@@ -52,9 +54,15 @@ export const PuzzleArena: React.FC<PuzzleArenaProps> = ({
   const [showStudioModal, setShowStudioModal] = useState<boolean>(false);
   const lastEmitRef = useRef<number>(0);
 
+  const gridRows = puzzle.gridRows || (puzzle.variant === 'architecture' ? 4 : 6);
+  const gridCols = puzzle.gridCols || (puzzle.variant === 'architecture' ? 4 : 6);
+  const tileW = GRID_W / gridCols;
+  const tileH = GRID_H / gridRows;
+
   const lockedCount = puzzle.tiles.filter((t) => t.locked).length;
-  const totalTiles = puzzle.tiles.length || 36;
+  const totalTiles = puzzle.tiles.length || gridRows * gridCols;
   const isPuzzleComplete = lockedCount === totalTiles && totalTiles > 0;
+  const isWarmupRound = puzzle.variant === 'architecture';
   const progressPct = Math.round((lockedCount / totalTiles) * 100);
   const isBlizzard = Date.now() < puzzle.blizzardUntil;
 
@@ -132,8 +140,8 @@ export const PuzzleArena: React.FC<PuzzleArenaProps> = ({
   const handlePointerMoveBoard = (e: React.PointerEvent) => {
     if (draggingTileId === null) return;
     const pt = clientToBoardCoords(e.clientX, e.clientY);
-    const nx = Math.max(8, Math.min(BOARD_W - TILE_W - 8, pt.x - dragOffset.dx));
-    const ny = Math.max(8, Math.min(BOARD_H - TILE_H - 8, pt.y - dragOffset.dy));
+    const nx = Math.max(8, Math.min(BOARD_W - tileW - 8, pt.x - dragOffset.dx));
+    const ny = Math.max(8, Math.min(BOARD_H - tileH - 8, pt.y - dragOffset.dy));
     setLocalDragPos({ x: nx, y: ny });
 
     const now = Date.now();
@@ -163,22 +171,52 @@ export const PuzzleArena: React.FC<PuzzleArenaProps> = ({
             <Puzzle className="w-5 h-5" />
           </div>
           <div>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <h2 className="text-lg font-extrabold text-white">
-                🎄 Cluster Stitch-Up: Reconstruct Santa’s North Pole Blueprint
+                {isWarmupRound
+                  ? '🎄 Puzzle 1 of 2 (4×4 Warm-Up): Reconstruct Santa’s North Pole Blueprint'
+                  : '🎉 Puzzle 2 of 2 (6×6 Main Event): Reconstruct the Team Holiday Stage!'}
               </h2>
               <span className="text-xs font-mono px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
                 🎁 {lockedCount} / {totalTiles} Tiles Snapped ({progressPct}%)
               </span>
             </div>
             <p className="text-xs text-slate-300">
-              Drag any scrambled tile into its matching 6×6 blueprint slot (+150 pts per tile). All 9 elves can drag pieces simultaneously!
+              {isWarmupRound
+                ? 'Practice Round: Drag any scrambled tile into its matching 4×4 blueprint slot (+150 pts per tile) to learn how it works!'
+                : 'Main Event: Drag all 36 scrambled tiles into their 6×6 slots (+150 pts per tile) to bring the whole team to life!'}
             </p>
           </div>
         </div>
 
         {/* Action Buttons */}
         <div className="flex flex-wrap items-center gap-2">
+          {/* 2-Stage Selector Pills */}
+          <div className="flex items-center bg-slate-900/90 border border-slate-700 rounded-xl p-1 gap-1">
+            <button
+              onClick={() => isAdmin && onResetPuzzle('architecture')}
+              disabled={!isAdmin}
+              className={`px-2.5 py-1.5 rounded-lg text-xs font-extrabold transition flex items-center gap-1 ${
+                isWarmupRound
+                  ? 'bg-cyan-500 text-slate-950 shadow'
+                  : 'text-slate-300 hover:text-white disabled:cursor-default'
+              }`}
+            >
+              1️⃣ 4×4 Practice Blueprint
+            </button>
+            <button
+              onClick={() => isAdmin && onResetPuzzle('team')}
+              disabled={!isAdmin}
+              className={`px-2.5 py-1.5 rounded-lg text-xs font-extrabold transition flex items-center gap-1 ${
+                !isWarmupRound
+                  ? 'bg-amber-400 text-slate-950 shadow'
+                  : 'text-slate-300 hover:text-white disabled:cursor-default'
+              }`}
+            >
+              2️⃣ 6×6 Main Team Puzzle
+            </button>
+          </div>
+
           <button
             onClick={() => setShowStudioModal(true)}
             className="px-3 py-2 rounded-xl bg-amber-500/25 hover:bg-amber-500/35 border border-amber-400 text-amber-200 text-xs font-extrabold flex items-center gap-1.5 shadow transition"
@@ -212,6 +250,14 @@ export const PuzzleArena: React.FC<PuzzleArenaProps> = ({
               </button>
 
               <button
+                onClick={onAutoComplete}
+                disabled={lockedCount >= totalTiles}
+                className="px-3 py-2 rounded-xl bg-emerald-500/25 hover:bg-emerald-500/35 border border-emerald-400 text-emerald-200 text-xs font-extrabold flex items-center gap-1.5 disabled:opacity-40 shadow transition"
+              >
+                <CheckCircle2 className="w-3.5 h-3.5" /> ✨ Auto-Complete Puzzle
+              </button>
+
+              <button
                 onClick={onTriggerBlizzard}
                 className="px-3 py-2 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-sky-200 text-xs font-bold flex items-center gap-1.5 transition"
               >
@@ -219,26 +265,27 @@ export const PuzzleArena: React.FC<PuzzleArenaProps> = ({
               </button>
 
               <button
-                onClick={() => {
-                  const nextVariant: PuzzleVariant =
-                    puzzle.variant === 'team'
-                      ? 'architecture'
-                      : puzzle.variant === 'architecture'
-                      ? 'warroom'
-                      : 'team';
-                  onResetPuzzle(nextVariant);
-                }}
+                onClick={() => onResetPuzzle(puzzle.variant)}
                 className="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold flex items-center gap-1.5 transition"
               >
-                <RotateCcw className="w-3.5 h-3.5" /> Switch Art ({puzzle.variant}) & Scramble
+                <RotateCcw className="w-3.5 h-3.5" /> Re-Scramble ({gridRows}×{gridCols})
               </button>
 
-              <button
-                onClick={onGoToSanta}
-                className="px-4 py-2 rounded-xl bg-gradient-to-r from-red-600 via-amber-500 to-emerald-600 hover:from-red-500 hover:to-emerald-500 text-white font-extrabold text-xs flex items-center gap-1.5 shadow"
-              >
-                🎅 Next: Draw & Animate Santa (Host) <ArrowRight className="w-3.5 h-3.5" />
-              </button>
+              {isWarmupRound && isPuzzleComplete ? (
+                <button
+                  onClick={() => onResetPuzzle('team')}
+                  className="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-400 via-emerald-400 to-cyan-400 hover:from-amber-300 hover:to-cyan-300 text-slate-950 font-extrabold text-xs flex items-center gap-1.5 shadow-lg animate-pulse"
+                >
+                  🚀 Launch Puzzle 2: Main Team 6×6! <ArrowRight className="w-3.5 h-3.5" />
+                </button>
+              ) : (
+                <button
+                  onClick={onGoToSanta}
+                  className="px-4 py-2 rounded-xl bg-gradient-to-r from-red-600 via-amber-500 to-emerald-600 hover:from-red-500 hover:to-emerald-500 text-white font-extrabold text-xs flex items-center gap-1.5 shadow"
+                >
+                  🎅 Next: Draw & Animate Santa (Host) <ArrowRight className="w-3.5 h-3.5" />
+                </button>
+              )}
             </>
           )}
         </div>
@@ -255,13 +302,13 @@ export const PuzzleArena: React.FC<PuzzleArenaProps> = ({
             style={{ aspectRatio: `${BOARD_W} / ${BOARD_H}` }}
             className="relative w-full bg-[#050c18] border-2 border-cyan-500/30 rounded-2xl overflow-hidden shadow-2xl select-none touch-none"
           >
-            {/* Central 6x6 Target Blueprint Frame */}
+            {/* Central Target Blueprint Frame (4x4 for Warm-Up, 6x6 for Main Team Puzzle) */}
             <div
               style={{
                 left: `${(GRID_X / BOARD_W) * 100}%`,
                 top: `${(GRID_Y / BOARD_H) * 100}%`,
-                width: `${((TILE_W * 6) / BOARD_W) * 100}%`,
-                height: `${((TILE_H * 6) / BOARD_H) * 100}%`,
+                width: `${(GRID_W / BOARD_W) * 100}%`,
+                height: `${(GRID_H / BOARD_H) * 100}%`,
               }}
               className="absolute border-2 border-dashed border-cyan-400/50 rounded-xl overflow-hidden bg-slate-950/80"
             >
@@ -276,11 +323,17 @@ export const PuzzleArena: React.FC<PuzzleArenaProps> = ({
                 />
               )}
 
-              {/* 6x6 Cell Grid Overlay */}
-              <div className="absolute inset-0 grid grid-cols-6 grid-rows-6 pointer-events-none">
-                {Array.from({ length: 36 }, (_, idx) => {
-                  const r = Math.floor(idx / 6) + 1;
-                  const c = (idx % 6) + 1;
+              {/* Dynamic Cell Grid Overlay */}
+              <div
+                style={{
+                  gridTemplateColumns: `repeat(${gridCols}, minmax(0, 1fr))`,
+                  gridTemplateRows: `repeat(${gridRows}, minmax(0, 1fr))`,
+                }}
+                className="absolute inset-0 grid pointer-events-none"
+              >
+                {Array.from({ length: totalTiles }, (_, idx) => {
+                  const r = Math.floor(idx / gridCols) + 1;
+                  const c = (idx % gridCols) + 1;
                   return (
                     <div
                       key={idx}
@@ -292,16 +345,43 @@ export const PuzzleArena: React.FC<PuzzleArenaProps> = ({
                 })}
               </div>
 
-              {/* SURPRISE! When all 36 tiles are locked in, the static puzzle transforms into a live animated stage & characters dance across the screen! */}
-              {isPuzzleComplete && (
+              {/* Warm-Up 4x4 Complete Overlay: Prompts Host to launch the 6x6 Main Team Puzzle */}
+              {isPuzzleComplete && isWarmupRound && (
+                <div className="absolute inset-0 z-30 bg-slate-950/65 backdrop-blur-[2px] flex flex-col items-center justify-center p-6 text-center space-y-3">
+                  <div className="px-4 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-400 text-emerald-300 text-xs font-mono font-bold">
+                    ✅ WARM-UP COMPLETE (16 / 16 TILES LOCKED)
+                  </div>
+                  <h3 className="text-2xl font-extrabold text-white drop-shadow">
+                    🎉 Awesome Job! Ready for the Main Team Puzzle?
+                  </h3>
+                  <p className="text-xs text-slate-300 max-w-md">
+                    Now that everyone has the hang of dragging & snapping tiles, let’s unlock the 6×6 Main Event featuring the whole team!
+                  </p>
+                  {isAdmin ? (
+                    <button
+                      onClick={() => onResetPuzzle('team')}
+                      className="mt-2 px-6 py-3 rounded-2xl bg-gradient-to-r from-amber-400 via-emerald-400 to-cyan-400 hover:from-amber-300 hover:to-cyan-300 text-slate-950 font-extrabold text-sm flex items-center gap-2 shadow-2xl transition transform hover:scale-105"
+                    >
+                      🚀 Start Puzzle 2: Main Team Caricature Puzzle (6×6) <ArrowRight className="w-4 h-4" />
+                    </button>
+                  ) : (
+                    <div className="text-xs font-mono text-amber-300 animate-pulse">
+                      Waiting for Host Admin to launch Puzzle 2 (6×6 Main Team Puzzle)...
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {/* SURPRISE! When all 36 tiles of the Main Team Puzzle are locked in, the static puzzle transforms into a live animated stage & characters jump out and dance! */}
+              {isPuzzleComplete && !isWarmupRound && (
                 <div className="absolute inset-0 z-30">
                   <TeamCaricatureShow mode="surpriseOverlay" />
                 </div>
               )}
             </div>
 
-            {/* Render All 36 Puzzle Tiles (hidden once the 100% live stage animation takes over) */}
-            {!isPuzzleComplete && puzzle.tiles.map((tile) => {
+            {/* Render All Puzzle Tiles (hidden once the 6x6 live stage animation takes over) */}
+            {!(isPuzzleComplete && !isWarmupRound) && puzzle.tiles.map((tile) => {
               const isDraggingByMe = draggingTileId === tile.id && localDragPos !== null;
               const x = isDraggingByMe ? localDragPos!.x : tile.x;
               const y = isDraggingByMe ? localDragPos!.y : tile.y;
@@ -314,8 +394,8 @@ export const PuzzleArena: React.FC<PuzzleArenaProps> = ({
                   style={{
                     left: `${(x / BOARD_W) * 100}%`,
                     top: `${(y / BOARD_H) * 100}%`,
-                    width: `${(TILE_W / BOARD_W) * 100}%`,
-                    height: `${(TILE_H / BOARD_H) * 100}%`,
+                    width: `${(tileW / BOARD_W) * 100}%`,
+                    height: `${(tileH / BOARD_H) * 100}%`,
                     zIndex: isDraggingByMe
                       ? 40
                       : tile.heldByPlayerId
@@ -366,29 +446,6 @@ export const PuzzleArena: React.FC<PuzzleArenaProps> = ({
                 <div className="px-6 py-3 rounded-2xl bg-slate-950/90 border border-sky-400 text-sky-200 font-extrabold text-lg flex items-center gap-2 shadow-2xl">
                   ❄️ GRINCH CHAOS MONKEY BLIZZARD IN PROGRESS! ❄️
                 </div>
-              </div>
-            )}
-
-            {/* 100% Complete Celebration Banner */}
-            {isPuzzleComplete && (
-              <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-50 bg-emerald-950/95 border-2 border-amber-400 px-6 py-3 rounded-2xl shadow-2xl flex items-center gap-4">
-                <CheckCircle2 className="w-7 h-7 text-amber-400 shrink-0" />
-                <div>
-                  <div className="font-extrabold text-white text-base">
-                    🎉 SURPRISE! The Team Caricatures Came to Life & Are Dancing! 🕺💃
-                  </div>
-                  <div className="text-xs text-emerald-300">
-                    All 36 puzzle tiles stitched together — watch Mason & the crew groove across the stage!
-                  </div>
-                </div>
-                {isAdmin && (
-                  <button
-                    onClick={onGoToSanta}
-                    className="px-4 py-2 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-extrabold text-xs shrink-0"
-                  >
-                    Deploy Santas (Host) →
-                  </button>
-                )}
               </div>
             )}
           </div>

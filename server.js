@@ -16,8 +16,15 @@ const io = new Server(server, {
 
 const GRID_X = 170;
 const GRID_Y = 70;
-const TILE_W = 110;
-const TILE_H = 74;
+const GRID_W = 660;
+const GRID_H = 444;
+
+function getGridDimensions(variant) {
+  if (variant === 'architecture') {
+    return { rows: 4, cols: 4, tileW: GRID_W / 4, tileH: GRID_H / 4 };
+  }
+  return { rows: 6, cols: 6, tileW: GRID_W / 6, tileH: GRID_H / 6 };
+}
 
 // Correct option indices for the 18 default trivia questions
 const QUIZ_CORRECT_INDICES = [0, 1, 1, 0, 2, 1, 0, 0, 0, 0, 0, 3, 1, 2, 0, 1, 2, 2];
@@ -33,26 +40,27 @@ const BOT_PROFILES = [
   { id: 'bot_8', name: 'Hannah (HIMDS)', avatarId: 'snowman-sec', emoji: '🎄', roleTitle: 'HIMDS Identity Guardian', color: '#14b8a6' },
 ];
 
-function createScrambledTiles() {
+function createScrambledTiles(rows = 4, cols = 4) {
   const tiles = [];
-  for (let r = 0; r < 6; r++) {
-    for (let c = 0; c < 6; c++) {
-      const id = r * 6 + c;
-      // Place scrambled tiles neatly along left side (x: 15..52) and right side (x: 842..880) or bottom (y: 535..568)
+  const is4x4 = rows === 4 && cols === 4;
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      const id = r * cols + c;
+      // Place scrambled tiles neatly along left side, right side, or bottom tray
       let x = 0;
       let y = 0;
       if (id % 3 === 0) {
         // Left tray
-        x = 18 + ((id * 17) % 34);
-        y = 30 + ((id * 43) % 520);
+        x = is4x4 ? 6 + ((id * 11) % 10) : 18 + ((id * 17) % 34);
+        y = 30 + ((id * 43) % (is4x4 ? 460 : 520));
       } else if (id % 3 === 1) {
         // Right tray
-        x = 844 + ((id * 19) % 36);
-        y = 30 + ((id * 47) % 520);
+        x = is4x4 ? 828 + ((id * 11) % 8) : 844 + ((id * 19) % 36);
+        y = 30 + ((id * 47) % (is4x4 ? 460 : 520));
       } else {
         // Bottom tray
-        x = 160 + ((id * 67) % 660);
-        y = 532 + ((id * 13) % 35);
+        x = 160 + ((id * 67) % (is4x4 ? 580 : 660));
+        y = is4x4 ? 524 + ((id * 9) % 12) : 532 + ((id * 13) % 35);
       }
       tiles.push({
         id,
@@ -85,13 +93,13 @@ const roomState = {
     firstResponderMs: null,
   },
   puzzle: {
-    gridRows: 6,
-    gridCols: 6,
-    variant: 'team',
+    gridRows: 4,
+    gridCols: 4,
+    variant: 'architecture',
     startedAt: Date.now(),
     completedAt: null,
     blizzardUntil: 0,
-    tiles: createScrambledTiles(),
+    tiles: createScrambledTiles(4, 4),
   },
   santas: {},
   santaSubPhase: 'draw',
@@ -252,7 +260,10 @@ io.on('connection', (socket) => {
       firstResponderName: null,
       firstResponderMs: null,
     };
-    roomState.puzzle.tiles = createScrambledTiles();
+    roomState.puzzle.variant = 'architecture';
+    roomState.puzzle.gridRows = 4;
+    roomState.puzzle.gridCols = 4;
+    roomState.puzzle.tiles = createScrambledTiles(4, 4);
     roomState.puzzle.completedAt = null;
     broadcastState();
   });
@@ -356,11 +367,12 @@ io.on('connection', (socket) => {
     tile.heldByName = null;
     tile.heldByColor = null;
 
-    const targetX = GRID_X + tile.col * TILE_W;
-    const targetY = GRID_Y + tile.row * TILE_H;
+    const { tileW, tileH } = getGridDimensions(roomState.puzzle.variant);
+    const targetX = GRID_X + tile.col * tileW;
+    const targetY = GRID_Y + tile.row * tileH;
     const dist = Math.hypot(x - targetX, y - targetY);
 
-    if (dist <= 58) {
+    if (dist <= 65) {
       tile.x = targetX;
       tile.y = targetY;
       tile.locked = true;
@@ -368,6 +380,9 @@ io.on('connection', (socket) => {
         tile.placedByPlayerId = player.id;
         tile.placedByName = player.name;
         player.puzzlePiecesPlaced += 1;
+      }
+      if (roomState.puzzle.tiles.every((t) => t.locked)) {
+        roomState.puzzle.completedAt = Date.now();
       }
     }
     broadcastState();
@@ -379,14 +394,41 @@ io.on('connection', (socket) => {
     if (unlocked.length === 0) return;
     const tile = unlocked[Math.floor(Math.random() * unlocked.length)];
     const player = roomState.players[playerId];
-    tile.x = GRID_X + tile.col * TILE_W;
-    tile.y = GRID_Y + tile.row * TILE_H;
+    const { tileW, tileH } = getGridDimensions(roomState.puzzle.variant);
+    tile.x = GRID_X + tile.col * tileW;
+    tile.y = GRID_Y + tile.row * tileH;
     tile.locked = true;
     tile.heldByPlayerId = null;
     tile.heldByName = null;
     if (player) {
       player.puzzlePiecesPlaced += 1;
     }
+    if (roomState.puzzle.tiles.every((t) => t.locked)) {
+      roomState.puzzle.completedAt = Date.now();
+    }
+    broadcastState();
+  });
+
+  socket.on('puzzle:autoComplete', ({ playerId }) => {
+    if (!isAuthorizedAdmin(playerId)) return;
+    const unlocked = roomState.puzzle.tiles.filter((t) => !t.locked);
+    if (unlocked.length === 0) return;
+    const player = roomState.players[playerId];
+    const { tileW, tileH } = getGridDimensions(roomState.puzzle.variant);
+    for (const tile of unlocked) {
+      tile.x = GRID_X + tile.col * tileW;
+      tile.y = GRID_Y + tile.row * tileH;
+      tile.locked = true;
+      tile.heldByPlayerId = null;
+      tile.heldByName = null;
+      tile.heldByColor = null;
+      if (player) {
+        tile.placedByPlayerId = player.id;
+        tile.placedByName = player.name;
+        player.puzzlePiecesPlaced += 1;
+      }
+    }
+    roomState.puzzle.completedAt = Date.now();
     broadcastState();
   });
 
@@ -398,8 +440,12 @@ io.on('connection', (socket) => {
 
   socket.on('puzzle:reset', ({ playerId, variant }) => {
     if (!isAuthorizedAdmin(playerId)) return;
-    roomState.puzzle.variant = variant || 'team';
-    roomState.puzzle.tiles = createScrambledTiles();
+    const nextVariant = variant || 'architecture';
+    const { rows, cols } = getGridDimensions(nextVariant);
+    roomState.puzzle.variant = nextVariant;
+    roomState.puzzle.gridRows = rows;
+    roomState.puzzle.gridCols = cols;
+    roomState.puzzle.tiles = createScrambledTiles(rows, cols);
     roomState.puzzle.startedAt = Date.now();
     roomState.puzzle.completedAt = null;
     broadcastState();
@@ -522,12 +568,16 @@ setInterval(() => {
     if (unlocked.length > 0 && Math.random() < 0.45) {
       const bot = bots[Math.floor(Math.random() * bots.length)];
       const tile = unlocked[Math.floor(Math.random() * unlocked.length)];
-      tile.x = GRID_X + tile.col * TILE_W;
-      tile.y = GRID_Y + tile.row * TILE_H;
+      const { tileW, tileH } = getGridDimensions(roomState.puzzle.variant);
+      tile.x = GRID_X + tile.col * tileW;
+      tile.y = GRID_Y + tile.row * tileH;
       tile.locked = true;
       tile.placedByPlayerId = bot.id;
       tile.placedByName = bot.name;
       bot.puzzlePiecesPlaced += 1;
+      if (roomState.puzzle.tiles.every((t) => t.locked)) {
+        roomState.puzzle.completedAt = Date.now();
+      }
     }
   }
 

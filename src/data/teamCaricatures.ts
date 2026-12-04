@@ -2831,7 +2831,8 @@ export function drawTeamMemberCaricature(
 export function renderTeamCaricatureStageToCanvas(
   canvas: HTMLCanvasElement,
   animTime: number = 0,
-  isDancing: boolean = false
+  isDancing: boolean = false,
+  hideCharacters: boolean = false
 ) {
   const w = 900;
   const h = 600;
@@ -2930,7 +2931,9 @@ export function renderTeamCaricatureStageToCanvas(
   ctx.fillStyle = '#38bdf8';
   ctx.font = 'bold 11.5px monospace';
   ctx.fillText(
-    isDancing
+    hideCharacters
+      ? '🚀 THE TEAM LEAPT OFF THE STAGE TO DANCE ACROSS YOUR SCREEN! 🕺💃'
+      : isDancing
       ? '🎉 SURPRISE UNLOCKED: TEAM CARICATURE DANCE PARTY ACTIVE! 🎉'
       : '🧩 STITCH ALL 36 PIECES TO BRING THE TEAM TO LIFE!',
     w / 2,
@@ -2996,14 +2999,29 @@ export function renderTeamCaricatureStageToCanvas(
     { id: 'yunis', label: 'YUNIS', role: 'Plaid Flannel • Mic #2', x: 745, y: 176, scale: 0.50, color: '#f43f5e' },
   ];
 
-  backRow.forEach((m) => {
-    drawTeamMemberCaricature(ctx, m.id, m.x, m.y, m.scale, {
-      t: animTime,
-      isDancing,
-      danceMove: 'groove',
+  if (!hideCharacters) {
+    backRow.forEach((m) => {
+      drawTeamMemberCaricature(ctx, m.id, m.x, m.y, m.scale, {
+        t: animTime,
+        isDancing,
+        danceMove: 'groove',
+      });
+      drawStageNameTag(ctx, m.x, m.y + 104, m.label, m.role, m.color);
     });
-    drawStageNameTag(ctx, m.x, m.y + 104, m.label, m.role, m.color);
-  });
+  } else {
+    // Glowing launch rings on the upper riser where the back-row crew just jumped out!
+    backRow.forEach((m) => {
+      ctx.save();
+      ctx.strokeStyle = m.color;
+      ctx.lineWidth = 2;
+      ctx.setLineDash([5, 4]);
+      ctx.beginPath();
+      ctx.ellipse(m.x, m.y + 92, 36, 10, 0, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+      drawStageNameTag(ctx, m.x, m.y + 104, `🚀 ${m.label}`, 'Dancing on screen!', m.color);
+    });
+  }
 
   // ============================================================================
   // FRONT ROW ON MAIN STAGE FLOOR (4 Teammates: Aline, Meagan, Mason MC, Poormina)
@@ -3023,16 +3041,51 @@ export function renderTeamCaricatureStageToCanvas(
     { id: 'poormina', label: 'POORMINA', role: 'Black Jacket • Lilac Phone', x: 685, y: 444, scale: 0.62, color: '#a855f7' },
   ];
 
-  frontRow.forEach((m) => {
-    drawTeamMemberCaricature(ctx, m.id, m.x, m.y, m.scale, {
-      t: animTime,
-      isDancing,
-      danceMove: 'groove',
+  if (!hideCharacters) {
+    frontRow.forEach((m) => {
+      drawTeamMemberCaricature(ctx, m.id, m.x, m.y, m.scale, {
+        t: animTime,
+        isDancing,
+        danceMove: 'groove',
+      });
+      drawStageNameTag(ctx, m.x, m.y + 132, m.label, m.role, m.color);
     });
-    drawStageNameTag(ctx, m.x, m.y + 132, m.label, m.role, m.color);
-  });
+  } else {
+    // Glowing launch rings on the main stage floor where the front-row crew just jumped out!
+    frontRow.forEach((m) => {
+      ctx.save();
+      ctx.strokeStyle = m.color;
+      ctx.lineWidth = 2.5;
+      ctx.setLineDash([6, 4]);
+      ctx.beginPath();
+      ctx.ellipse(m.x, m.y + 114, 44, 12, 0, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+      drawStageNameTag(ctx, m.x, m.y + 132, `🚀 ${m.label}`, 'Dancing on screen!', m.color);
+    });
+  }
 
-  if (isDancing) {
+  if (hideCharacters) {
+    // Festive center-stage celebration sign while the 8 characters are out roaming the screen
+    ctx.save();
+    const pulse = Math.sin(animTime * 4) * 4;
+    ctx.beginPath();
+    ctx.roundRect(w / 2 - 235, 345 + pulse, 470, 52, 14);
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.92)';
+    ctx.fill();
+    ctx.strokeStyle = '#fde047';
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+
+    ctx.fillStyle = '#fde047';
+    ctx.font = 'bold 16px "Segoe UI", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('🎉 PUZZLE COMPLETE! ALL 8 TEAMMATES JUMPED OFF THE CANVAS! 🎉', w / 2, 368 + pulse);
+    ctx.fillStyle = '#38bdf8';
+    ctx.font = 'bold 11.5px monospace';
+    ctx.fillText('Watch the crew dance & parade across your screen below! 🕺💃✨', w / 2, 386 + pulse);
+    ctx.restore();
+  } else if (isDancing) {
     // Festive Dance Banner Pill at top of riser when puzzle completes!
     ctx.save();
     const bubbleY = 300 + Math.sin(animTime * 4) * 3;
