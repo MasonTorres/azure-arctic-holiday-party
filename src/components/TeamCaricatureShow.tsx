@@ -21,10 +21,11 @@ const STAGE_POSITIONS: Record<
   ebony: { x: 450, y: 176, scale: 0.49 },
   jalen: { x: 608, y: 176, scale: 0.48 },
   yunis: { x: 765, y: 176, scale: 0.48 },
-  aline: { x: 135, y: 444, scale: 0.62 },
-  meagan: { x: 335, y: 444, scale: 0.62 },
-  mason: { x: 545, y: 444, scale: 0.64 },
-  poormina: { x: 745, y: 444, scale: 0.62 },
+  aline: { x: 118, y: 444, scale: 0.58 },
+  meagan: { x: 284, y: 444, scale: 0.58 },
+  mason: { x: 450, y: 444, scale: 0.61 },
+  christine: { x: 616, y: 444, scale: 0.58 },
+  poormina: { x: 782, y: 444, scale: 0.58 },
 };
 
 export const TeamCaricatureShow: React.FC<TeamCaricatureShowProps> = ({ mode, onClose }) => {
@@ -266,7 +267,7 @@ export const TeamCaricatureShow: React.FC<TeamCaricatureShowProps> = ({ mode, on
               <h3 className="text-lg font-extrabold text-slate-900 flex items-center gap-2">
                 🎄 Azure Arc-tic Team Caricature Studio
                 <span className="text-xs px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 font-mono">
-                  All 9 Team Caricatures Live!
+                  All 10 Team Caricatures Live!
                 </span>
               </h3>
               <p className="text-xs text-slate-600">

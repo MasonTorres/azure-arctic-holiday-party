@@ -101,7 +101,7 @@ export const AccessGate: React.FC<AccessGateProps> = ({
             </span>
           </div>
           <span className="text-xs font-mono font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-400 shadow-sm">
-            🎄 {onlineCount}/9 Elves Online
+            🎄 {onlineCount}/10 Elves Online
           </span>
         </div>
 
@@ -175,7 +175,7 @@ export const AccessGate: React.FC<AccessGateProps> = ({
                   <HelpCircle className="w-3.5 h-3.5" />
                   {showHint ? 'Hide CLI Hint' : 'Run `azcmagent version --hint`'}
                 </button>
-                <span>Teams Call Interactive Session • 9 Players</span>
+                <span>Teams Call Interactive Session • 10 Players</span>
               </div>
 
               {showHint && (
@@ -209,7 +209,7 @@ export const AccessGate: React.FC<AccessGateProps> = ({
 
               <div>
                 <label className="block text-sm font-bold text-slate-800 mb-2">
-                  Choose Your Holiday Azure Arc Persona (9 Team Roles):
+                  Choose Your Holiday Azure Arc Persona (10 Team Roles):
                 </label>
                 <div className="grid grid-cols-3 gap-2.5">
                   {ARC_AVATARS.map((av) => {

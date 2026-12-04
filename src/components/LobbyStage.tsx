@@ -30,8 +30,8 @@ export const LobbyStage: React.FC<LobbyStageProps> = ({
   onToggleBots,
   onStartStage,
 }) => {
-  // Always render 9 Connected Machine slots for the 9-person Azure Arc team
-  const slots = Array.from({ length: 9 }, (_, i) => players[i] || null);
+  // Always render 10 Connected Machine slots for the 10-person Azure Arc team
+  const slots = Array.from({ length: 10 }, (_, i) => players[i] || null);
 
   return (
     <div className="max-w-7xl mx-auto px-4 py-6 space-y-6">
@@ -42,7 +42,7 @@ export const LobbyStage: React.FC<LobbyStageProps> = ({
           <div className="space-y-2 max-w-2xl">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/90 border border-red-300 text-red-800 text-xs font-mono font-bold shadow-sm">
               <Sparkles className="w-3.5 h-3.5 text-amber-500" />
-              🎄 Resource Group: rg-northpole-prod • Target Capacity: 9 Christmas Workshop Elves 🦌
+              🎄 Resource Group: rg-northpole-prod • Target Capacity: 10 Christmas Workshop Elves 🦌
             </div>
             <h2 className="text-2xl sm:text-3xl font-extrabold bg-gradient-to-r from-red-700 via-amber-600 to-emerald-700 bg-clip-text text-transparent">
               Welcome to Santa’s Hybrid Control Plane! 🎅🎄🎁
@@ -51,11 +51,11 @@ export const LobbyStage: React.FC<LobbyStageProps> = ({
               Move your mouse around—every connected teammate can see your festive live cursor!{' '}
               {isAdmin ? (
                 <>
-                  Once all 9 Arc agents show <code className="text-emerald-700 font-mono font-bold">Status: Connected</code>, kick off Mission 1 or toggle the 9-Player Simulator to test solo.
+                  Once all 10 Arc agents show <code className="text-emerald-700 font-mono font-bold">Status: Connected</code>, kick off Mission 1 or toggle the 10-Player Simulator to test solo.
                 </>
               ) : (
                 <>
-                  Grab some hot cocoa ☕ while all 9 Azure Arc engineers connect their machines to the North Pole workshop fleet!
+                  Grab some hot cocoa ☕ while all 10 Azure Arc engineers connect their machines to the North Pole workshop fleet!
                 </>
               )}
             </p>
@@ -72,7 +72,7 @@ export const LobbyStage: React.FC<LobbyStageProps> = ({
                 }`}
               >
                 <Bot className="w-4 h-4" />
-                {botsEnabled ? 'Remove Simulated Elves' : '🦌 Simulate Full 9-Player Team'}
+                {botsEnabled ? 'Remove Simulated Elves' : '🦌 Simulate Full 10-Player Team'}
               </button>
 
               <button
@@ -168,7 +168,7 @@ export const LobbyStage: React.FC<LobbyStageProps> = ({
               🎨 Draw & Animate Your Santa
             </h3>
             <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">
-              Draw your best Santa in the 3-zone studio, watch our puppet engine animate all 9 Santas in a live North Pole Parade, and vote for Christmas awards!
+              Draw your best Santa in the 3-zone studio, watch our puppet engine animate all 10 Santas in a live North Pole Parade, and vote for Christmas awards!
             </p>
           </div>
           {isAdmin && (
@@ -182,12 +182,12 @@ export const LobbyStage: React.FC<LobbyStageProps> = ({
         </div>
       </div>
 
-      {/* 9-Player Connected Machines Fleet Grid */}
+      {/* 10-Player Connected Machines Fleet Grid */}
       <div>
         <div className="flex items-center justify-between mb-3">
           <h3 className="text-sm font-mono font-bold uppercase tracking-wider text-slate-700 flex items-center gap-2">
             <Terminal className="w-4 h-4 text-emerald-600" />
-            Microsoft.HybridCompute/machines • 9-Node Team Cluster ({players.length}/9 Connected)
+            Microsoft.HybridCompute/machines • 10-Node Team Cluster ({players.length}/10 Connected)
           </h3>
           <span className="text-xs text-slate-500 font-mono">
             Agent Version: 1.70 • Heartbeat Interval: Real-time WebSocket

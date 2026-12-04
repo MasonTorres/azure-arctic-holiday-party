@@ -97,7 +97,7 @@ export const PresenceBar: React.FC<PresenceBarProps> = ({
             </div>
             <div className="text-[11px] text-emerald-700 font-medium flex items-center gap-1.5">
               <Sparkles className="w-3 h-3 text-amber-500" />
-              <span>North Pole Holiday Party • {players.length}/9 Workshop Elves Connected</span>
+              <span>North Pole Holiday Party • {players.length}/10 Workshop Elves Connected</span>
             </div>
           </div>
         </div>
@@ -146,7 +146,7 @@ export const PresenceBar: React.FC<PresenceBarProps> = ({
 
               <button
                 onClick={onToggleBots}
-                title="Populate up to 9 simulated Azure Arc teammates to preview multiplayer solo"
+                title="Populate up to 10 simulated Azure Arc teammates to preview multiplayer solo"
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 border transition ${
                   botsEnabled
                     ? 'bg-amber-100 border-amber-500 text-amber-900'
@@ -154,7 +154,7 @@ export const PresenceBar: React.FC<PresenceBarProps> = ({
                 }`}
               >
                 <Bot className="w-3.5 h-3.5" />
-                {botsEnabled ? '🤖 9-Player Sim: ON' : '🤖 Fill to 9 Players (Sim)'}
+                {botsEnabled ? '🤖 10-Player Sim: ON' : '🤖 Fill to 10 Players (Sim)'}
               </button>
 
               <button
@@ -222,7 +222,7 @@ export const PresenceBar: React.FC<PresenceBarProps> = ({
             <div className="flex items-center gap-1.5 overflow-x-auto py-0.5">
               <span className="text-[11px] font-mono font-bold uppercase text-slate-600 mr-1 flex items-center gap-1">
                 <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
-                Live Fleet ({players.length}/9):
+                Live Fleet ({players.length}/10):
               </span>
               {sortedPlayers.map((p, idx) => {
                 const isMe = p.id === currentPlayerId;

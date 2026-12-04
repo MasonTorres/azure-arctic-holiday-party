@@ -112,12 +112,12 @@ export const FinalePodium: React.FC<FinalePodiumProps> = ({
         })}
       </div>
 
-      {/* Full 9-Player Standings Table */}
+      {/* Full 10-Player Standings Table */}
       <div className="bg-white/95 border-2 border-red-200 rounded-2xl p-6 shadow-xl">
         <div className="flex items-center justify-between mb-4">
           <h3 className="text-base font-extrabold text-slate-900 flex items-center gap-2">
             <Award className="w-5 h-5 text-red-600" />
-            Complete 9-Engineer North Pole Fleet Standings
+            Complete 10-Engineer North Pole Fleet Standings
           </h3>
           {isAdmin && (
             <button

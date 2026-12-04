@@ -337,4 +337,5 @@ export const ARC_AVATARS: AvatarRole[] = [
   { id: 'gingerbread', emoji: '🍪', name: 'Snap', title: 'Gatekeeper Policy Ninja', color: '#ec4899' },
   { id: 'snowman-sec', emoji: '🎄', name: 'Evergreen', title: 'HIMDS Identity Guardian', color: '#14b8a6' },
   { id: 'nutcracker', emoji: '💂', name: 'Krampus', title: 'Arc Chaos Engineer', color: '#6366f1' },
+  { id: 'holly-bell', emoji: '🔔', name: 'Holly', title: 'Sleigh Fleet Telemetry Lead', color: '#0d9488' },
 ];

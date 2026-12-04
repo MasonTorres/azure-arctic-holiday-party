@@ -63,6 +63,7 @@ const BOT_PROFILES = [
   { id: 'bot_6', name: 'Elena (PM)', avatarId: 'polar-bear', emoji: '🐻‍❄️', roleTitle: 'Custom Locations PM', color: '#eab308' },
   { id: 'bot_7', name: 'Kofi (Policy)', avatarId: 'gingerbread', emoji: '🍪', roleTitle: 'Gatekeeper Policy Ninja', color: '#ec4899' },
   { id: 'bot_8', name: 'Hannah (HIMDS)', avatarId: 'snowman-sec', emoji: '🎄', roleTitle: 'HIMDS Identity Guardian', color: '#14b8a6' },
+  { id: 'bot_9', name: 'Noel (Telemetry)', avatarId: 'holly-bell', emoji: '🔔', roleTitle: 'Sleigh Fleet Telemetry Lead', color: '#0d9488' },
 ];
 
 function createScrambledTiles(rows = 4, cols = 4) {
@@ -325,9 +326,9 @@ io.on('connection', (socket) => {
 
     roomState.botsEnabled = !roomState.botsEnabled;
     if (roomState.botsEnabled) {
-      // Fill up to 9 total players
+      // Fill up to 10 total players
       const humanCount = Object.values(roomState.players).filter((p) => !p.isBot).length;
-      const needed = Math.max(0, 9 - humanCount);
+      const needed = Math.max(0, 10 - humanCount);
       BOT_PROFILES.slice(0, needed).forEach((b, idx) => {
         roomState.players[b.id] = {
           ...b,
