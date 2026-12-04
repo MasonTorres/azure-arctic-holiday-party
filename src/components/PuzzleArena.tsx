@@ -163,25 +163,25 @@ export const PuzzleArena: React.FC<PuzzleArenaProps> = ({
   return (
     <div className="max-w-7xl mx-auto px-4 py-5 space-y-4">
       {/* Top Control & SLA Progress Bar */}
-      <div className="bg-gradient-to-r from-[#09221c]/95 via-[#0b1628]/95 to-[#240b15]/95 border-2 border-emerald-500/40 rounded-2xl overflow-hidden shadow-xl">
-        <div className="h-1.5 w-full candy-cane-bar" />
+      <div className="bg-gradient-to-r from-emerald-50 via-white to-red-50 border-2 border-emerald-400/70 rounded-2xl overflow-hidden shadow-xl">
+        <div className="h-2 w-full candy-cane-bar" />
         <div className="p-4 flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-300">
+          <div className="w-10 h-10 rounded-xl bg-emerald-100 border border-emerald-300 flex items-center justify-center text-emerald-700">
             <Puzzle className="w-5 h-5" />
           </div>
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <h2 className="text-lg font-extrabold text-white">
+              <h2 className="text-lg font-extrabold text-slate-900">
                 {isWarmupRound
                   ? '🎄 Puzzle 1 of 2 (4×4 Warm-Up): Reconstruct Santa’s North Pole Blueprint'
                   : '🎉 Puzzle 2 of 2 (6×6 Main Event): Reconstruct the Team Holiday Stage!'}
               </h2>
-              <span className="text-xs font-mono px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+              <span className="text-xs font-mono font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300">
                 🎁 {lockedCount} / {totalTiles} Tiles Snapped ({progressPct}%)
               </span>
             </div>
-            <p className="text-xs text-slate-300">
+            <p className="text-xs text-slate-600">
               {isWarmupRound
                 ? 'Practice Round: Drag any scrambled tile into its matching 4×4 blueprint slot (+150 pts per tile) to learn how it works!'
                 : 'Main Event: Drag all 36 scrambled tiles into their 6×6 slots (+150 pts per tile) to bring the whole team to life!'}
@@ -192,14 +192,14 @@ export const PuzzleArena: React.FC<PuzzleArenaProps> = ({
         {/* Action Buttons */}
         <div className="flex flex-wrap items-center gap-2">
           {/* 2-Stage Selector Pills */}
-          <div className="flex items-center bg-slate-900/90 border border-slate-700 rounded-xl p-1 gap-1">
+          <div className="flex items-center bg-slate-100 border border-slate-300 rounded-xl p-1 gap-1">
             <button
               onClick={() => isAdmin && onResetPuzzle('architecture')}
               disabled={!isAdmin}
               className={`px-2.5 py-1.5 rounded-lg text-xs font-extrabold transition flex items-center gap-1 ${
                 isWarmupRound
-                  ? 'bg-cyan-500 text-slate-950 shadow'
-                  : 'text-slate-300 hover:text-white disabled:cursor-default'
+                  ? 'bg-sky-500 text-white shadow'
+                  : 'text-slate-600 hover:text-slate-900 disabled:cursor-default'
               }`}
             >
               1️⃣ 4×4 Practice Blueprint
@@ -210,7 +210,7 @@ export const PuzzleArena: React.FC<PuzzleArenaProps> = ({
               className={`px-2.5 py-1.5 rounded-lg text-xs font-extrabold transition flex items-center gap-1 ${
                 !isWarmupRound
                   ? 'bg-amber-400 text-slate-950 shadow'
-                  : 'text-slate-300 hover:text-white disabled:cursor-default'
+                  : 'text-slate-600 hover:text-slate-900 disabled:cursor-default'
               }`}
             >
               2️⃣ 6×6 Main Team Puzzle
@@ -219,7 +219,7 @@ export const PuzzleArena: React.FC<PuzzleArenaProps> = ({
 
           <button
             onClick={() => setShowStudioModal(true)}
-            className="px-3 py-2 rounded-xl bg-amber-500/25 hover:bg-amber-500/35 border border-amber-400 text-amber-200 text-xs font-extrabold flex items-center gap-1.5 shadow transition"
+            className="px-3 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 border border-amber-400 text-amber-900 text-xs font-extrabold flex items-center gap-1.5 shadow-sm transition"
           >
             <Users className="w-3.5 h-3.5" /> 🕺 Preview Full Team Caricatures & Dance
           </button>
@@ -231,8 +231,8 @@ export const PuzzleArena: React.FC<PuzzleArenaProps> = ({
             onClick={() => setShowBlueprintGhost(!showBlueprintGhost)}
             className={`px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 border transition ${
               showBlueprintGhost
-                ? 'bg-cyan-500/20 border-cyan-400 text-cyan-200'
-                : 'bg-slate-800 border-slate-700 text-slate-300'
+                ? 'bg-sky-100 border-sky-400 text-sky-900'
+                : 'bg-slate-100 border-slate-300 text-slate-700'
             }`}
           >
             <Eye className="w-3.5 h-3.5" />
@@ -244,7 +244,7 @@ export const PuzzleArena: React.FC<PuzzleArenaProps> = ({
               <button
                 onClick={onAutoSnapOne}
                 disabled={lockedCount >= totalTiles}
-                className="px-3 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-200 text-xs font-bold flex items-center gap-1.5 disabled:opacity-40 transition"
+                className="px-3 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 border border-amber-400 text-amber-900 text-xs font-bold flex items-center gap-1.5 disabled:opacity-40 transition"
               >
                 <Wand2 className="w-3.5 h-3.5" /> Auto-Snap 1 Tile
               </button>
@@ -252,21 +252,21 @@ export const PuzzleArena: React.FC<PuzzleArenaProps> = ({
               <button
                 onClick={onAutoComplete}
                 disabled={lockedCount >= totalTiles}
-                className="px-3 py-2 rounded-xl bg-emerald-500/25 hover:bg-emerald-500/35 border border-emerald-400 text-emerald-200 text-xs font-extrabold flex items-center gap-1.5 disabled:opacity-40 shadow transition"
+                className="px-3 py-2 rounded-xl bg-emerald-100 hover:bg-emerald-200 border border-emerald-400 text-emerald-900 text-xs font-extrabold flex items-center gap-1.5 disabled:opacity-40 shadow-sm transition"
               >
                 <CheckCircle2 className="w-3.5 h-3.5" /> ✨ Auto-Complete Puzzle
               </button>
 
               <button
                 onClick={onTriggerBlizzard}
-                className="px-3 py-2 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-sky-200 text-xs font-bold flex items-center gap-1.5 transition"
+                className="px-3 py-2 rounded-xl bg-sky-100 hover:bg-sky-200 border border-sky-400 text-sky-900 text-xs font-bold flex items-center gap-1.5 transition"
               >
                 <Snowflake className="w-3.5 h-3.5" /> Grinch Blizzard
               </button>
 
               <button
                 onClick={() => onResetPuzzle(puzzle.variant)}
-                className="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold flex items-center gap-1.5 transition"
+                className="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-700 text-xs font-bold flex items-center gap-1.5 transition"
               >
                 <RotateCcw className="w-3.5 h-3.5" /> Re-Scramble ({gridRows}×{gridCols})
               </button>
@@ -300,7 +300,7 @@ export const PuzzleArena: React.FC<PuzzleArenaProps> = ({
             onPointerMove={handlePointerMoveBoard}
             onPointerUp={handlePointerUpBoard}
             style={{ aspectRatio: `${BOARD_W} / ${BOARD_H}` }}
-            className="relative w-full bg-[#050c18] border-2 border-cyan-500/30 rounded-2xl overflow-hidden shadow-2xl select-none touch-none"
+            className="relative w-full bg-gradient-to-br from-sky-100/90 via-white to-emerald-50/90 border-2 border-sky-300 rounded-2xl overflow-hidden shadow-xl select-none touch-none"
           >
             {/* Central Target Blueprint Frame (4x4 for Warm-Up, 6x6 for Main Team Puzzle) */}
             <div
@@ -310,7 +310,7 @@ export const PuzzleArena: React.FC<PuzzleArenaProps> = ({
                 width: `${(GRID_W / BOARD_W) * 100}%`,
                 height: `${(GRID_H / BOARD_H) * 100}%`,
               }}
-              className="absolute border-2 border-dashed border-cyan-400/50 rounded-xl overflow-hidden bg-slate-950/80"
+              className="absolute border-2 border-dashed border-sky-500/70 rounded-xl overflow-hidden bg-slate-900/90 shadow-inner"
             >
               {/* Faint ghost underlay so 9 players have visual landmarks while collaborating */}
               {showBlueprintGhost && fullPreviewUrl && (
@@ -318,7 +318,7 @@ export const PuzzleArena: React.FC<PuzzleArenaProps> = ({
                   src={fullPreviewUrl}
                   alt="Blueprint Guide"
                   className={`w-full h-full object-cover pointer-events-none transition-opacity duration-300 ${
-                    peekingFull ? 'opacity-85' : 'opacity-22'
+                    peekingFull ? 'opacity-85' : 'opacity-25'
                   }`}
                 />
               )}
@@ -337,7 +337,7 @@ export const PuzzleArena: React.FC<PuzzleArenaProps> = ({
                   return (
                     <div
                       key={idx}
-                      className="border border-slate-800/60 flex items-center justify-center text-[10px] font-mono text-slate-600/70"
+                      className="border border-slate-700/60 flex items-center justify-center text-[10px] font-mono text-slate-400/70"
                     >
                       {r}-{c}
                     </div>
@@ -347,25 +347,25 @@ export const PuzzleArena: React.FC<PuzzleArenaProps> = ({
 
               {/* Warm-Up 4x4 Complete Overlay: Prompts Host to launch the 6x6 Main Team Puzzle */}
               {isPuzzleComplete && isWarmupRound && (
-                <div className="absolute inset-0 z-30 bg-slate-950/65 backdrop-blur-[2px] flex flex-col items-center justify-center p-6 text-center space-y-3">
-                  <div className="px-4 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-400 text-emerald-300 text-xs font-mono font-bold">
+                <div className="absolute inset-0 z-30 bg-white/90 backdrop-blur-[2px] flex flex-col items-center justify-center p-6 text-center space-y-3">
+                  <div className="px-4 py-1.5 rounded-full bg-emerald-100 border border-emerald-400 text-emerald-800 text-xs font-mono font-extrabold">
                     ✅ WARM-UP COMPLETE (16 / 16 TILES LOCKED)
                   </div>
-                  <h3 className="text-2xl font-extrabold text-white drop-shadow">
+                  <h3 className="text-2xl font-extrabold text-slate-900">
                     🎉 Awesome Job! Ready for the Main Team Puzzle?
                   </h3>
-                  <p className="text-xs text-slate-300 max-w-md">
+                  <p className="text-xs text-slate-600 max-w-md">
                     Now that everyone has the hang of dragging & snapping tiles, let’s unlock the 6×6 Main Event featuring the whole team!
                   </p>
                   {isAdmin ? (
                     <button
                       onClick={() => onResetPuzzle('team')}
-                      className="mt-2 px-6 py-3 rounded-2xl bg-gradient-to-r from-amber-400 via-emerald-400 to-cyan-400 hover:from-amber-300 hover:to-cyan-300 text-slate-950 font-extrabold text-sm flex items-center gap-2 shadow-2xl transition transform hover:scale-105"
+                      className="mt-2 px-6 py-3 rounded-2xl bg-gradient-to-r from-red-600 via-amber-500 to-emerald-600 hover:from-red-500 hover:to-emerald-500 text-white font-extrabold text-sm flex items-center gap-2 shadow-xl transition transform hover:scale-105"
                     >
                       🚀 Start Puzzle 2: Main Team Caricature Puzzle (6×6) <ArrowRight className="w-4 h-4" />
                     </button>
                   ) : (
-                    <div className="text-xs font-mono text-amber-300 animate-pulse">
+                    <div className="text-xs font-mono font-bold text-amber-700 animate-pulse">
                       Waiting for Host Admin to launch Puzzle 2 (6×6 Main Team Puzzle)...
                     </div>
                   )}
@@ -403,7 +403,7 @@ export const PuzzleArena: React.FC<PuzzleArenaProps> = ({
                       : tile.locked
                       ? 10
                       : 20,
-                    borderColor: tile.heldByColor || (tile.locked ? '#10b981' : '#38bdf8'),
+                    borderColor: tile.heldByColor || (tile.locked ? '#10b981' : '#0284c7'),
                   }}
                   className={`absolute rounded-md overflow-visible transition-shadow ${
                     tile.locked
@@ -422,7 +422,7 @@ export const PuzzleArena: React.FC<PuzzleArenaProps> = ({
 
                   {/* Coordinate badge on unlocked tiles */}
                   {!tile.locked && (
-                    <span className="absolute bottom-0.5 right-0.5 px-1 py-0.2 rounded bg-slate-950/85 text-[9px] font-mono text-cyan-300 pointer-events-none">
+                    <span className="absolute bottom-0.5 right-0.5 px-1 py-0.2 rounded bg-white/95 border border-slate-300 text-[9px] font-mono font-bold text-slate-900 pointer-events-none">
                       {tile.row + 1}-{tile.col + 1}
                     </span>
                   )}
@@ -442,8 +442,8 @@ export const PuzzleArena: React.FC<PuzzleArenaProps> = ({
 
             {/* Grinch Blizzard Overlay */}
             {isBlizzard && (
-              <div className="absolute inset-0 pointer-events-none bg-sky-900/35 backdrop-blur-[2px] flex items-center justify-center z-50 animate-pulse">
-                <div className="px-6 py-3 rounded-2xl bg-slate-950/90 border border-sky-400 text-sky-200 font-extrabold text-lg flex items-center gap-2 shadow-2xl">
+              <div className="absolute inset-0 pointer-events-none bg-sky-200/50 backdrop-blur-[2px] flex items-center justify-center z-50 animate-pulse">
+                <div className="px-6 py-3 rounded-2xl bg-white/95 border-2 border-sky-500 text-sky-900 font-extrabold text-lg flex items-center gap-2 shadow-2xl">
                   ❄️ GRINCH CHAOS MONKEY BLIZZARD IN PROGRESS! ❄️
                 </div>
               </div>
@@ -452,10 +452,10 @@ export const PuzzleArena: React.FC<PuzzleArenaProps> = ({
         </div>
 
         {/* Right Sidebar: Tile Placement Contributors */}
-        <div className="bg-[#0b1628] border border-slate-800 rounded-2xl p-4 flex flex-col justify-between space-y-4">
+        <div className="bg-white/95 border-2 border-emerald-300 rounded-2xl p-4 flex flex-col justify-between space-y-4 shadow-xl snow-cap-top">
           <div>
-            <h3 className="text-sm font-bold text-white flex items-center gap-2 mb-3">
-              <Sparkles className="w-4 h-4 text-emerald-400" />
+            <h3 className="text-sm font-extrabold text-slate-900 flex items-center gap-2 mb-3">
+              <Sparkles className="w-4 h-4 text-emerald-600" />
               Cluster Reconstruction Leaderboard
             </h3>
 
@@ -465,18 +465,18 @@ export const PuzzleArena: React.FC<PuzzleArenaProps> = ({
                 .map((p) => (
                   <div
                     key={p.id}
-                    className="p-2.5 rounded-xl bg-[#070e1a] border border-slate-800 flex items-center justify-between"
+                    className="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between"
                   >
                     <div className="flex items-center gap-2 min-w-0">
                       <span className="text-lg">{p.emoji}</span>
                       <div className="min-w-0">
-                        <div className="text-xs font-bold text-white truncate">{p.name}</div>
-                        <div className="text-[10px] font-mono text-emerald-400">
+                        <div className="text-xs font-extrabold text-slate-900 truncate">{p.name}</div>
+                        <div className="text-[10px] font-mono font-bold text-emerald-700">
                           🧩 {p.puzzlePiecesPlaced} tiles snapped
                         </div>
                       </div>
                     </div>
-                    <span className="font-mono text-xs font-extrabold text-amber-300">
+                    <span className="font-mono text-xs font-extrabold text-amber-700">
                       {p.score} pts
                     </span>
                   </div>
@@ -484,12 +484,12 @@ export const PuzzleArena: React.FC<PuzzleArenaProps> = ({
             </div>
           </div>
 
-          <div className="p-3 rounded-xl bg-[#070e1a] border border-slate-800 text-[11px] text-slate-400 font-mono space-y-1">
-            <div className="text-cyan-300 font-bold">💡 Pro Tip:</div>
+          <div className="p-3 rounded-xl bg-sky-50 border border-sky-200 text-[11px] text-slate-700 font-mono space-y-1">
+            <div className="text-sky-800 font-extrabold">💡 Pro Tip:</div>
             <div>
-              Each tile shows its <code className="text-amber-300">Row-Col</code> coordinate (e.g.,{' '}
-              <code className="text-amber-300">2-4</code>) in the corner! Drop it near cell{' '}
-              <code className="text-amber-300">2-4</code> to snap it into place.
+              Each tile shows its <code className="text-red-700 font-bold">Row-Col</code> coordinate (e.g.,{' '}
+              <code className="text-red-700 font-bold">2-4</code>) in the corner! Drop it near cell{' '}
+              <code className="text-red-700 font-bold">2-4</code> to snap it into place.
             </div>
           </div>
         </div>

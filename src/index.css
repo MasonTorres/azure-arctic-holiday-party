@@ -3,13 +3,14 @@
 @tailwind utilities;
 
 body {
-  background-color: #06101c;
+  background-color: #f4f9ff;
   background-image:
-    radial-gradient(circle at 12% 15%, rgba(220, 38, 38, 0.16) 0%, transparent 38%),
-    radial-gradient(circle at 88% 18%, rgba(16, 185, 129, 0.18) 0%, transparent 40%),
-    radial-gradient(circle at 50% 0%, rgba(251, 191, 36, 0.12) 0%, transparent 45%),
-    radial-gradient(circle at 80% 85%, rgba(0, 120, 212, 0.18) 0%, transparent 45%),
-    radial-gradient(circle at 20% 85%, rgba(239, 68, 68, 0.14) 0%, transparent 42%);
+    radial-gradient(circle at 12% 15%, rgba(239, 68, 68, 0.14) 0%, transparent 40%),
+    radial-gradient(circle at 88% 18%, rgba(16, 185, 129, 0.16) 0%, transparent 42%),
+    radial-gradient(circle at 50% 0%, rgba(251, 191, 36, 0.18) 0%, transparent 48%),
+    radial-gradient(circle at 80% 85%, rgba(14, 165, 233, 0.15) 0%, transparent 45%),
+    radial-gradient(circle at 20% 85%, rgba(244, 63, 94, 0.14) 0%, transparent 42%),
+    linear-gradient(180deg, #fffdf9 0%, #f0f7ff 55%, #eefaf4 100%);
   background-attachment: fixed;
 }
 
@@ -112,10 +113,10 @@ body {
 
 /* Festive card shimmer */
 .festive-card {
-  background: linear-gradient(155deg, rgba(13, 27, 46, 0.95) 0%, rgba(10, 21, 38, 0.95) 60%, rgba(22, 18, 36, 0.92) 100%);
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.96) 0%, rgba(248, 250, 252, 0.96) 60%, rgba(254, 242, 242, 0.92) 100%);
   box-shadow:
-    0 12px 32px -8px rgba(0, 0, 0, 0.6),
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+    0 12px 32px -8px rgba(15, 23, 42, 0.12),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
 }
 
 /* Frosted snow cap on top of cards */
@@ -128,9 +129,9 @@ body {
   top: 0;
   left: 16px;
   right: 16px;
-  height: 3px;
+  height: 4px;
   border-radius: 0 0 9999px 9999px;
-  background: linear-gradient(90deg, transparent, rgba(224, 242, 254, 0.65), rgba(254, 240, 138, 0.6), rgba(224, 242, 254, 0.65), transparent);
+  background: linear-gradient(90deg, transparent, rgba(239, 68, 68, 0.55), rgba(245, 158, 11, 0.65), rgba(16, 185, 129, 0.55), transparent);
   pointer-events: none;
 }
 

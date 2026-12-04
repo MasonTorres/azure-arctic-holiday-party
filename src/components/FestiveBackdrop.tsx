@@ -31,9 +31,9 @@ export const FairyLightsGarland: React.FC<{ count?: number; className?: string }
       {bulbs.map((b) => (
         <div key={b.id} className="flex flex-col items-center relative">
           {/* Wire segment */}
-          <div className="w-6 sm:w-10 h-1.5 border-b border-emerald-900/90 rounded-b-full -mb-0.5" />
+          <div className="w-6 sm:w-10 h-1.5 border-b-2 border-emerald-700/70 rounded-b-full -mb-0.5" />
           {/* Socket */}
-          <div className="w-1.5 h-1 bg-slate-700 rounded-t-sm" />
+          <div className="w-1.5 h-1 bg-emerald-800 rounded-t-sm" />
           {/* Glowing Bulb */}
           <span
             style={{
@@ -53,28 +53,28 @@ export const FairyLightsGarland: React.FC<{ count?: number; className?: string }
 export const FestiveBackdrop: React.FC = () => {
   const snowflakes = useMemo(
     () =>
-      Array.from({ length: 34 }, (_, i) => ({
+      Array.from({ length: 38 }, (_, i) => ({
         id: i,
-        left: `${(i * 2.97) % 100}%`,
-        size: i % 5 === 0 ? 14 : i % 3 === 0 ? 11 : 7,
+        left: `${(i * 2.73) % 100}%`,
+        size: i % 5 === 0 ? 16 : i % 3 === 0 ? 13 : 10,
         duration: `${11 + (i % 9) * 2.2}s`,
         delay: `-${(i * 1.3) % 18}s`,
-        opacity: i % 4 === 0 ? 0.55 : 0.3,
-        char: i % 6 === 0 ? '❄️' : i % 9 === 0 ? '✦' : '•',
+        opacity: i % 4 === 0 ? 0.75 : 0.45,
+        char: i % 5 === 0 ? '❄️' : i % 8 === 0 ? '🎄' : i % 7 === 0 ? '✨' : '❅',
       })),
     []
   );
 
   return (
     <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden select-none" aria-hidden="true">
-      {/* Northern Lights / Christmas Aurora Glows */}
-      <div className="absolute -top-28 left-[8%] w-[32rem] h-[20rem] bg-red-600/12 rounded-full blur-[110px]" />
-      <div className="absolute -top-24 right-[10%] w-[34rem] h-[22rem] bg-emerald-500/14 rounded-full blur-[110px]" />
-      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[40rem] h-[18rem] bg-amber-400/8 rounded-full blur-[120px]" />
-      <div className="absolute bottom-8 left-[15%] w-[28rem] h-[16rem] bg-cyan-500/12 rounded-full blur-[100px]" />
-      <div className="absolute bottom-6 right-[15%] w-[28rem] h-[16rem] bg-rose-500/12 rounded-full blur-[100px]" />
+      {/* Bright Festive Holiday Glows */}
+      <div className="absolute -top-28 left-[8%] w-[32rem] h-[20rem] bg-red-400/20 rounded-full blur-[110px]" />
+      <div className="absolute -top-24 right-[10%] w-[34rem] h-[22rem] bg-emerald-400/20 rounded-full blur-[110px]" />
+      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[40rem] h-[18rem] bg-amber-300/20 rounded-full blur-[120px]" />
+      <div className="absolute bottom-8 left-[15%] w-[28rem] h-[16rem] bg-sky-300/25 rounded-full blur-[100px]" />
+      <div className="absolute bottom-6 right-[15%] w-[28rem] h-[16rem] bg-rose-300/20 rounded-full blur-[100px]" />
 
-      {/* Falling Snowflakes */}
+      {/* Falling Snowflakes & Sparkles */}
       {snowflakes.map((flake) => (
         <span
           key={flake.id}
@@ -85,21 +85,21 @@ export const FestiveBackdrop: React.FC = () => {
             animationDelay: flake.delay,
             opacity: flake.opacity,
           }}
-          className="absolute -top-8 text-sky-100 animate-snowfall"
+          className="absolute -top-8 text-sky-500/80 drop-shadow-sm animate-snowfall"
         >
           {flake.char}
         </span>
       ))}
 
       {/* Subtle Bottom Snowy Pine Silhouette Strip */}
-      <div className="absolute bottom-0 inset-x-0 h-10 bg-gradient-to-t from-[#040a12] via-[#071524]/70 to-transparent flex items-end justify-between px-6 opacity-75">
-        <div className="text-xs tracking-[0.6em] text-emerald-500/35 hidden sm:block">
+      <div className="absolute bottom-0 inset-x-0 h-11 bg-gradient-to-t from-white via-sky-50/90 to-transparent border-t border-sky-200/60 flex items-end justify-between px-6 pb-1.5">
+        <div className="text-xs tracking-[0.55em] text-emerald-700/75 hidden sm:block">
           🌲 🎄 🌲 ⛄ 🌲 🎄 🌲 🦌 🌲 🎄 🌲
         </div>
-        <div className="text-[11px] font-mono text-amber-300/40">
+        <div className="text-[11px] font-mono font-bold text-red-700/80">
           ❄️ NORTH POLE HYBRID REGION • LAPLAND-EDGE-01 ❄️
         </div>
-        <div className="text-xs tracking-[0.6em] text-emerald-500/35 hidden md:block">
+        <div className="text-xs tracking-[0.55em] text-emerald-700/75 hidden md:block">
           🌲 🎄 🌲 🎅 🌲 🎄 🌲 🎁 🌲 🎄 🌲
         </div>
       </div>

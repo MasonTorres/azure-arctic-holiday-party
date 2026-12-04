@@ -134,8 +134,8 @@ export default function App() {
 
   if (!room) {
     return (
-      <div className="min-h-screen flex items-center justify-center font-mono text-cyan-300">
-        Connecting to Azure Arc North Pole Control Plane...
+      <div className="min-h-screen flex items-center justify-center font-mono font-bold text-red-700">
+        🎄 Connecting to Azure Arc North Pole Control Plane...
       </div>
     );
   }
@@ -379,11 +379,11 @@ export default function App() {
           <div
             key={r.id}
             style={{ left: `${r.x}%` }}
-            className="absolute bottom-0 animate-float-up flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-900/90 border border-cyan-500/40 shadow-xl whitespace-nowrap"
+            className="absolute bottom-0 animate-float-up flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/95 border-2 border-red-400/70 shadow-xl whitespace-nowrap"
           >
             <span className="text-xl">{r.emoji}</span>
-            <span className="text-xs font-bold text-white">{r.playerName}:</span>
-            <span className="text-xs text-cyan-300 font-mono">{r.label}</span>
+            <span className="text-xs font-extrabold text-slate-900">{r.playerName}:</span>
+            <span className="text-xs text-emerald-700 font-mono font-bold">{r.label}</span>
           </div>
         ))}
       </div>

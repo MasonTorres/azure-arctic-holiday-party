@@ -425,18 +425,18 @@ export const SantaStudio: React.FC<SantaStudioProps> = ({
   return (
     <div className="max-w-[1560px] mx-auto px-4 py-4 space-y-4">
       {/* Sub-navigation Header */}
-      <div className="bg-gradient-to-r from-[#240b15]/95 via-[#0b1628]/95 to-[#09221c]/95 border-2 border-amber-500/40 rounded-2xl overflow-hidden shadow-xl">
-        <div className="h-1.5 w-full candy-cane-bar" />
+      <div className="bg-gradient-to-r from-red-50 via-amber-50/90 to-emerald-50 border-2 border-amber-400/70 rounded-2xl overflow-hidden shadow-xl">
+        <div className="h-2 w-full candy-cane-bar" />
         <div className="p-4 flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-red-500/20 border border-amber-400/40 flex items-center justify-center text-amber-300 text-xl">
+            <div className="w-10 h-10 rounded-xl bg-red-100 border border-red-300 flex items-center justify-center text-red-700 text-xl">
               🎅
             </div>
             <div>
-              <h2 className="text-lg font-extrabold text-white">
+              <h2 className="text-lg font-extrabold text-slate-900">
                 🎄 Santa’s Workshop Studio: Draw & Animate Your Santa
               </h2>
-              <p className="text-xs text-slate-300">
+              <p className="text-xs text-slate-600">
                 Draw your Santa inside the 3 puppet zones—our engine slices Head, Torso & Boots to animate all {santaList.length}/{players.length} Santas in the Christmas Parade!
               </p>
             </div>
@@ -449,10 +449,10 @@ export const SantaStudio: React.FC<SantaStudioProps> = ({
                   setLocalTab('draw');
                   onSetSubPhase('draw');
                 }}
-                className={`px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition ${
+                className={`px-4 py-2 rounded-xl text-xs font-extrabold flex items-center gap-1.5 transition ${
                   localTab === 'draw'
                     ? 'bg-amber-400 text-slate-950 shadow'
-                    : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+                    : 'bg-white border border-slate-300 text-slate-700 hover:bg-slate-100'
                 }`}
               >
                 <Palette className="w-3.5 h-3.5" /> 1. Drawing Studio (All)
@@ -463,10 +463,10 @@ export const SantaStudio: React.FC<SantaStudioProps> = ({
                   setLocalTab('parade');
                   onSetSubPhase('parade');
                 }}
-                className={`px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition ${
+                className={`px-4 py-2 rounded-xl text-xs font-extrabold flex items-center gap-1.5 transition ${
                   localTab === 'parade'
-                    ? 'bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950 shadow'
-                    : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+                    ? 'bg-gradient-to-r from-emerald-500 to-sky-500 text-white shadow'
+                    : 'bg-white border border-slate-300 text-slate-700 hover:bg-slate-100'
                 }`}
               >
                 <Sparkles className="w-3.5 h-3.5" /> 2. Live Animated Parade ({santaList.length} Deployed)
@@ -486,10 +486,10 @@ export const SantaStudio: React.FC<SantaStudioProps> = ({
       {localTab === 'draw' ? (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
           {/* Left 3 Columns: Tool Modes, Colors, Teammate Head Stamps & Rig Controls */}
-          <div className="lg:col-span-3 bg-[#0b1628] border border-slate-800 rounded-2xl p-4 space-y-4">
+          <div className="lg:col-span-3 bg-white/95 border-2 border-red-200 rounded-2xl p-4 space-y-4 shadow-xl snow-cap-top">
             {/* Tool Switcher: Brush, Paint Bucket, Eraser */}
             <div>
-              <div className="text-xs font-mono uppercase text-cyan-300 font-bold mb-2">
+              <div className="text-xs font-mono uppercase text-red-700 font-extrabold mb-2">
                 1. Drawing Tool
               </div>
               <div className="grid grid-cols-3 gap-2">
@@ -501,8 +501,8 @@ export const SantaStudio: React.FC<SantaStudioProps> = ({
                   }}
                   className={`py-2 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 border transition ${
                     toolMode === 'brush'
-                      ? 'bg-cyan-500 text-slate-950 border-cyan-300 shadow'
-                      : 'bg-[#070e1a] border-slate-800 text-slate-300 hover:border-slate-600'
+                      ? 'bg-sky-500 text-white border-sky-600 shadow'
+                      : 'bg-slate-50 border-slate-200 text-slate-700 hover:border-slate-400'
                   }`}
                 >
                   <Brush className="w-3.5 h-3.5" /> Brush
@@ -515,8 +515,8 @@ export const SantaStudio: React.FC<SantaStudioProps> = ({
                   }}
                   className={`py-2 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 border transition ${
                     toolMode === 'bucket'
-                      ? 'bg-amber-400 text-slate-950 border-amber-300 shadow'
-                      : 'bg-[#070e1a] border-slate-800 text-slate-300 hover:border-slate-600'
+                      ? 'bg-amber-400 text-slate-950 border-amber-500 shadow'
+                      : 'bg-slate-50 border-slate-200 text-slate-700 hover:border-slate-400'
                   }`}
                 >
                   <PaintBucket className="w-3.5 h-3.5" /> Fill Bucket
@@ -529,8 +529,8 @@ export const SantaStudio: React.FC<SantaStudioProps> = ({
                   }}
                   className={`py-2 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 border transition ${
                     toolMode === 'eraser'
-                      ? 'bg-rose-500 text-white border-rose-300 shadow'
-                      : 'bg-[#070e1a] border-slate-800 text-slate-300 hover:border-slate-600'
+                      ? 'bg-rose-500 text-white border-rose-600 shadow'
+                      : 'bg-slate-50 border-slate-200 text-slate-700 hover:border-slate-400'
                   }`}
                 >
                   <Eraser className="w-3.5 h-3.5" /> Eraser
@@ -540,7 +540,7 @@ export const SantaStudio: React.FC<SantaStudioProps> = ({
 
             {/* Paint Colors */}
             <div>
-              <div className="text-xs font-mono uppercase text-cyan-300 font-bold mb-2">
+              <div className="text-xs font-mono uppercase text-red-700 font-extrabold mb-2">
                 2. Paint Colors {toolMode === 'bucket' && '(Click Canvas to Flood-Fill!)'}
               </div>
               <div className="grid grid-cols-5 gap-2">
@@ -556,10 +556,10 @@ export const SantaStudio: React.FC<SantaStudioProps> = ({
                     }}
                     title={c.name}
                     style={{ backgroundColor: c.hex }}
-                    className={`h-8 rounded-xl border-2 transition ${
+                    className={`h-8 rounded-xl border-2 transition shadow-sm ${
                       (toolMode === 'brush' || toolMode === 'bucket') && brushColor === c.hex
-                        ? 'border-white scale-110 ring-2 ring-cyan-400'
-                        : 'border-slate-700 opacity-85 hover:opacity-100'
+                        ? 'border-slate-900 scale-110 ring-2 ring-red-400'
+                        : 'border-slate-300 opacity-90 hover:opacity-100'
                     }`}
                   />
                 ))}
@@ -568,7 +568,7 @@ export const SantaStudio: React.FC<SantaStudioProps> = ({
 
             {/* Brush Size */}
             <div>
-              <div className="flex items-center justify-between text-xs font-mono text-slate-300 mb-1">
+              <div className="flex items-center justify-between text-xs font-mono font-bold text-slate-700 mb-1">
                 <span>{toolMode === 'eraser' ? 'Eraser Size' : 'Brush Thickness'}</span>
                 <span>{brushSize}px</span>
               </div>
@@ -578,16 +578,16 @@ export const SantaStudio: React.FC<SantaStudioProps> = ({
                 max={32}
                 value={brushSize}
                 onChange={(e) => setBrushSize(Number(e.target.value))}
-                className="w-full accent-cyan-400"
+                className="w-full accent-red-500"
               />
             </div>
 
             {/* Stamp Teammate Head into Zone 1 */}
             <div>
-              <div className="text-xs font-mono uppercase text-emerald-300 font-bold mb-1.5 flex items-center gap-1.5">
+              <div className="text-xs font-mono uppercase text-emerald-700 font-extrabold mb-1.5 flex items-center gap-1.5">
                 <Users className="w-3.5 h-3.5" /> 3. Stamp Teammate Head (Zone 1)
               </div>
-              <p className="text-[11px] text-slate-400 mb-2">
+              <p className="text-[11px] text-slate-500 mb-2">
                 One-click stamps any teammate’s caricature head + Santa hat into the Head zone!
               </p>
               <div className="grid grid-cols-2 gap-1.5">
@@ -596,7 +596,7 @@ export const SantaStudio: React.FC<SantaStudioProps> = ({
                     key={tm.id}
                     type="button"
                     onClick={() => handleStampTeammateHead(tm.id)}
-                    className="px-2.5 py-1.5 rounded-lg bg-[#070e1a] hover:bg-emerald-500/20 border border-slate-800 hover:border-emerald-400/60 text-xs font-bold text-slate-200 hover:text-emerald-200 transition flex items-center justify-center gap-1.5"
+                    className="px-2.5 py-1.5 rounded-lg bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-400 text-xs font-bold text-slate-800 hover:text-emerald-800 transition flex items-center justify-center gap-1.5 shadow-sm"
                     title={`Stamp ${tm.name}'s head into Zone 1`}
                   >
                     <span>🎅</span>
@@ -608,7 +608,7 @@ export const SantaStudio: React.FC<SantaStudioProps> = ({
 
             {/* Quick Fun Props Stamps */}
             <div>
-              <div className="text-xs font-mono uppercase text-amber-300 font-bold mb-1.5">
+              <div className="text-xs font-mono uppercase text-amber-700 font-extrabold mb-1.5">
                 4. Click-to-Place Holiday & Arc Props
               </div>
               <div className="flex flex-wrap gap-1.5">
@@ -626,10 +626,10 @@ export const SantaStudio: React.FC<SantaStudioProps> = ({
                           setToolMode('stamp');
                         }
                       }}
-                      className={`px-2.5 py-1 rounded-lg text-xs font-semibold border transition ${
+                      className={`px-2.5 py-1 rounded-lg text-xs font-bold border transition ${
                         active
-                          ? 'bg-amber-400 text-slate-950 border-amber-300 font-bold'
-                          : 'bg-[#070e1a] border-slate-800 text-slate-300 hover:border-slate-600'
+                          ? 'bg-amber-400 text-slate-950 border-amber-500 font-extrabold'
+                          : 'bg-slate-50 border-slate-200 text-slate-700 hover:border-slate-400'
                       }`}
                     >
                       {st.label}
@@ -640,31 +640,31 @@ export const SantaStudio: React.FC<SantaStudioProps> = ({
             </div>
 
             {/* Canvas Actions */}
-            <div className="grid grid-cols-2 gap-2 pt-2 border-t border-slate-800">
+            <div className="grid grid-cols-2 gap-2 pt-2 border-t border-slate-200">
               <button
                 onClick={handleAutoSketchStarter}
-                className="col-span-2 py-2 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/40 text-cyan-200 text-xs font-bold flex items-center justify-center gap-1.5"
+                className="col-span-2 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-300 text-sky-900 text-xs font-extrabold flex items-center justify-center gap-1.5"
               >
-                <Wand2 className="w-4 h-4" /> Auto-Sketch Starter Santa (Customize!)
+                <Wand2 className="w-4 h-4 text-sky-600" /> Auto-Sketch Starter Santa (Customize!)
               </button>
 
               <button
                 onClick={handleUndo}
-                className="py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold flex items-center justify-center gap-1.5"
+                className="py-2 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 text-xs font-bold flex items-center justify-center gap-1.5"
               >
                 <Undo2 className="w-3.5 h-3.5" /> Undo
               </button>
 
               <button
                 onClick={handleClear}
-                className="py-2 rounded-xl bg-rose-950/60 hover:bg-rose-900/70 border border-rose-500/30 text-rose-200 text-xs font-semibold flex items-center justify-center gap-1.5"
+                className="py-2 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-300 text-rose-800 text-xs font-bold flex items-center justify-center gap-1.5"
               >
                 <Trash2 className="w-3.5 h-3.5" /> Clear Canvas
               </button>
 
               <button
                 onClick={() => setShowRigGuide(!showRigGuide)}
-                className="col-span-2 py-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 text-xs font-mono flex items-center justify-center gap-1.5"
+                className="col-span-2 py-2 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 text-xs font-mono font-bold flex items-center justify-center gap-1.5"
               >
                 <Eye className="w-3.5 h-3.5" />
                 {showRigGuide ? 'Hide 3-Zone Puppet Rig Lines' : 'Show 3-Zone Puppet Rig Lines'}
@@ -674,22 +674,22 @@ export const SantaStudio: React.FC<SantaStudioProps> = ({
 
           {/* Center 6 Columns: Large Interactive Drawing Canvas with 3-Zone Puppet Guides */}
           <div className="lg:col-span-6 flex flex-col items-center">
-            <div className="relative bg-[#071120] border-2 border-cyan-500/40 rounded-2xl overflow-hidden shadow-2xl">
+            <div className="relative bg-gradient-to-b from-sky-100 via-sky-50 to-white border-2 border-sky-400 rounded-2xl overflow-hidden shadow-2xl">
               {/* 3-Zone Articulation Overlay Guides */}
               {showRigGuide && (
                 <div className="absolute inset-0 pointer-events-none z-10 flex flex-col justify-between">
-                  <div className="h-[33%] border-b border-dashed border-cyan-400/40 px-4 py-2 flex justify-between items-start">
-                    <span className="text-xs font-mono text-cyan-300/90 bg-slate-950/80 px-2 py-0.5 rounded">
+                  <div className="h-[33%] border-b-2 border-dashed border-sky-400/70 px-4 py-2 flex justify-between items-start">
+                    <span className="text-xs font-mono font-bold text-sky-900 bg-white/90 border border-sky-300 px-2 py-0.5 rounded shadow-sm">
                       ZONE 1: HEAD & SANTA HAT (Bobs & Tilts)
                     </span>
                   </div>
-                  <div className="h-[38%] border-b border-dashed border-amber-400/40 px-4 py-2 flex justify-between items-start">
-                    <span className="text-xs font-mono text-amber-300/90 bg-slate-950/80 px-2 py-0.5 rounded">
+                  <div className="h-[38%] border-b-2 border-dashed border-amber-400/70 px-4 py-2 flex justify-between items-start">
+                    <span className="text-xs font-mono font-bold text-amber-900 bg-white/90 border border-amber-300 px-2 py-0.5 rounded shadow-sm">
                       ZONE 2: BEARD, BELLY & ARMS (Sways & Breathes)
                     </span>
                   </div>
                   <div className="h-[29%] px-4 py-2 flex justify-between items-end">
-                    <span className="text-xs font-mono text-emerald-300/90 bg-slate-950/80 px-2 py-0.5 rounded">
+                    <span className="text-xs font-mono font-bold text-emerald-900 bg-white/90 border border-emerald-300 px-2 py-0.5 rounded shadow-sm">
                       ZONE 3: LEGS & BOOTS (Left/Right Stepping!)
                     </span>
                   </div>
@@ -709,16 +709,16 @@ export const SantaStudio: React.FC<SantaStudioProps> = ({
           </div>
 
           {/* Right 3 Columns: Live Animated Puppet Preview & Deployment Form */}
-          <div className="lg:col-span-3 bg-[#0b1628] border border-slate-800 rounded-2xl p-4 flex flex-col justify-between space-y-4">
+          <div className="lg:col-span-3 bg-white/95 border-2 border-emerald-200 rounded-2xl p-4 flex flex-col justify-between space-y-4 shadow-xl snow-cap-top">
             <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-mono uppercase text-emerald-400 font-bold flex items-center gap-1.5">
+                <span className="text-xs font-mono uppercase text-emerald-700 font-extrabold flex items-center gap-1.5">
                   <Sparkles className="w-3.5 h-3.5" /> Live Puppet Animation Preview
                 </span>
-                <span className="text-[11px] font-mono text-slate-400">60 FPS Rig</span>
+                <span className="text-[11px] font-mono font-bold text-slate-500">60 FPS Rig</span>
               </div>
 
-              <div className="bg-gradient-to-b from-[#06101e] to-[#0f2942] border border-cyan-500/30 rounded-2xl p-2 flex flex-col items-center justify-center">
+              <div className="bg-gradient-to-b from-sky-100/80 via-white to-emerald-50/80 border-2 border-sky-200 rounded-2xl p-2 flex flex-col items-center justify-center shadow-inner">
                 {previewUrl && (
                   <AnimatedSantaSprite
                     imageDataUrl={previewUrl}
@@ -732,7 +732,7 @@ export const SantaStudio: React.FC<SantaStudioProps> = ({
 
               {/* Choose Dance Move */}
               <div>
-                <label className="block text-xs font-mono uppercase text-slate-300 mb-1.5">
+                <label className="block text-xs font-mono font-bold uppercase text-slate-700 mb-1.5">
                   Choose Animation Choreography:
                 </label>
                 <div className="grid grid-cols-2 gap-2">
@@ -750,8 +750,8 @@ export const SantaStudio: React.FC<SantaStudioProps> = ({
                       onClick={() => setDanceStyle(d.id)}
                       className={`py-2 px-2.5 rounded-xl text-xs font-bold border transition ${
                         danceStyle === d.id
-                          ? 'bg-cyan-500/20 border-cyan-400 text-cyan-200'
-                          : 'bg-[#070e1a] border-slate-800 text-slate-400 hover:text-white'
+                          ? 'bg-red-50 border-red-400 text-red-800 shadow-sm'
+                          : 'bg-slate-50 border-slate-200 text-slate-600 hover:text-slate-900'
                       }`}
                     >
                       {d.label}
@@ -763,7 +763,7 @@ export const SantaStudio: React.FC<SantaStudioProps> = ({
               {/* Pod Name & Tagline */}
               <div className="space-y-2 pt-1">
                 <div>
-                  <label className="block text-xs text-slate-400 mb-1">
+                  <label className="block text-xs font-semibold text-slate-600 mb-1">
                     Santa Kubernetes Pod Name:
                   </label>
                   <input
@@ -771,11 +771,11 @@ export const SantaStudio: React.FC<SantaStudioProps> = ({
                     value={podName}
                     onChange={(e) => setPodName(e.target.value)}
                     maxLength={28}
-                    className="w-full px-3 py-2 rounded-xl bg-[#070e1a] border border-slate-700 font-mono text-xs text-cyan-300"
+                    className="w-full px-3 py-2 rounded-xl bg-sky-50/70 border border-sky-300 font-mono font-bold text-xs text-sky-900"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs text-slate-400 mb-1">
+                  <label className="block text-xs font-semibold text-slate-600 mb-1">
                     Holiday Deployment Status Message:
                   </label>
                   <input
@@ -783,7 +783,7 @@ export const SantaStudio: React.FC<SantaStudioProps> = ({
                     value={tagline}
                     onChange={(e) => setTagline(e.target.value)}
                     maxLength={40}
-                    className="w-full px-3 py-2 rounded-xl bg-[#070e1a] border border-slate-700 text-xs text-white"
+                    className="w-full px-3 py-2 rounded-xl bg-sky-50/70 border border-sky-300 text-xs font-semibold text-slate-900"
                   />
                 </div>
               </div>
@@ -791,7 +791,7 @@ export const SantaStudio: React.FC<SantaStudioProps> = ({
 
             <button
               onClick={handleDeploy}
-              className="w-full py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 via-cyan-500 to-blue-500 hover:from-emerald-400 hover:to-blue-400 text-slate-950 font-extrabold text-sm flex items-center justify-center gap-2 shadow-lg shadow-cyan-500/20 transition"
+              className="w-full py-3.5 rounded-xl bg-gradient-to-r from-red-600 via-amber-500 to-emerald-600 hover:from-red-500 hover:to-emerald-500 text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-lg shadow-red-500/20 transition"
             >
               <Rocket className="w-4 h-4" />
               Deploy & Animate to North Pole Parade!
@@ -802,17 +802,17 @@ export const SantaStudio: React.FC<SantaStudioProps> = ({
         /* PARADE & VOTING STAGE */
         <div className="space-y-5">
           {/* Synchronized Choreography & Runway Controls Bar */}
-          <div className="bg-gradient-to-r from-[#081b33] via-[#0c2b45] to-[#082438] border border-cyan-400/30 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4">
+          <div className="bg-gradient-to-r from-red-50 via-white to-emerald-50 border-2 border-red-300 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4 shadow-md">
             <div className="flex items-center gap-2.5">
-              <Music className="w-5 h-5 text-amber-400 animate-bounce" />
+              <Music className="w-5 h-5 text-red-600 animate-bounce" />
               <div>
-                <div className="text-sm font-extrabold text-white flex items-center gap-2">
+                <div className="text-sm font-extrabold text-slate-900 flex items-center gap-2">
                   🎄 North Pole Animated Santa Parade • 1 Golden Trophy Per Category (+250 pts/vote)!
                 </div>
-                <div className="text-xs text-slate-300">
-                  Award your 3 category trophies (<span className="text-amber-300 font-semibold">🏆 Prod-Ready</span>,{' '}
-                  <span className="text-rose-300 font-semibold">🔥 Best Outage</span>,{' '}
-                  <span className="text-cyan-300 font-semibold">⚡ Arc Spirit</span>) to any Santa below!
+                <div className="text-xs text-slate-600">
+                  Award your 3 category trophies (<span className="text-amber-700 font-bold">🏆 Prod-Ready</span>,{' '}
+                  <span className="text-rose-700 font-bold">🔥 Best Outage</span>,{' '}
+                  <span className="text-sky-700 font-bold">⚡ Arc Spirit</span>) to any Santa below!
                 </div>
               </div>
             </div>
@@ -822,8 +822,8 @@ export const SantaStudio: React.FC<SantaStudioProps> = ({
                 onClick={() => setRoamParadeOnScreen(!roamParadeOnScreen)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold border transition ${
                   roamParadeOnScreen
-                    ? 'bg-emerald-500/25 border-emerald-400 text-emerald-200'
-                    : 'bg-[#070e1a] border-slate-700 text-slate-300'
+                    ? 'bg-emerald-100 border-emerald-400 text-emerald-900'
+                    : 'bg-white border-slate-300 text-slate-700'
                 }`}
               >
                 {roamParadeOnScreen ? '🎅 Roaming Stage: ON' : '🎅 Roaming Stage: OFF'}
@@ -835,8 +835,8 @@ export const SantaStudio: React.FC<SantaStudioProps> = ({
                 }
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold border flex items-center gap-1 transition ${
                   spotlightIndex !== null
-                    ? 'bg-amber-400 text-slate-950 border-amber-300 shadow'
-                    : 'bg-[#070e1a] border-slate-700 text-slate-300 hover:border-amber-400/60'
+                    ? 'bg-amber-400 text-slate-950 border-amber-500 shadow'
+                    : 'bg-white border-slate-300 text-slate-700 hover:border-amber-400'
                 }`}
               >
                 <Award className="w-3.5 h-3.5" />
@@ -847,8 +847,8 @@ export const SantaStudio: React.FC<SantaStudioProps> = ({
                 onClick={() => setBlindVoteMode(!blindVoteMode)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold border transition ${
                   blindVoteMode
-                    ? 'bg-purple-500/25 border-purple-400 text-purple-200'
-                    : 'bg-[#070e1a] border-slate-700 text-slate-300'
+                    ? 'bg-purple-100 border-purple-400 text-purple-900'
+                    : 'bg-white border-slate-300 text-slate-700'
                 }`}
                 title="Hide artist names for unbiased blind voting!"
               >
@@ -861,8 +861,8 @@ export const SantaStudio: React.FC<SantaStudioProps> = ({
                     onClick={() => setSyncGlobalDance(!syncGlobalDance)}
                     className={`px-3 py-1.5 rounded-lg text-xs font-bold border transition ${
                       syncGlobalDance
-                        ? 'bg-amber-400 text-slate-950 border-amber-300'
-                        : 'bg-slate-900 border-slate-700 text-slate-300'
+                        ? 'bg-amber-400 text-slate-950 border-amber-500'
+                        : 'bg-white border-slate-300 text-slate-700'
                     }`}
                   >
                     {syncGlobalDance ? '✨ Sync All Moves: ON' : 'Sync All Moves: OFF'}
@@ -883,8 +883,8 @@ export const SantaStudio: React.FC<SantaStudioProps> = ({
                       }}
                       className={`px-2.5 py-1.5 rounded-lg text-xs font-bold border transition ${
                         syncGlobalDance && globalDanceStyle === d.id
-                          ? 'bg-cyan-500 text-slate-950 border-cyan-300'
-                          : 'bg-[#070e1a] border-slate-800 text-slate-300 hover:border-cyan-400'
+                          ? 'bg-sky-500 text-white border-sky-600'
+                          : 'bg-white border-slate-300 text-slate-700 hover:border-sky-400'
                       }`}
                     >
                       {d.label}
@@ -894,7 +894,7 @@ export const SantaStudio: React.FC<SantaStudioProps> = ({
               ) : (
                 <button
                   onClick={() => setLocalTab('draw')}
-                  className="px-3 py-1.5 rounded-lg bg-[#070e1a] hover:bg-slate-800 border border-slate-700 text-slate-300 text-xs font-semibold flex items-center gap-1.5 transition"
+                  className="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 text-xs font-bold flex items-center gap-1.5 transition"
                 >
                   <Palette className="w-3.5 h-3.5" /> Edit My Santa
                 </button>
@@ -913,34 +913,34 @@ export const SantaStudio: React.FC<SantaStudioProps> = ({
             );
             return (
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <div className="bg-[#09172a]/90 border border-amber-400/30 rounded-xl px-3.5 py-2.5 flex items-center justify-between">
+                <div className="bg-amber-50/90 border border-amber-300 rounded-xl px-3.5 py-2.5 flex items-center justify-between shadow-sm">
                   <div className="flex items-center gap-2">
-                    <Trophy className="w-4 h-4 text-amber-400 shrink-0" />
-                    <span className="text-xs font-bold text-amber-200">Your Prod-Ready Trophy:</span>
+                    <Trophy className="w-4 h-4 text-amber-600 shrink-0" />
+                    <span className="text-xs font-extrabold text-amber-900">Your Prod-Ready Trophy:</span>
                   </div>
-                  <span className="text-xs font-mono text-white truncate max-w-[140px]">
+                  <span className="text-xs font-mono font-bold text-slate-800 truncate max-w-[140px]">
                     {myProdPick
                       ? `pod/${myProdPick.podName}`
                       : 'Not cast yet (Click below!)'}
                   </span>
                 </div>
-                <div className="bg-[#09172a]/90 border border-rose-400/30 rounded-xl px-3.5 py-2.5 flex items-center justify-between">
+                <div className="bg-rose-50/90 border border-rose-300 rounded-xl px-3.5 py-2.5 flex items-center justify-between shadow-sm">
                   <div className="flex items-center gap-2">
-                    <Flame className="w-4 h-4 text-rose-400 shrink-0" />
-                    <span className="text-xs font-bold text-rose-200">Your Best Outage Trophy:</span>
+                    <Flame className="w-4 h-4 text-rose-600 shrink-0" />
+                    <span className="text-xs font-extrabold text-rose-900">Your Best Outage Trophy:</span>
                   </div>
-                  <span className="text-xs font-mono text-white truncate max-w-[140px]">
+                  <span className="text-xs font-mono font-bold text-slate-800 truncate max-w-[140px]">
                     {myFunnyPick
                       ? `pod/${myFunnyPick.podName}`
                       : 'Not cast yet (Click below!)'}
                   </span>
                 </div>
-                <div className="bg-[#09172a]/90 border border-cyan-400/30 rounded-xl px-3.5 py-2.5 flex items-center justify-between">
+                <div className="bg-sky-50/90 border border-sky-300 rounded-xl px-3.5 py-2.5 flex items-center justify-between shadow-sm">
                   <div className="flex items-center gap-2">
-                    <Zap className="w-4 h-4 text-cyan-400 shrink-0" />
-                    <span className="text-xs font-bold text-cyan-200">Your Arc Spirit Trophy:</span>
+                    <Zap className="w-4 h-4 text-sky-600 shrink-0" />
+                    <span className="text-xs font-extrabold text-sky-900">Your Arc Spirit Trophy:</span>
                   </div>
-                  <span className="text-xs font-mono text-white truncate max-w-[140px]">
+                  <span className="text-xs font-mono font-bold text-slate-800 truncate max-w-[140px]">
                     {mySpiritPick
                       ? `pod/${mySpiritPick.podName}`
                       : 'Not cast yet (Click below!)'}
@@ -958,7 +958,7 @@ export const SantaStudio: React.FC<SantaStudioProps> = ({
               const votedFunny = spot.votes.funniestOutage.includes(currentPlayer.id);
               const votedSpirit = spot.votes.arcSpirit.includes(currentPlayer.id);
               return (
-                <div className="bg-gradient-to-b from-[#1a0a1e] via-[#09192e] to-[#08221e] border-2 border-amber-400/60 rounded-2xl p-6 shadow-2xl flex flex-col items-center relative overflow-hidden">
+                <div className="bg-gradient-to-b from-amber-50 via-white to-red-50 border-2 border-amber-400 rounded-2xl p-6 shadow-2xl flex flex-col items-center relative overflow-hidden">
                   <div className="flex items-center justify-between w-full max-w-2xl mb-2">
                     <button
                       onClick={() =>
@@ -966,15 +966,15 @@ export const SantaStudio: React.FC<SantaStudioProps> = ({
                           (spotlightIndex - 1 + santaList.length) % santaList.length
                         )
                       }
-                      className="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold flex items-center gap-1"
+                      className="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 text-xs font-bold flex items-center gap-1 shadow-sm"
                     >
                       <ChevronLeft className="w-4 h-4" /> Prev Santa
                     </button>
                     <div className="text-center">
-                      <div className="text-xs font-mono uppercase tracking-widest text-amber-300">
+                      <div className="text-xs font-mono font-extrabold uppercase tracking-widest text-amber-700">
                         ✨ North Pole Runway Spotlight ({spotlightIndex + 1} of {santaList.length})
                       </div>
-                      <div className="text-lg font-extrabold text-white">
+                      <div className="text-lg font-extrabold text-slate-900">
                         {blindVoteMode
                           ? `Mystery Santa #${spotlightIndex + 1} (pod/${spot.podName})`
                           : `${spot.playerEmoji} ${spot.playerName} — pod/${spot.podName}`}
@@ -982,13 +982,13 @@ export const SantaStudio: React.FC<SantaStudioProps> = ({
                     </div>
                     <button
                       onClick={() => setSpotlightIndex((spotlightIndex + 1) % santaList.length)}
-                      className="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold flex items-center gap-1"
+                      className="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 text-xs font-bold flex items-center gap-1 shadow-sm"
                     >
                       Next Santa <ChevronRight className="w-4 h-4" />
                     </button>
                   </div>
 
-                  <div className="my-2 bg-[#050d1a]/80 border border-amber-400/30 rounded-2xl px-10 py-4 shadow-inner">
+                  <div className="my-2 bg-gradient-to-b from-sky-100/80 via-white to-emerald-50 border-2 border-amber-300 rounded-2xl px-10 py-4 shadow-inner">
                     <AnimatedSantaSprite
                       imageDataUrl={spot.imageDataUrl}
                       danceStyle={syncGlobalDance ? globalDanceStyle : spot.danceStyle}
@@ -997,39 +997,38 @@ export const SantaStudio: React.FC<SantaStudioProps> = ({
                       height={300}
                     />
                   </div>
-
-                  <div className="text-sm italic text-cyan-200 mb-4">"{spot.tagline}"</div>
+                  <div className="text-sm italic font-semibold text-sky-800 mb-4">"{spot.tagline}"</div>
 
                   <div className="grid grid-cols-3 gap-3 w-full max-w-lg">
                     <button
                       onClick={() => onVoteSanta(spot.playerId, 'prodReady')}
                       className={`p-2.5 rounded-xl border text-xs font-bold flex items-center justify-center gap-1.5 transition ${
                         votedProd
-                          ? 'bg-amber-400 text-slate-950 border-amber-200 shadow-lg'
-                          : 'bg-[#06101e] border-slate-700 text-slate-200 hover:border-amber-400'
+                          ? 'bg-amber-400 text-slate-950 border-amber-500 shadow-lg'
+                          : 'bg-white border-slate-300 text-slate-800 hover:border-amber-400'
                       }`}
                     >
-                      <Trophy className="w-4 h-4" /> Prod-Ready ({spot.votes.prodReady.length})
+                      <Trophy className="w-4 h-4 text-amber-600" /> Prod-Ready ({spot.votes.prodReady.length})
                     </button>
                     <button
                       onClick={() => onVoteSanta(spot.playerId, 'funniestOutage')}
                       className={`p-2.5 rounded-xl border text-xs font-bold flex items-center justify-center gap-1.5 transition ${
                         votedFunny
-                          ? 'bg-rose-500 text-white border-rose-300 shadow-lg'
-                          : 'bg-[#06101e] border-slate-700 text-slate-200 hover:border-rose-400'
+                          ? 'bg-rose-500 text-white border-rose-600 shadow-lg'
+                          : 'bg-white border-slate-300 text-slate-800 hover:border-rose-400'
                       }`}
                     >
-                      <Flame className="w-4 h-4" /> Best Outage ({spot.votes.funniestOutage.length})
+                      <Flame className="w-4 h-4 text-rose-500" /> Best Outage ({spot.votes.funniestOutage.length})
                     </button>
                     <button
                       onClick={() => onVoteSanta(spot.playerId, 'arcSpirit')}
                       className={`p-2.5 rounded-xl border text-xs font-bold flex items-center justify-center gap-1.5 transition ${
                         votedSpirit
-                          ? 'bg-cyan-400 text-slate-950 border-cyan-200 shadow-lg'
-                          : 'bg-[#06101e] border-slate-700 text-slate-200 hover:border-cyan-400'
+                          ? 'bg-sky-500 text-white border-sky-600 shadow-lg'
+                          : 'bg-white border-slate-300 text-slate-800 hover:border-sky-400'
                       }`}
                     >
-                      <Zap className="w-4 h-4" /> Arc Spirit ({spot.votes.arcSpirit.length})
+                      <Zap className="w-4 h-4 text-sky-500" /> Arc Spirit ({spot.votes.arcSpirit.length})
                     </button>
                   </div>
                 </div>
@@ -1038,12 +1037,12 @@ export const SantaStudio: React.FC<SantaStudioProps> = ({
           ) : (
             roamParadeOnScreen &&
             santaList.length > 0 && (
-              <div className="bg-gradient-to-b from-[#061326] via-[#0c2340] to-[#133252] border-2 border-cyan-400/40 rounded-2xl p-4 relative overflow-hidden shadow-2xl">
+              <div className="bg-gradient-to-b from-sky-100 via-sky-50 to-white border-2 border-sky-300 rounded-2xl p-4 relative overflow-hidden shadow-xl">
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-xs font-mono uppercase tracking-wider text-cyan-300 font-bold">
+                  <span className="text-xs font-mono uppercase tracking-wider text-sky-900 font-extrabold">
                     🏔️ Unified North Pole Dance Stage — All {santaList.length} Deployed Santas Dancing Together!
                   </span>
-                  <span className="text-[11px] font-mono text-amber-300">
+                  <span className="text-[11px] font-mono font-bold text-red-700">
                     Click any Santa to open Runway Spotlight ✨
                   </span>
                 </div>
@@ -1063,13 +1062,13 @@ export const SantaStudio: React.FC<SantaStudioProps> = ({
                         height={145}
                         phaseOffset={idx * 0.75}
                       />
-                      <span className="mt-1 px-2 py-0.5 rounded-full bg-slate-950/85 border border-cyan-500/40 text-[10px] font-mono text-cyan-200 group-hover:border-amber-400 group-hover:text-amber-300">
+                      <span className="mt-1 px-2.5 py-0.5 rounded-full bg-white/95 border border-sky-300 text-[10px] font-mono font-bold text-slate-800 shadow-sm group-hover:border-red-400 group-hover:text-red-700">
                         {blindVoteMode ? `pod/${sub.podName}` : `${sub.playerEmoji} ${sub.playerName}`}
                       </span>
                     </div>
                   ))}
                 </div>
-                <div className="absolute bottom-0 inset-x-0 h-5 bg-gradient-to-t from-white/25 to-transparent pointer-events-none" />
+                <div className="absolute bottom-0 inset-x-0 h-5 bg-gradient-to-t from-white to-transparent pointer-events-none" />
               </div>
             )
           )}
@@ -1088,17 +1087,17 @@ export const SantaStudio: React.FC<SantaStudioProps> = ({
               return (
                 <div
                   key={sub.playerId}
-                  className="bg-gradient-to-b from-[#09172a] via-[#0c213b] to-[#0f2c47] border border-cyan-500/30 rounded-2xl p-4 flex flex-col justify-between shadow-xl relative overflow-hidden"
+                  className="bg-white/95 border-2 border-sky-200 rounded-2xl p-4 flex flex-col justify-between shadow-lg relative overflow-hidden snow-cap-top"
                 >
                   {/* Top Pod Header */}
                   <div className="flex items-center justify-between gap-2 z-10">
                     <div className="flex items-center gap-2 min-w-0">
                       <span className="text-xl">{blindVoteMode ? '🎅' : sub.playerEmoji}</span>
                       <div className="min-w-0">
-                        <div className="font-extrabold text-sm text-white truncate">
+                        <div className="font-extrabold text-sm text-slate-900 truncate">
                           {blindVoteMode ? `Mystery Santa #${idx + 1}` : sub.playerName}
                         </div>
-                        <div className="text-[11px] font-mono text-cyan-300 truncate">
+                        <div className="text-[11px] font-mono font-bold text-sky-700 truncate">
                           pod/{sub.podName}
                         </div>
                       </div>
@@ -1106,19 +1105,19 @@ export const SantaStudio: React.FC<SantaStudioProps> = ({
                     <div className="flex items-center gap-1.5 shrink-0">
                       <button
                         onClick={() => setSpotlightIndex(idx)}
-                        className="px-2 py-1 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-[10px] font-mono text-cyan-200"
+                        className="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-300 text-[10px] font-mono font-bold text-slate-700"
                         title="Spotlight on Runway"
                       >
                         🔍 Spotlight
                       </button>
-                      <span className="px-2.5 py-1 rounded-full bg-amber-400/20 border border-amber-400/40 text-amber-300 font-mono text-xs font-bold">
+                      <span className="px-2.5 py-1 rounded-full bg-amber-100 border border-amber-300 text-amber-900 font-mono text-xs font-extrabold">
                         ⭐ {totalVotes} {totalVotes === 1 ? 'vote' : 'votes'}
                       </span>
                     </div>
                   </div>
 
                   {/* Animated Sprite Stage */}
-                  <div className="my-2 relative flex items-center justify-center bg-[#06101e]/70 rounded-xl border border-slate-800/80 py-2">
+                  <div className="my-2 relative flex items-center justify-center bg-gradient-to-b from-sky-50 to-emerald-50/50 rounded-xl border border-sky-200 py-2">
                     <AnimatedSantaSprite
                       imageDataUrl={sub.imageDataUrl}
                       danceStyle={syncGlobalDance ? globalDanceStyle : sub.danceStyle}
@@ -1128,27 +1127,27 @@ export const SantaStudio: React.FC<SantaStudioProps> = ({
                       phaseOffset={idx * 0.9}
                     />
                     {/* Snowy ground strip */}
-                    <div className="absolute bottom-0 inset-x-0 h-3 bg-gradient-to-t from-slate-200/30 to-transparent rounded-b-xl pointer-events-none" />
+                    <div className="absolute bottom-0 inset-x-0 h-3 bg-gradient-to-t from-white/90 to-transparent rounded-b-xl pointer-events-none" />
                   </div>
 
                   {/* Tagline */}
-                  <div className="text-center text-xs italic text-slate-300 mb-3">
+                  <div className="text-center text-xs italic font-medium text-slate-600 mb-3">
                     "{sub.tagline}"
                   </div>
 
                   {/* 3 Award Vote Buttons */}
-                  <div className="grid grid-cols-3 gap-1.5 pt-2 border-t border-slate-800/90">
+                  <div className="grid grid-cols-3 gap-1.5 pt-2 border-t border-slate-200">
                     <button
                       onClick={() => onVoteSanta(sub.playerId, 'prodReady')}
                       className={`p-2 rounded-xl border text-[11px] font-bold flex flex-col items-center gap-1 transition ${
                         votedProd
-                          ? 'bg-amber-400/25 border-amber-400 text-amber-200'
-                          : 'bg-[#06101e] border-slate-800 text-slate-300 hover:border-amber-400/50'
+                          ? 'bg-amber-100 border-amber-500 text-amber-900 shadow-sm'
+                          : 'bg-slate-50 border-slate-200 text-slate-700 hover:border-amber-400'
                       }`}
                     >
-                      <Trophy className="w-3.5 h-3.5 text-amber-400" />
+                      <Trophy className="w-3.5 h-3.5 text-amber-500" />
                       <span>Prod-Ready</span>
-                      <span className="font-mono text-[10px] text-amber-300">
+                      <span className="font-mono text-[10px] font-extrabold text-amber-700">
                         ({sub.votes.prodReady.length})
                       </span>
                     </button>
@@ -1157,13 +1156,13 @@ export const SantaStudio: React.FC<SantaStudioProps> = ({
                       onClick={() => onVoteSanta(sub.playerId, 'funniestOutage')}
                       className={`p-2 rounded-xl border text-[11px] font-bold flex flex-col items-center gap-1 transition ${
                         votedFunny
-                          ? 'bg-rose-500/25 border-rose-400 text-rose-200'
-                          : 'bg-[#06101e] border-slate-800 text-slate-300 hover:border-rose-400/50'
+                          ? 'bg-rose-100 border-rose-500 text-rose-900 shadow-sm'
+                          : 'bg-slate-50 border-slate-200 text-slate-700 hover:border-rose-400'
                       }`}
                     >
-                      <Flame className="w-3.5 h-3.5 text-rose-400" />
+                      <Flame className="w-3.5 h-3.5 text-rose-500" />
                       <span>Best Outage</span>
-                      <span className="font-mono text-[10px] text-rose-300">
+                      <span className="font-mono text-[10px] font-extrabold text-rose-700">
                         ({sub.votes.funniestOutage.length})
                       </span>
                     </button>
@@ -1172,13 +1171,13 @@ export const SantaStudio: React.FC<SantaStudioProps> = ({
                       onClick={() => onVoteSanta(sub.playerId, 'arcSpirit')}
                       className={`p-2 rounded-xl border text-[11px] font-bold flex flex-col items-center gap-1 transition ${
                         votedSpirit
-                          ? 'bg-cyan-500/25 border-cyan-400 text-cyan-200'
-                          : 'bg-[#06101e] border-slate-800 text-slate-300 hover:border-cyan-400/50'
+                          ? 'bg-sky-100 border-sky-500 text-sky-900 shadow-sm'
+                          : 'bg-slate-50 border-slate-200 text-slate-700 hover:border-sky-400'
                       }`}
                     >
-                      <Zap className="w-3.5 h-3.5 text-cyan-400" />
+                      <Zap className="w-3.5 h-3.5 text-sky-500" />
                       <span>Arc Spirit</span>
-                      <span className="font-mono text-[10px] text-cyan-300">
+                      <span className="font-mono text-[10px] font-extrabold text-sky-700">
                         ({sub.votes.arcSpirit.length})
                       </span>
                     </button>
