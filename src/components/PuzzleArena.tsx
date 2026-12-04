@@ -170,40 +170,40 @@ export const PuzzleArena: React.FC<PuzzleArenaProps> = ({
           <div className="w-10 h-10 rounded-xl bg-emerald-100 border border-emerald-300 flex items-center justify-center text-emerald-700">
             <Puzzle className="w-5 h-5" />
           </div>
-          <div>
-            <div className="flex flex-wrap items-center gap-2">
-              <h2 className="text-lg font-extrabold text-slate-900">
+            <div>
+              <div className="flex flex-wrap items-center gap-2">
+                <h2 className="text-lg font-extrabold text-slate-900">
+                  {isWarmupRound
+                    ? '🎅 Puzzle 1 of 2 (4×4 Warm-Up): Reconstruct Jolly Santa!'
+                    : '🎉 Puzzle 2 of 2 (6×6 Main Event): Reconstruct the Team Holiday Stage!'}
+                </h2>
+                <span className="text-xs font-mono font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300">
+                  🎁 {lockedCount} / {totalTiles} Tiles Snapped ({progressPct}%)
+                </span>
+              </div>
+              <p className="text-xs text-slate-600">
                 {isWarmupRound
-                  ? '🎄 Puzzle 1 of 2 (4×4 Warm-Up): Reconstruct Santa’s North Pole Blueprint'
-                  : '🎉 Puzzle 2 of 2 (6×6 Main Event): Reconstruct the Team Holiday Stage!'}
-              </h2>
-              <span className="text-xs font-mono font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300">
-                🎁 {lockedCount} / {totalTiles} Tiles Snapped ({progressPct}%)
-              </span>
+                  ? 'Practice Round: Drag any scrambled tile into its matching 4×4 slot (+150 pts per tile) to piece Santa together!'
+                  : 'Main Event: Drag all 36 scrambled tiles into their 6×6 slots (+150 pts per tile) to bring the whole team to life!'}
+              </p>
             </div>
-            <p className="text-xs text-slate-600">
-              {isWarmupRound
-                ? 'Practice Round: Drag any scrambled tile into its matching 4×4 blueprint slot (+150 pts per tile) to learn how it works!'
-                : 'Main Event: Drag all 36 scrambled tiles into their 6×6 slots (+150 pts per tile) to bring the whole team to life!'}
-            </p>
           </div>
-        </div>
 
-        {/* Action Buttons */}
-        <div className="flex flex-wrap items-center gap-2">
-          {/* 2-Stage Selector Pills */}
-          <div className="flex items-center bg-slate-100 border border-slate-300 rounded-xl p-1 gap-1">
-            <button
-              onClick={() => isAdmin && onResetPuzzle('architecture')}
-              disabled={!isAdmin}
-              className={`px-2.5 py-1.5 rounded-lg text-xs font-extrabold transition flex items-center gap-1 ${
-                isWarmupRound
-                  ? 'bg-sky-500 text-white shadow'
-                  : 'text-slate-600 hover:text-slate-900 disabled:cursor-default'
-              }`}
-            >
-              1️⃣ 4×4 Practice Blueprint
-            </button>
+          {/* Action Buttons */}
+          <div className="flex flex-wrap items-center gap-2">
+            {/* 2-Stage Selector Pills */}
+            <div className="flex items-center bg-slate-100 border border-slate-300 rounded-xl p-1 gap-1">
+              <button
+                onClick={() => isAdmin && onResetPuzzle('architecture')}
+                disabled={!isAdmin}
+                className={`px-2.5 py-1.5 rounded-lg text-xs font-extrabold transition flex items-center gap-1 ${
+                  isWarmupRound
+                    ? 'bg-sky-500 text-white shadow'
+                    : 'text-slate-600 hover:text-slate-900 disabled:cursor-default'
+                }`}
+              >
+                1️⃣ 4×4 Santa Warm-Up
+              </button>
             <button
               onClick={() => isAdmin && onResetPuzzle('team')}
               disabled={!isAdmin}
@@ -310,7 +310,9 @@ export const PuzzleArena: React.FC<PuzzleArenaProps> = ({
                 width: `${(GRID_W / BOARD_W) * 100}%`,
                 height: `${(GRID_H / BOARD_H) * 100}%`,
               }}
-              className="absolute border-2 border-dashed border-sky-500/70 rounded-xl overflow-hidden bg-slate-900/90 shadow-inner"
+              className={`absolute border-2 border-dashed border-sky-500/70 rounded-xl overflow-hidden shadow-inner ${
+                isWarmupRound ? 'bg-sky-50/90' : 'bg-slate-900/90'
+              }`}
             >
               {/* Faint ghost underlay so 9 players have visual landmarks while collaborating */}
               {showBlueprintGhost && fullPreviewUrl && (
@@ -318,7 +320,7 @@ export const PuzzleArena: React.FC<PuzzleArenaProps> = ({
                   src={fullPreviewUrl}
                   alt="Blueprint Guide"
                   className={`w-full h-full object-cover pointer-events-none transition-opacity duration-300 ${
-                    peekingFull ? 'opacity-85' : 'opacity-25'
+                    peekingFull ? 'opacity-90' : isWarmupRound ? 'opacity-35' : 'opacity-25'
                   }`}
                 />
               )}
@@ -337,7 +339,11 @@ export const PuzzleArena: React.FC<PuzzleArenaProps> = ({
                   return (
                     <div
                       key={idx}
-                      className="border border-slate-700/60 flex items-center justify-center text-[10px] font-mono text-slate-400/70"
+                      className={`border flex items-center justify-center text-[10px] font-mono font-bold ${
+                        isWarmupRound
+                          ? 'border-sky-300/70 text-slate-600/80'
+                          : 'border-slate-700/60 text-slate-400/70'
+                      }`}
                     >
                       {r}-{c}
                     </div>
