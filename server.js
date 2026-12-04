@@ -507,10 +507,21 @@ io.on('connection', (socket) => {
     const target = roomState.santas[targetPlayerId];
     if (!target || !target.votes[category]) return;
     const arr = target.votes[category];
-    const idx = arr.indexOf(voterId);
-    if (idx >= 0) {
-      arr.splice(idx, 1);
-    } else {
+    const alreadyVotedOnTarget = arr.includes(voterId);
+
+    // Each player has 1 Golden Trophy per category across all Santas:
+    // Clear any previous vote by this voter in this category first
+    for (const s of Object.values(roomState.santas)) {
+      if (s.votes && Array.isArray(s.votes[category])) {
+        const i = s.votes[category].indexOf(voterId);
+        if (i >= 0) {
+          s.votes[category].splice(i, 1);
+        }
+      }
+    }
+
+    // If they clicked a different Santa (or hadn't voted yet), assign their category trophy here
+    if (!alreadyVotedOnTarget) {
       arr.push(voterId);
     }
     broadcastState();

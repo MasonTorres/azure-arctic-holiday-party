@@ -71,12 +71,14 @@ export const AnimatedSantaSprite: React.FC<AnimatedSantaSpriteProps> = ({
         const srcW = img.width;
         const srcH = img.height;
 
-        // 3 articulated vertical slices of the 360x440 source canvas:
-        // Slice 1: Head & Hat (0% - 33%)
-        // Slice 2: Torso, Beard & Arms (33% - 72%)
-        // Slice 3: Legs & Boots (72% - 100%, split left/right for alternating stepping!)
+        // 5-part articulated rig of the 360x440 source canvas:
+        // 1. Head & Hat (y: 0% - 33%, full width)
+        // 2. Left Arm (x: 0% - 26%, y: 31% - 72%)
+        // 3. Center Torso & Beard (x: 24% - 76%, y: 31% - 72%)
+        // 4. Right Arm (x: 74% - 100%, y: 31% - 72%)
+        // 5. Left & Right Boots (y: 71% - 100%, split left/right for alternating stepping!)
         const headSrcH = srcH * 0.33;
-        const torsoSrcY = srcH * 0.32;
+        const torsoSrcY = srcH * 0.31;
         const torsoSrcH = srcH * 0.41;
         const legsSrcY = srcH * 0.71;
         const legsSrcH = srcH * 0.29;
@@ -89,12 +91,14 @@ export const AnimatedSantaSprite: React.FC<AnimatedSantaSpriteProps> = ({
         // Calculate procedural rig transforms per dance style
         let bodyJumpY = 0;
         let fullRotation = 0;
-        let headTilt = Math.sin(t * 2) * 0.14;
+        let headTilt = Math.sin(t * 2) * 0.15;
         let headBobY = Math.abs(Math.sin(t * 2)) * 4;
         let torsoSwayX = Math.sin(t * 2) * 6;
         let torsoTilt = Math.sin(t * 2) * 0.07;
         let torsoScaleX = 1 + Math.sin(t * 4) * 0.04;
         let torsoScaleY = 1 - Math.sin(t * 4) * 0.04;
+        let leftArmRot = Math.sin(t * 3.2) * 0.34 - 0.12;
+        let rightArmRot = -Math.sin(t * 3.2) * 0.34 + 0.12;
         let leftLegY = Math.max(0, Math.sin(t * 3.2)) * -14;
         let rightLegY = Math.max(0, -Math.sin(t * 3.2)) * -14;
         let leftLegRot = Math.sin(t * 3.2) * 0.18;
@@ -105,6 +109,8 @@ export const AnimatedSantaSprite: React.FC<AnimatedSantaSpriteProps> = ({
           torsoSwayX = Math.sin(t * 5) * 4;
           torsoTilt = 0.12;
           bodyJumpY = -Math.abs(Math.sin(t * 5)) * 10;
+          leftArmRot = Math.sin(t * 6) * 0.52;
+          rightArmRot = -Math.sin(t * 6) * 0.52;
           leftLegY = Math.sin(t * 6) * 14;
           rightLegY = -Math.sin(t * 6) * 14;
           leftLegRot = Math.sin(t * 6) * 0.38;
@@ -116,12 +122,16 @@ export const AnimatedSantaSprite: React.FC<AnimatedSantaSpriteProps> = ({
           if (jumpPhase > 0.55) {
             fullRotation = ((jumpPhase - 0.55) / 0.45) * Math.PI * 2;
           }
+          leftArmRot = -jumpPhase * 0.65;
+          rightArmRot = jumpPhase * 0.65;
           torsoScaleX = 1 - jumpPhase * 0.08 + (jumpPhase === 0 ? 0.1 : 0);
           torsoScaleY = 1 + jumpPhase * 0.1;
         } else if (danceStyle === 'sleigh') {
           bodyJumpY = Math.sin(t * 2.6) * 6 - 10;
           torsoSwayX = Math.cos(t * 1.8) * 5;
           headTilt = Math.sin(t * 3) * 0.18;
+          leftArmRot = Math.sin(t * 4) * 0.25 - 0.15;
+          rightArmRot = Math.cos(t * 4) * 0.3 + 0.15;
           leftLegY = 0;
           rightLegY = 0;
           leftLegRot = 0.05;
@@ -177,20 +187,55 @@ export const AnimatedSantaSprite: React.FC<AnimatedSantaSpriteProps> = ({
         );
         ctx.restore();
 
-        // 2. Draw Torso & Arms with squash-and-stretch + sway
+        // 2. Draw Left Arm, Center Torso & Right Arm with independent shoulder pivots!
+        // Left Arm slice (x: 0%..28%) pivoted at left shoulder (26%, torsoDestY + 24%)
+        ctx.save();
+        ctx.translate(baseX + drawW * 0.27 + torsoSwayX, torsoDestY + torsoDestH * 0.24);
+        ctx.rotate(leftArmRot);
+        ctx.drawImage(
+          img,
+          0,
+          torsoSrcY,
+          srcW * 0.28,
+          torsoSrcH,
+          -drawW * 0.27,
+          -torsoDestH * 0.24,
+          drawW * 0.28,
+          torsoDestH
+        );
+        ctx.restore();
+
+        // Right Arm slice (x: 72%..100%) pivoted at right shoulder (73%, torsoDestY + 24%)
+        ctx.save();
+        ctx.translate(baseX + drawW * 0.73 + torsoSwayX, torsoDestY + torsoDestH * 0.24);
+        ctx.rotate(rightArmRot);
+        ctx.drawImage(
+          img,
+          srcW * 0.72,
+          torsoSrcY,
+          srcW * 0.28,
+          torsoSrcH,
+          -drawW * 0.01,
+          -torsoDestH * 0.24,
+          drawW * 0.28,
+          torsoDestH
+        );
+        ctx.restore();
+
+        // Center Torso & Beard slice (x: 22%..78%) with squash-and-stretch + sway
         ctx.save();
         ctx.translate(width / 2 + torsoSwayX, torsoDestY + torsoDestH / 2);
         ctx.rotate(torsoTilt);
         ctx.scale(torsoScaleX, torsoScaleY);
         ctx.drawImage(
           img,
-          0,
+          srcW * 0.22,
           torsoSrcY,
-          srcW,
+          srcW * 0.56,
           torsoSrcH,
-          -drawW / 2,
+          -drawW * 0.28,
           -torsoDestH / 2,
-          drawW,
+          drawW * 0.56,
           torsoDestH
         );
         ctx.restore();
