@@ -7,6 +7,7 @@ import {
   Play,
   Puzzle,
   Palette,
+  Flag,
   Trophy,
   RotateCcw,
   Sliders,
@@ -60,8 +61,9 @@ export const PresenceBar: React.FC<PresenceBarProps> = ({
     { id: 'lobby', label: '1. Lobby', time: '0-5m', icon: <Users className="w-3.5 h-3.5" /> },
     { id: 'quiz', label: '2. Arc Quiz', time: '5-15m', icon: <Play className="w-3.5 h-3.5" /> },
     { id: 'puzzle', label: '3. Cluster Puzzle', time: '15-25m', icon: <Puzzle className="w-3.5 h-3.5" /> },
-    { id: 'santa', label: '4. Draw & Animate Santa', time: '25-38m', icon: <Palette className="w-3.5 h-3.5" /> },
-    { id: 'finale', label: '5. Podium', time: '38-45m', icon: <Trophy className="w-3.5 h-3.5" /> },
+    { id: 'santa', label: '4. Draw Santa', time: '25-35m', icon: <Palette className="w-3.5 h-3.5" /> },
+    { id: 'race', label: '5. Village Race', time: '35-42m', icon: <Flag className="w-3.5 h-3.5" /> },
+    { id: 'finale', label: '6. Podium', time: '42-45m', icon: <Trophy className="w-3.5 h-3.5" /> },
   ];
 
   const currentStageInfo = stages.find((s) => s.id === stage) || stages[0];

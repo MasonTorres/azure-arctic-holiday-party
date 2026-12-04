@@ -89,7 +89,7 @@ export const FinalePodium: React.FC<FinalePodiumProps> = ({
                 {p.score} <span className="text-sm font-normal text-slate-500">pts</span>
               </div>
 
-              <div className="grid grid-cols-3 gap-1 text-[11px] font-mono text-slate-700 bg-slate-50 border border-slate-200 p-2.5 rounded-xl">
+              <div className="grid grid-cols-4 gap-1 text-[11px] font-mono text-slate-700 bg-slate-50 border border-slate-200 p-2.5 rounded-xl">
                 <div>
                   <div className="text-slate-400 font-semibold">QUIZ</div>
                   <div className="font-extrabold text-sky-700">{p.quizScore}</div>
@@ -101,6 +101,10 @@ export const FinalePodium: React.FC<FinalePodiumProps> = ({
                 <div>
                   <div className="text-slate-400 font-semibold">SANTA</div>
                   <div className="font-extrabold text-amber-700">{p.santaVotesReceived * 250}</div>
+                </div>
+                <div>
+                  <div className="text-slate-400 font-semibold">RACE</div>
+                  <div className="font-extrabold text-rose-700">{p.raceScore || 0}</div>
                 </div>
               </div>
             </div>
@@ -135,6 +139,7 @@ export const FinalePodium: React.FC<FinalePodiumProps> = ({
                 <th className="py-2.5 px-3">QUIZ PTS</th>
                 <th className="py-2.5 px-3">PUZZLE TILES</th>
                 <th className="py-2.5 px-3">SANTA VOTES</th>
+                <th className="py-2.5 px-3">RACE PTS</th>
                 <th className="py-2.5 px-3 text-right">TOTAL SCORE</th>
               </tr>
             </thead>
@@ -153,6 +158,9 @@ export const FinalePodium: React.FC<FinalePodiumProps> = ({
                   </td>
                   <td className="py-3 px-3 font-mono font-bold text-amber-700">
                     {p.santaVotesReceived} votes ({p.santaVotesReceived * 250} pts)
+                  </td>
+                  <td className="py-3 px-3 font-mono font-bold text-rose-700">
+                    {p.raceScore || 0} pts
                   </td>
                   <td className="py-3 px-3 font-mono font-extrabold text-red-700 text-right text-base">
                     {p.score}

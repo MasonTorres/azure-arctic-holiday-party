@@ -14,6 +14,7 @@ import { LobbyStage } from './components/LobbyStage';
 import { QuizArena } from './components/QuizArena';
 import { PuzzleArena } from './components/PuzzleArena';
 import { SantaStudio } from './components/SantaStudio';
+import { VillageRaceArena } from './components/VillageRaceArena';
 import { FinalePodium } from './components/FinalePodium';
 import { FestiveBackdrop } from './components/FestiveBackdrop';
 import { generateBotSantaDataUrl } from './data/northPoleArt';
@@ -317,6 +318,33 @@ export default function App() {
                 targetPlayerId,
                 category,
               })
+            }
+            onGoToFinale={() =>
+              socketRef.current?.emit('host:setStage', {
+                playerId: myPlayerId,
+                stage: 'race',
+              })
+            }
+          />
+        )}
+
+        {room.stage === 'race' && (
+          <VillageRaceArena
+            race={room.race}
+            players={playersList}
+            currentPlayer={currentPlayer}
+            isAdmin={isAdmin}
+            onUpdateMyCar={(carUpdate) =>
+              socketRef.current?.emit('race:updateCar', {
+                playerId: myPlayerId,
+                ...carUpdate,
+              })
+            }
+            onStartRaceCountdown={() =>
+              socketRef.current?.emit('race:startCountdown', { playerId: myPlayerId })
+            }
+            onResetRace={() =>
+              socketRef.current?.emit('race:reset', { playerId: myPlayerId })
             }
             onGoToFinale={() =>
               socketRef.current?.emit('host:setStage', {

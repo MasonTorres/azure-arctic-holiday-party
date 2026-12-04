@@ -6,6 +6,7 @@ import {
   Play,
   Puzzle,
   Palette,
+  Flag,
   CheckCircle2,
   Clock,
   Terminal,
@@ -87,7 +88,7 @@ export const LobbyStage: React.FC<LobbyStageProps> = ({
       </div>
 
       {/* 45-Minute Agenda Cards (Launch buttons shown ONLY to Host Admin) */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="bg-gradient-to-b from-red-50/90 to-white border-2 border-red-300/80 rounded-2xl p-5 flex flex-col justify-between snow-cap-top shadow-md">
           <div>
             <div className="flex items-center justify-between text-xs font-mono font-bold text-red-700 mb-2">
@@ -115,13 +116,13 @@ export const LobbyStage: React.FC<LobbyStageProps> = ({
           <div>
             <div className="flex items-center justify-between text-xs font-mono font-bold text-emerald-700 mb-2">
               <span>🦌 MISSION 02 • 10 MINS</span>
-              <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300">36 TILES (4/PLAYER)</span>
+              <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300">4×4 & 6×6</span>
             </div>
             <h3 className="text-lg font-extrabold text-slate-900 flex items-center gap-2">
               🧩 Workshop Blueprint Stitch-Up
             </h3>
             <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">
-              The North Pole Hybrid Architecture blueprint shattered in a blizzard into a 6×6 grid! Drag & snap tiles together simultaneously with live cursors.
+              Warm up with a 4×4 Santa picture, then stitch together the 6×6 Team Holiday Stage with live cursors!
             </p>
           </div>
           {isAdmin && (
@@ -137,7 +138,7 @@ export const LobbyStage: React.FC<LobbyStageProps> = ({
         <div className="bg-gradient-to-b from-amber-50/90 to-white border-2 border-amber-300/80 rounded-2xl p-5 flex flex-col justify-between snow-cap-top shadow-md">
           <div>
             <div className="flex items-center justify-between text-xs font-mono font-bold text-amber-800 mb-2">
-              <span>🎁 MISSION 03 • 15 MINS</span>
+              <span>🎁 MISSION 03 • 10 MINS</span>
               <span className="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300">LIVE PUPPET RIG</span>
             </div>
             <h3 className="text-lg font-extrabold text-slate-900 flex items-center gap-2">
@@ -152,7 +153,30 @@ export const LobbyStage: React.FC<LobbyStageProps> = ({
               onClick={() => onStartStage('santa')}
               className="mt-4 w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold flex items-center justify-center gap-1.5 transition shadow-sm"
             >
-              <Palette className="w-3.5 h-3.5" /> 🎄 Launch Santa Studio & Parade (Host)
+              <Palette className="w-3.5 h-3.5" /> 🎄 Launch Santa Studio (Host)
+            </button>
+          )}
+        </div>
+
+        <div className="bg-gradient-to-b from-sky-50/90 to-white border-2 border-sky-300/80 rounded-2xl p-5 flex flex-col justify-between snow-cap-top shadow-md">
+          <div>
+            <div className="flex items-center justify-between text-xs font-mono font-bold text-sky-800 mb-2">
+              <span>🏎️ MISSION 04 • 10 MINS</span>
+              <span className="px-2 py-0.5 rounded-full bg-sky-100 text-sky-900 border border-sky-300">3-LAP CIRCUIT</span>
+            </div>
+            <h3 className="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+              🏁 Santa’s Village Grand Prix
+            </h3>
+            <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">
+              Hop into your custom sleigh-kart and race everyone around a 2D snowy track through Santa’s Village with candy-cane nitro boost pads!
+            </p>
+          </div>
+          {isAdmin && (
+            <button
+              onClick={() => onStartStage('race')}
+              className="mt-4 w-full py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-extrabold flex items-center justify-center gap-1.5 transition shadow-sm"
+            >
+              <Flag className="w-3.5 h-3.5" /> 🏁 Launch Village Race (Host)
             </button>
           )}
         </div>

@@ -1,4 +1,4 @@
-export type GameStage = 'lobby' | 'quiz' | 'puzzle' | 'santa' | 'finale';
+export type GameStage = 'lobby' | 'quiz' | 'puzzle' | 'santa' | 'race' | 'finale';
 
 export interface Player {
   id: string;
@@ -11,6 +11,7 @@ export interface Player {
   quizScore: number;
   puzzlePiecesPlaced: number;
   santaVotesReceived: number;
+  raceScore: number;
   isBot?: boolean;
   isAdmin?: boolean;
   connectedAt: number;
@@ -90,6 +91,31 @@ export interface FloatingReaction {
   x: number;
 }
 
+export interface RaceCarState {
+  playerId: string;
+  playerName: string;
+  playerEmoji: string;
+  playerColor: string;
+  x: number;
+  y: number;
+  angle: number;
+  speed: number;
+  lap: number;
+  checkpoint: number; // 0..3
+  finishedAt: number | null;
+  finishRank: number | null;
+  pointsAwarded: number;
+  boosting?: boolean;
+}
+
+export interface RaceState {
+  status: 'warmup' | 'countdown' | 'racing' | 'finished';
+  countdownEndsAt: number;
+  startedAt: number | null;
+  totalLaps: number;
+  cars: Record<string, RaceCarState>;
+}
+
 export interface RoomState {
   stage: GameStage;
   accessVersions: string[];
@@ -99,6 +125,7 @@ export interface RoomState {
   santas: Record<string, SantaSubmission>;
   santaSubPhase: 'draw' | 'parade';
   GlobalDanceStyle: DanceStyle;
+  race: RaceState;
   botsEnabled: boolean;
   buildVersion?: number;
 }
