@@ -44,8 +44,12 @@ export const QuizArena: React.FC<QuizArenaProps> = ({
   const [elapsedSec, setElapsedSec] = useState(0);
 
   useEffect(() => {
+    // Anchor to local time if server clock has a small skew vs client clock
+    const rawDelta = Date.now() - quiz.questionStartedAt;
+    const anchorStart =
+      rawDelta < -500 || rawDelta > 45000 ? Date.now() : quiz.questionStartedAt;
     const updateTimer = () => {
-      const sec = Math.min(45, Math.max(0, (Date.now() - quiz.questionStartedAt) / 1000));
+      const sec = Math.min(45, Math.max(0, (Date.now() - anchorStart) / 1000));
       setElapsedSec(sec);
     };
     updateTimer();

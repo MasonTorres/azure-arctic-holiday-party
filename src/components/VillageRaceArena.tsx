@@ -144,6 +144,7 @@ export const VillageRaceArena: React.FC<VillageRaceArenaProps> = ({
   latestRaceRef.current = race;
 
   const lastStatusRef = useRef<string>(race.status);
+  const lastCountdownEndsAtRef = useRef<number>(race.countdownEndsAt);
   const lastEmitRef = useRef<number>(0);
   const tireMarksRef = useRef<{ x: number; y: number; alpha: number; color: string }[]>([]);
   const [countdownSec, setCountdownSec] = useState<number>(0);
@@ -161,13 +162,17 @@ export const VillageRaceArena: React.FC<VillageRaceArenaProps> = ({
     offRoad: false,
   });
 
-  // Reset local car position whenever race transitions to countdown or warmup reset
+  // Reset local car position whenever race transitions to countdown, restarts countdown, or resets to warmup
   useEffect(() => {
     const serverCar = race.cars[currentPlayer.id];
-    if (
-      (race.status === 'countdown' && lastStatusRef.current !== 'countdown') ||
-      (race.status === 'warmup' && lastStatusRef.current === 'finished')
-    ) {
+    const enteredOrRestartedCountdown =
+      race.status === 'countdown' &&
+      (lastStatusRef.current !== 'countdown' ||
+        race.countdownEndsAt !== lastCountdownEndsAtRef.current);
+    const resetToWarmup =
+      race.status === 'warmup' && lastStatusRef.current !== 'warmup';
+
+    if (enteredOrRestartedCountdown || resetToWarmup) {
       const slot = serverCar
         ? { x: serverCar.x, y: serverCar.y, angle: serverCar.angle }
         : getStartGridSlot(myIndex);
@@ -184,7 +189,8 @@ export const VillageRaceArena: React.FC<VillageRaceArenaProps> = ({
       tireMarksRef.current = [];
     }
     lastStatusRef.current = race.status;
-  }, [race.status, currentPlayer.id, myIndex, race.cars]);
+    lastCountdownEndsAtRef.current = race.countdownEndsAt;
+  }, [race.status, race.countdownEndsAt, currentPlayer.id, myIndex, race.cars]);
 
   // Trigger confetti when current player finishes the race
   const myServerCar = race.cars[currentPlayer.id];
@@ -198,18 +204,19 @@ export const VillageRaceArena: React.FC<VillageRaceArenaProps> = ({
     }
   }, [myServerCar?.finishedAt]);
 
-  // Countdown timer ticker
+  // Clock-skew-proof 3-2-1 Countdown timer ticker anchored to local receipt time
   useEffect(() => {
     if (race.status !== 'countdown') {
       setCountdownSec(0);
       return;
     }
+    const localEndTime = Date.now() + 3400;
     const tick = () => {
-      const rem = Math.max(0, Math.ceil((race.countdownEndsAt - Date.now()) / 1000));
+      const rem = Math.max(0, Math.ceil((localEndTime - Date.now()) / 1000));
       setCountdownSec(rem);
     };
     tick();
-    const id = setInterval(tick, 100);
+    const id = setInterval(tick, 80);
     return () => clearInterval(id);
   }, [race.status, race.countdownEndsAt]);
 
