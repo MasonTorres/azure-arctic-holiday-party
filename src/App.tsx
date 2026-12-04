@@ -32,6 +32,7 @@ export default function App() {
   const [reactions, setReactions] = useState<FloatingReaction[]>([]);
   const lastCursorSent = useRef<number>(0);
   const buildVersionRef = useRef<number | null>(null);
+  const mainRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     const socket = io({
@@ -115,9 +116,20 @@ export default function App() {
     const now = Date.now();
     if (now - lastCursorSent.current < 60) return;
     lastCursorSent.current = now;
-    const xPct = Math.round((e.clientX / window.innerWidth) * 1000) / 10;
-    const yPct = Math.round((e.clientY / window.innerHeight) * 1000) / 10;
-    socketRef.current.emit('player:cursor', { id: myPlayerId, x: xPct, y: yPct });
+
+    const mainEl = mainRef.current;
+    if (mainEl) {
+      const rect = mainEl.getBoundingClientRect();
+      const xPct =
+        rect.width > 0 ? Math.round(((e.clientX - rect.left) / rect.width) * 1000) / 10 : -1;
+      const yPct =
+        rect.height > 0 ? Math.round(((e.clientY - rect.top) / rect.height) * 1000) / 10 : -1;
+      socketRef.current.emit('player:cursor', { id: myPlayerId, x: xPct, y: yPct });
+    } else {
+      const xPct = Math.round((e.clientX / window.innerWidth) * 1000) / 10;
+      const yPct = Math.round((e.clientY / window.innerHeight) * 1000) / 10;
+      socketRef.current.emit('player:cursor', { id: myPlayerId, x: xPct, y: yPct });
+    }
   };
 
   if (!room) {
@@ -184,7 +196,7 @@ export default function App() {
       />
 
       {/* Main Stage Content */}
-      <main className="flex-1 pb-16 relative z-10">
+      <main ref={mainRef} className="flex-1 pb-16 relative z-10 max-w-[1560px] w-full mx-auto">
         {room.stage === 'lobby' && (
           <LobbyStage
             players={playersList}
@@ -328,31 +340,38 @@ export default function App() {
             }
           />
         )}
-      </main>
 
-      {/* Live Teammate Cursors Layer */}
-      <div className="fixed inset-0 pointer-events-none z-50 overflow-hidden">
-        {playersList
-          .filter((p) => p.id !== myPlayerId && p.cursorX > 0 && p.cursorY > 0)
-          .map((p) => (
-            <div
-              key={p.id}
-              style={{
-                left: `${p.cursorX}%`,
-                top: `${p.cursorY}%`,
-              }}
-              className="absolute transition-all duration-100 ease-out flex items-center gap-1"
-            >
-              <span className="text-base drop-shadow">↖</span>
-              <span
-                style={{ backgroundColor: p.color }}
-                className="px-2 py-0.5 rounded-full text-[10px] font-extrabold text-slate-950 shadow-md whitespace-nowrap"
+        {/* Live Teammate Cursors Layer (Anchored to <main> so positions match across different window sizes) */}
+        <div className="absolute inset-0 pointer-events-none z-50 overflow-hidden">
+          {playersList
+            .filter(
+              (p) =>
+                p.id !== myPlayerId &&
+                p.cursorX >= 0 &&
+                p.cursorX <= 100 &&
+                p.cursorY >= 0 &&
+                p.cursorY <= 100
+            )
+            .map((p) => (
+              <div
+                key={p.id}
+                style={{
+                  left: `${p.cursorX}%`,
+                  top: `${p.cursorY}%`,
+                }}
+                className="absolute transition-all duration-100 ease-out flex items-center gap-1"
               >
-                {p.emoji} {p.name}
-              </span>
-            </div>
-          ))}
-      </div>
+                <span className="text-base drop-shadow">↖</span>
+                <span
+                  style={{ backgroundColor: p.color }}
+                  className="px-2 py-0.5 rounded-full text-[10px] font-extrabold text-slate-950 shadow-md whitespace-nowrap"
+                >
+                  {p.emoji} {p.name}
+                </span>
+              </div>
+            ))}
+        </div>
+      </main>
 
       {/* Floating Emoji Reactions Layer */}
       <div className="fixed bottom-4 right-6 pointer-events-none z-50 w-72 h-64 overflow-visible">
