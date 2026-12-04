@@ -87,7 +87,7 @@ const roomState = {
   puzzle: {
     gridRows: 6,
     gridCols: 6,
-    variant: 'architecture',
+    variant: 'team',
     startedAt: Date.now(),
     completedAt: null,
     blizzardUntil: 0,
@@ -398,7 +398,7 @@ io.on('connection', (socket) => {
 
   socket.on('puzzle:reset', ({ playerId, variant }) => {
     if (!isAuthorizedAdmin(playerId)) return;
-    roomState.puzzle.variant = variant || 'architecture';
+    roomState.puzzle.variant = variant || 'team';
     roomState.puzzle.tiles = createScrambledTiles();
     roomState.puzzle.startedAt = Date.now();
     roomState.puzzle.completedAt = null;

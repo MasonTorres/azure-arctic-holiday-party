@@ -1,17 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Player, PuzzleState } from '../types';
+import { Puzzle, Eye, Snowflake, RotateCcw, Sparkles, CheckCircle2, ArrowRight, Wand2, Users } from 'lucide-react';
+import { Player, PuzzleState, PuzzleVariant } from '../types';
 import { renderNorthPoleArchitectureToCanvas } from '../data/northPoleArt';
+import { TeamCaricatureShow } from './TeamCaricatureShow';
 import confetti from 'canvas-confetti';
-import {
-  Puzzle,
-  Eye,
-  Snowflake,
-  RotateCcw,
-  Sparkles,
-  CheckCircle2,
-  ArrowRight,
-  Wand2,
-} from 'lucide-react';
 
 interface PuzzleArenaProps {
   puzzle: PuzzleState;
@@ -21,7 +13,7 @@ interface PuzzleArenaProps {
   onGrabTile: (tileId: number) => void;
   onMoveTile: (tileId: number, x: number, y: number) => void;
   onDropTile: (tileId: number, x: number, y: number) => void;
-  onResetPuzzle: (variant: 'architecture' | 'warroom') => void;
+  onResetPuzzle: (variant: PuzzleVariant) => void;
   onTriggerBlizzard: () => void;
   onAutoSnapOne: () => void;
   onGoToSanta: () => void;
@@ -57,10 +49,12 @@ export const PuzzleArena: React.FC<PuzzleArenaProps> = ({
   const [draggingTileId, setDraggingTileId] = useState<number | null>(null);
   const [dragOffset, setDragOffset] = useState<{ dx: number; dy: number }>({ dx: 0, dy: 0 });
   const [localDragPos, setLocalDragPos] = useState<{ x: number; y: number } | null>(null);
+  const [showStudioModal, setShowStudioModal] = useState<boolean>(false);
   const lastEmitRef = useRef<number>(0);
 
   const lockedCount = puzzle.tiles.filter((t) => t.locked).length;
   const totalTiles = puzzle.tiles.length || 36;
+  const isPuzzleComplete = lockedCount === totalTiles && totalTiles > 0;
   const progressPct = Math.round((lockedCount / totalTiles) * 100);
   const isBlizzard = Date.now() < puzzle.blizzardUntil;
 
@@ -186,6 +180,13 @@ export const PuzzleArena: React.FC<PuzzleArenaProps> = ({
         {/* Action Buttons */}
         <div className="flex flex-wrap items-center gap-2">
           <button
+            onClick={() => setShowStudioModal(true)}
+            className="px-3 py-2 rounded-xl bg-amber-500/25 hover:bg-amber-500/35 border border-amber-400 text-amber-200 text-xs font-extrabold flex items-center gap-1.5 shadow transition"
+          >
+            <Users className="w-3.5 h-3.5" /> 🕺 Preview Full Team Caricatures & Dance
+          </button>
+
+          <button
             onMouseDown={() => setPeekingFull(true)}
             onMouseUp={() => setPeekingFull(false)}
             onMouseLeave={() => setPeekingFull(false)}
@@ -218,12 +219,18 @@ export const PuzzleArena: React.FC<PuzzleArenaProps> = ({
               </button>
 
               <button
-                onClick={() =>
-                  onResetPuzzle(puzzle.variant === 'architecture' ? 'warroom' : 'architecture')
-                }
+                onClick={() => {
+                  const nextVariant: PuzzleVariant =
+                    puzzle.variant === 'team'
+                      ? 'architecture'
+                      : puzzle.variant === 'architecture'
+                      ? 'warroom'
+                      : 'team';
+                  onResetPuzzle(nextVariant);
+                }}
                 className="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold flex items-center gap-1.5 transition"
               >
-                <RotateCcw className="w-3.5 h-3.5" /> Switch Diagram & Scramble
+                <RotateCcw className="w-3.5 h-3.5" /> Switch Art ({puzzle.variant}) & Scramble
               </button>
 
               <button
@@ -284,10 +291,17 @@ export const PuzzleArena: React.FC<PuzzleArenaProps> = ({
                   );
                 })}
               </div>
+
+              {/* SURPRISE! When all 36 tiles are locked in, the static puzzle transforms into a live animated stage & characters dance across the screen! */}
+              {isPuzzleComplete && (
+                <div className="absolute inset-0 z-30">
+                  <TeamCaricatureShow mode="surpriseOverlay" />
+                </div>
+              )}
             </div>
 
-            {/* Render All 36 Puzzle Tiles */}
-            {puzzle.tiles.map((tile) => {
+            {/* Render All 36 Puzzle Tiles (hidden once the 100% live stage animation takes over) */}
+            {!isPuzzleComplete && puzzle.tiles.map((tile) => {
               const isDraggingByMe = draggingTileId === tile.id && localDragPos !== null;
               const x = isDraggingByMe ? localDragPos!.x : tile.x;
               const y = isDraggingByMe ? localDragPos!.y : tile.y;
@@ -356,15 +370,15 @@ export const PuzzleArena: React.FC<PuzzleArenaProps> = ({
             )}
 
             {/* 100% Complete Celebration Banner */}
-            {lockedCount === totalTiles && (
-              <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-50 bg-emerald-950/95 border-2 border-emerald-400 px-6 py-3 rounded-2xl shadow-2xl flex items-center gap-4">
-                <CheckCircle2 className="w-7 h-7 text-emerald-400 shrink-0" />
+            {isPuzzleComplete && (
+              <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-50 bg-emerald-950/95 border-2 border-amber-400 px-6 py-3 rounded-2xl shadow-2xl flex items-center gap-4">
+                <CheckCircle2 className="w-7 h-7 text-amber-400 shrink-0" />
                 <div>
                   <div className="font-extrabold text-white text-base">
-                    🎉 North Pole Hybrid Control Plane Restored (100% SLA)!
+                    🎉 SURPRISE! The Team Caricatures Came to Life & Are Dancing! 🕺💃
                   </div>
                   <div className="text-xs text-emerald-300">
-                    All 36 architecture tiles stitched back together by the team!
+                    All 36 puzzle tiles stitched together — watch Mason & the crew groove across the stage!
                   </div>
                 </div>
                 {isAdmin && (
@@ -423,6 +437,14 @@ export const PuzzleArena: React.FC<PuzzleArenaProps> = ({
           </div>
         </div>
       </div>
+
+      {/* Interactive Caricature Studio & Dance Preview Modal */}
+      {showStudioModal && (
+        <TeamCaricatureShow
+          mode="previewModal"
+          onClose={() => setShowStudioModal(false)}
+        />
+      )}
     </div>
   );
 };

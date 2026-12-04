@@ -50,10 +50,12 @@ export interface PuzzleTile {
   placedByName: string | null;
 }
 
+export type PuzzleVariant = 'team' | 'architecture' | 'warroom';
+
 export interface PuzzleState {
   gridRows: number;
   gridCols: number;
-  variant: 'architecture' | 'warroom';
+  variant: PuzzleVariant;
   startedAt: number;
   completedAt: number | null;
   blizzardUntil: number;

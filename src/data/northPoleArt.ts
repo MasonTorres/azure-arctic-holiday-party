@@ -1,10 +1,16 @@
 // High-resolution procedural canvas artwork for the 6x6 (36-piece) 9-player collaborative puzzle
 // and procedural hand-drawn Santa generator for simulated bot teammates.
+import { renderTeamCaricatureStageToCanvas } from './teamCaricatures';
+import { PuzzleVariant } from '../types';
 
 export function renderNorthPoleArchitectureToCanvas(
   canvas: HTMLCanvasElement,
-  variant: 'architecture' | 'warroom' = 'architecture'
+  variant: PuzzleVariant = 'team'
 ) {
+  if (variant === 'team') {
+    renderTeamCaricatureStageToCanvas(canvas, 0, false);
+    return;
+  }
   const w = 900;
   const h = 600;
   canvas.width = w;
